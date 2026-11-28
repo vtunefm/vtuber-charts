@@ -1,6 +1,8 @@
+import argparse
 import csv
 import os
 import re
+import sys
 import time
 from collections import Counter
 
@@ -23,6 +25,9 @@ PROBE = 120
 MIN_DURATION = 120
 MAX_DURATION = 420
 MIN_NAME = 4
+FLUSH_EVERY = 50
+SOCKET_TIMEOUT = 20
+FAIL_RATIO = 0.10
 
 # Cover markers first — they win over everything. Then original markers.
 # Then neutral markers, which admit a video without deciding its type.
@@ -52,14 +57,22 @@ def classify(title, channel):
 
 def uploads(channel_id):
     url = f"https://www.youtube.com/channel/{channel_id}/videos"
-    opts = {"extract_flat": True, "quiet": True, "playlistend": PROBE}
+    opts = {
+        "extract_flat": True,
+        "quiet": True,
+        "playlistend": PROBE,
+        "socket_timeout": SOCKET_TIMEOUT,
+        "retries": 3,
+        "extractor_retries": 2,
+        "ignoreerrors": True,
+    }
     try:
         with yt_dlp.YoutubeDL(opts) as ydl:
             info = ydl.extract_info(url, download=False)
     except Exception as e:
-        print(f"channel failed {channel_id}: {str(e)[:100]}")
-        return []
-    return [e["id"] for e in (info.get("entries") or []) if e and e.get("id")]
+        print(f"  channel failed {channel_id}: {str(e)[:100]}")
+        return None
+    return [e["id"] for e in ((info or {}).get("entries") or []) if e and e.get("id")]
 
 
 def read_tracks():
@@ -71,11 +84,13 @@ def read_tracks():
 
 def write_tracks(rows):
     os.makedirs("data", exist_ok=True)
-    with open(TRACKS, "w", newline="", encoding="utf-8") as f:
+    tmp = TRACKS + ".tmp"
+    with open(tmp, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=TCOLS)
         w.writeheader()
         for row in rows:
             w.writerow({k: row.get(k, "") for k in TCOLS})
+    os.replace(tmp, TRACKS)
 
 
 def load_name_index(channels):
@@ -107,49 +122,81 @@ def partners(title, uploader, index):
     return found
 
 
+def select(channels, tier, tracks):
+    """recent = channels that already hold tracks; all = whole roster."""
+    if tier == "all":
+        return channels
+    holding = {r.get("channel_id") for r in tracks if r.get("channel_id")}
+    return [c for c in channels if c["channel_id"] in holding]
+
+
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tier", choices=("recent", "all"), default="recent")
+    ap.add_argument(
+        "--deadline", type=int, default=0,
+        help="soft wall-clock budget in minutes; 0 disables",
+    )
+    args = ap.parse_args()
+
     if not os.path.exists(CHANNELS):
         print("no channels.csv — run sync.py first")
         return
 
     with open(CHANNELS, newline="", encoding="utf-8") as f:
-        channels = [
+        roster = [
             r for r in csv.DictReader(f)
             if r.get("status") == "ok" and r.get("channel_id")
         ]
 
-    index = load_name_index(channels)
+    index = load_name_index(roster)
     tracks = read_tracks()
     known = {r["video_id"] for r in tracks}
+
+    channels = select(roster, args.tier, tracks)
     counts = Counter(r.get("channel_id") or "" for r in tracks)
     channels.sort(key=lambda r: counts.get(r["channel_id"], 0))
-    print(f"{len(channels)} resolved channel(s), least-covered first, "
-          f"{len(index)} title alias(es)")
+    print(f"tier={args.tier}: {len(channels)} of {len(roster)} channel(s), "
+          f"least-covered first, {len(index)} title alias(es)")
 
-    added = 0
+    if not channels:
+        print("nothing eligible for this tier")
+        return
+
+    deadline = time.monotonic() + args.deadline * 60 if args.deadline else None
+    added = checked = failed = stopped = 0
     seen = set()
     dropped_short = dropped_long = dropped_type = 0
 
     for ch in channels:
         if added >= MAX_ADD:
             print("hit MAX_ADD, stopping")
+            stopped = 1
             break
+        if deadline and time.monotonic() > deadline:
+            print(f"deadline {args.deadline}m reached, stopping")
+            stopped = 1
+            break
+
         cid = ch["channel_id"]
         if cid in seen:
             continue
         seen.add(cid)
+        checked += 1
 
-        vids = [v for v in uploads(cid) if v not in known]
-        print(f"{ch['name']}: {len(vids)} unseen")
-        if not vids:
-            continue
+        vids = uploads(cid)
+        if vids is None:
+            failed += 1
+        else:
+            vids = [v for v in vids if v not in known]
+            if vids:
+                print(f"{ch['name']}: {len(vids)} unseen")
 
-        meta = fetch_meta(vids)
         got = 0
-        for vid in vids:
+        for vid in vids or []:
             if added >= MAX_ADD or got >= PER_CHANNEL:
                 break
-            info = meta.get(vid)
+            info = (fetch_meta([vid]) or {}).get(vid)
             if not info:
                 continue
             dur = info["duration"]
@@ -193,12 +240,23 @@ def main():
             known.add(vid)
             added += 1
             got += 1
-        print(f"  +{got}")
+
+        if got:
+            print(f"  +{got}")
+        if checked % FLUSH_EVERY == 0:
+            write_tracks(tracks)
+            print(f"-- flushed at {checked} channel(s), {len(tracks)} tracks")
 
     write_tracks(tracks)
-    print(f"done. {len(tracks)} tracks (+{added})")
+    print(f"done. {len(tracks)} tracks (+{added}) across {checked} channel(s)")
+    print(f"failed: {failed}, stopped early: {bool(stopped)}")
     print(f"dropped: {dropped_short} under {MIN_DURATION}s, "
           f"{dropped_long} over {MAX_DURATION}s, {dropped_type} unclassifiable")
+
+    if checked and failed / checked > FAIL_RATIO:
+        print(f"FAIL: {failed}/{checked} channels errored "
+              f"(> {FAIL_RATIO:.0%})")
+        sys.exit(1)
 
 
 if __name__ == "__main__":
