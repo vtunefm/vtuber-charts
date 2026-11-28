@@ -9,9 +9,9 @@ MAX_ENTRIES = 100
 MAX_FETCH = 5000
 MIN_DURATION = 120
 MAX_DURATION = 420
+AGE_DAYS = 364
 FRIDAY = 4
 THURSDAY = 3
-AGE_DAYS = 364
 
 # Billboard's recurrent rule: (weeks on chart, position it must beat to survive).
 RECURRENT = ((78, 5), (52, 10), (26, 25), (20, 50))
@@ -48,6 +48,23 @@ def to_int(value):
         return int(float(value or 0))
     except (TypeError, ValueError):
         return 0
+
+
+def week_shift(week, days):
+    try:
+        return (date.fromisoformat(week) + timedelta(days=days)).isoformat()
+    except (TypeError, ValueError):
+        return None
+
+
+def too_old(published_at, cutoff):
+    stamp = (published_at or "")[:10]
+    if len(stamp) != 10:
+        return False
+    try:
+        return date.fromisoformat(stamp) < cutoff
+    except ValueError:
+        return False
 
 
 def snapshot_deltas():
@@ -94,12 +111,20 @@ def past_week_for(end):
     """Latest closed week before this window. Only Thursdays are weeks."""
     if not os.path.isdir(ARCHIVE):
         return None
-    weeks = sorted(
-        n[:-5] for n in os.listdir(ARCHIVE)
-        if n.endswith(".json")
-        and n[:-5] < end.isoformat()
-        and date.fromisoformat(n[:-5]).weekday() == THURSDAY
-    )
+    weeks = []
+    for name in os.listdir(ARCHIVE):
+        if not name.endswith(".json"):
+            continue
+        week = name[:-5]
+        if week >= end.isoformat():
+            continue
+        try:
+            if date.fromisoformat(week).weekday() != THURSDAY:
+                continue
+        except ValueError:
+            continue
+        weeks.append(week)
+    weeks.sort()
     return weeks[-1] if weeks else None
 
 
@@ -125,7 +150,10 @@ def history(key, exclude=None):
         week = name[:-5]
         if week == exclude:
             continue
-        if date.fromisoformat(week).weekday() != THURSDAY:
+        try:
+            if date.fromisoformat(week).weekday() != THURSDAY:
+                continue
+        except ValueError:
             continue
         try:
             with open(os.path.join(ARCHIVE, name), encoding="utf-8") as f:
@@ -142,6 +170,16 @@ def history(key, exclude=None):
     return records
 
 
+def streak(by_week, past_week):
+    """Consecutive weeks on chart ending last week. Re-entry starts a new run."""
+    n = 0
+    cursor = past_week
+    while cursor and cursor in by_week:
+        n += 1
+        cursor = week_shift(cursor, -7)
+    return n
+
+
 def apply_history(items, records, past_week, ident):
     for i, item in enumerate(items, start=1):
         item["rank"] = i
@@ -150,7 +188,7 @@ def apply_history(items, records, past_week, ident):
         last = rec["by_week"].get(past_week) if past_week else None
         item["last_week"] = last
         item["peak"] = min(rec["peak"], i)
-        item["weeks_on_chart"] = len(rec["by_week"]) + 1
+        item["weeks_on_chart"] = streak(rec["by_week"], past_week) + 1
         if last is None:
             item["movement"] = "new"
         elif i < last:
@@ -169,9 +207,9 @@ def is_recurrent(entry):
 
 
 def rerank(items):
+    """Renumber after pruning. Peaks stay put — they were earned at that rank."""
     for i, item in enumerate(items, start=1):
         item["rank"] = i
-        item["peak"] = min(item["peak"], i)
         last = item.get("last_week")
         if last is None:
             item["movement"] = "new"
@@ -233,18 +271,18 @@ def load_channels():
     return by_id, alias
 
 
-def carry_over(songs, artists_prev, end):
+def carry_over(songs, cutoff, end):
     """Hold last week's slots at zero so the grid survives the week rollover."""
     prev_week = past_week_for(end)
     if not prev_week:
-        return 0, 0, None
-    prev_entries, prev_artists = load_week(prev_week)
+        return 0
+    prev_entries, _ = load_week(prev_week)
 
     have = {s["video_id"] for s in songs}
     added = 0
     for entry in prev_entries:
         vid = entry.get("video_id")
-        if not vid or vid in have:
+        if not vid or vid in have or too_old(entry.get("published_at"), cutoff):
             continue
         carry = dict(entry)
         carry["views_gained"] = 0
@@ -252,8 +290,7 @@ def carry_over(songs, artists_prev, end):
         songs.append(carry)
         have.add(vid)
         added += 1
-
-    return added, len(prev_artists), prev_week
+    return added
 
 
 def finalize_previous():
@@ -261,13 +298,22 @@ def finalize_previous():
     if not os.path.isdir(ARCHIVE):
         return
     today = datetime.now(timezone.utc).date().isoformat()
-    weeks = sorted(n[:-5] for n in os.listdir(ARCHIVE)
-                   if n.endswith(".json")
-                   and n[:-5] < today
-                   and date.fromisoformat(n[:-5]).weekday() == THURSDAY)
+    weeks = []
+    for name in os.listdir(ARCHIVE):
+        if not name.endswith(".json"):
+            continue
+        week = name[:-5]
+        if week >= today:
+            continue
+        try:
+            if date.fromisoformat(week).weekday() != THURSDAY:
+                continue
+        except ValueError:
+            continue
+        weeks.append(week)
     if not weeks:
         return
-    week = weeks[-1]
+    week = sorted(weeks)[-1]
     dest = os.path.join(HISTORY, f"{week}.json")
     if os.path.exists(dest):
         return
@@ -284,16 +330,6 @@ def finalize_previous():
             "top10": (data.get("entries") or [])[:10],
         }, f, ensure_ascii=False, indent=2)
 
-def too_old(published_at):
-    stamp = (published_at or "")[:10]
-    if len(stamp) != 10:
-        return False
-    try:
-        cutoff = datetime.now(timezone.utc).date() - timedelta(days=AGE_DAYS)
-        return date.fromisoformat(stamp) < cutoff
-    except ValueError:
-        return False
-
 
 def main():
     finalize_previous()
@@ -305,22 +341,28 @@ def main():
     with open(TRACKS, newline="", encoding="utf-8") as f:
         tracks = list(csv.DictReader(f))
 
+    cutoff = datetime.now(timezone.utc).date() - timedelta(days=AGE_DAYS)
     eligible = [
         t for t in tracks
         if t.get("is_short") != "True"
         and t.get("is_long") != "True"
         and t.get("type") != "unknown"
         and t.get("status", "active") == "active"
-        and not too_old(t.get("published_at"))
+        and not too_old(t.get("published_at"), cutoff)
         and (not to_int(t.get("duration_sec"))
              or MIN_DURATION <= to_int(t.get("duration_sec")) <= MAX_DURATION)
     ]
     print(f"{len(eligible)}/{len(tracks)} eligible after filters")
+    if len(eligible) > MAX_FETCH:
+        print(f"WARN: truncating to MAX_FETCH={MAX_FETCH}, "
+              f"{len(eligible) - MAX_FETCH} track(s) cannot chart")
 
     deltas = snapshot_deltas()
     avatars = load_avatars()
     names_by_id, title_alias = load_channels()
-    id_by_name = {n.lower(): i for i, n in names_by_id.items()}
+    id_by_name = {}
+    for cid, name in names_by_id.items():
+        id_by_name.setdefault(name.lower(), cid)
     print(f"{len(avatars)} avatar(s) · {len(names_by_id)} known channel(s)")
     start, end, partial = choose_window()
     print(f"window: {start} .. {end} (partial={partial}) · snapshot tracks={len(deltas)}")
@@ -366,25 +408,21 @@ def main():
         })
 
     print(f"qualified={len(songs)}")
-    carried, prev_artist_count, prev_week = carry_over(songs, [], end)
+    carried = carry_over(songs, cutoff, end)
     if carried:
-        print(f"carried {carried} slot(s) over from {prev_week} at 0")
+        print(f"carried {carried} slot(s) over from last week at 0")
 
     entry_hist = history("entries", end.isoformat())
     artist_hist = history("artists", end.isoformat())
     past_week = past_week_for(end)
 
-    for entry in prev_entries:
-        vid = entry.get("video_id")
-        if not vid or vid in have or too_old(entry.get("published_at")):
-            continue
-
     def entry_last(entry):
         rec = entry_hist.get(entry["video_id"], {}).get("by_week", {})
         return rec.get(past_week) if past_week else None
 
-    songs.sort(key=lambda e: (-e["views_gained"], entry_last(e) or 999,
-                              e.get("published_at") or ""))
+    # Newest wins ties: sort by date descending first, then a stable sort on gain.
+    songs.sort(key=lambda e: e.get("published_at") or "", reverse=True)
+    songs.sort(key=lambda e: (-e["views_gained"], entry_last(e) or 999))
     ranked_songs = songs[:MAX_ENTRIES]
 
     artists = {}
