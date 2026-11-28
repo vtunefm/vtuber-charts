@@ -2,7 +2,7 @@ import csv
 import os
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from googleapiclient.discovery import build
 
@@ -20,6 +20,7 @@ COLS = ["video_id", "snapshot_at", "view_count", "like_count"]
 CHANNELS = "data/channels.csv"
 SUBS = "data/subs.csv"
 SCOLS = ["channel_id", "read_at", "subscribers"]
+AGE_DAYS = 364
 
 
 def as_int(value):
@@ -75,11 +76,41 @@ def record_subs(now):
             time.sleep(0.3)
     return written
 
+def age_out(today):
+    """Retire tracks past the 52-week window so they stop being measured."""
+    if not os.path.exists(TRACKS):
+        return 0
+    cutoff = (today - timedelta(days=AGE_DAYS)).isoformat()
+    with open(TRACKS, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        fields = reader.fieldnames
+        rows = list(reader)
+    retired = 0
+    for row in rows:
+        if row.get("status", "active") != "active":
+            continue
+        pub = (row.get("published_at") or "")[:10]
+        if len(pub) == 10 and pub < cutoff:
+            row["status"] = "recurrent"
+            retired += 1
+    if retired:
+        tmp = TRACKS + ".tmp"
+        with open(tmp, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=fields)
+            w.writeheader()
+            w.writerows(rows)
+        os.replace(tmp, TRACKS)
+    return retired
+
 
 def main():
     if not os.path.exists(TRACKS):
         print("no tracks.csv")
         return
+
+    retired = age_out(datetime.now(timezone.utc).date())
+    if retired:
+        print(f"aged out {retired} track(s) past {AGE_DAYS} days")
 
     with open(TRACKS, newline="", encoding="utf-8") as f:
         ids = [
