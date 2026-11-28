@@ -11,6 +11,7 @@ MIN_DURATION = 120
 MAX_DURATION = 420
 FRIDAY = 4
 THURSDAY = 3
+AGE_DAYS = 364
 
 # Billboard's recurrent rule: (weeks on chart, position it must beat to survive).
 RECURRENT = ((78, 5), (52, 10), (26, 25), (20, 50))
@@ -283,6 +284,16 @@ def finalize_previous():
             "top10": (data.get("entries") or [])[:10],
         }, f, ensure_ascii=False, indent=2)
 
+def too_old(published_at):
+    stamp = (published_at or "")[:10]
+    if len(stamp) != 10:
+        return False
+    try:
+        cutoff = datetime.now(timezone.utc).date() - timedelta(days=AGE_DAYS)
+        return date.fromisoformat(stamp) < cutoff
+    except ValueError:
+        return False
+
 
 def main():
     finalize_previous()
@@ -300,6 +311,7 @@ def main():
         and t.get("is_long") != "True"
         and t.get("type") != "unknown"
         and t.get("status", "active") == "active"
+        and not too_old(t.get("published_at"))
         and (not to_int(t.get("duration_sec"))
              or MIN_DURATION <= to_int(t.get("duration_sec")) <= MAX_DURATION)
     ]
@@ -361,6 +373,11 @@ def main():
     entry_hist = history("entries", end.isoformat())
     artist_hist = history("artists", end.isoformat())
     past_week = past_week_for(end)
+
+    for entry in prev_entries:
+        vid = entry.get("video_id")
+        if not vid or vid in have or too_old(entry.get("published_at")):
+            continue
 
     def entry_last(entry):
         rec = entry_hist.get(entry["video_id"], {}).get("by_week", {})
