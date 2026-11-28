@@ -1,7 +1,16 @@
 name: Ingest Approved Channels
 
 on:
+  schedule:
+    - cron: '0 4 * * *'     # daily, active channels
+    - cron: '0 6 * * 0'     # Sunday, full roster sweep
   workflow_dispatch:
+    inputs:
+      tier:
+        description: 'Channel tier'
+        type: choice
+        options: [recent, all]
+        default: recent
 
 permissions:
   contents: write
@@ -13,7 +22,7 @@ concurrency:
 jobs:
   ingest:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
 
     steps:
       - uses: actions/checkout@v4
@@ -24,11 +33,31 @@ jobs:
 
       - run: pip install requests google-api-python-client yt-dlp
 
-      - run: python ingest.py
+      - name: Resolve tier
+        id: tier
+        run: |
+          if [ -n "${{ github.event.inputs.tier }}" ]; then
+            echo "tier=${{ github.event.inputs.tier }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 6 * * 0" ]; then
+            echo "tier=all" >> "$GITHUB_OUTPUT"
+          else
+            echo "tier=recent" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Ingest
+        run: python ingest.py --tier "${{ steps.tier.outputs.tier }}" --deadline 60
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
 
-      - name: Commit tracks
+      - name: Snapshot new tracks
+        run: python snapshot.py
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+
+      - name: Build chart
+        run: python chart.py
+
+      - name: Commit
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
