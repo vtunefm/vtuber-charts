@@ -1,6 +1,6 @@
 # VTune FM Charts — State of the Build
 
-Last updated: 2026-11-19
+Last updated: 2026-11-28
 
 Read this before touching anything. It exists so a fresh session does not
 re-litigate settled decisions or re-break fixed bugs. Read the repo tree too —
@@ -14,8 +14,9 @@ The charts site for VTune FM, a VTuber music radio show. Live at
 
 Three surfaces, per the original brief:
 
-- **Music Top 100** — a Billboard-style weekly chart. Monday–Saturday window,
-  Sunday is the scheduling day and is deliberately outside the window.
+- **Music Top 100** — a Billboard-style weekly chart, Friday–Thursday window.
+  The window opens the moment the new chart publishes, so a Friday drop gets the
+  whole week.
 - **Newest Releases** — one feed capped at 10, bucketed Today / Yesterday with a
   Recent fallback. The original brief called for separate Original and Cover
   feeds; the build has not split them.
@@ -37,8 +38,10 @@ The long game is an awards show. The chart is the credibility engine for it.
 - English-facing. Japanese names are secondary, shown as the sub-line.
 - No `days_live` field. The gap against YouTube's counter is source lag and is
   already labelled.
-- `created_at`, `subs.csv` and `artist_channels.csv` are capture-only. Nothing
-  ranks or filters on them yet. Do not gate eligibility on any of them.
+- `created_at` and `artist_channels.csv` are capture-only. Nothing ranks or
+  filters on them. Do not gate eligibility on either.
+- **Ingestion runs daily.** A gap in ingestion freezes the population while
+  snapshot keeps the corpse warm and every run stays green. Watch the cron.
 
 ## Architecture
 
@@ -50,9 +53,7 @@ Data flow:
     roster.csv ──> sync.py ──> channels.csv ──> ingest.py ──> tracks.csv
                                        (status ok)                    │
                                                                       v
-    reset.py ──> clears tracks.csv, chart.json, newest.json, archive/
-                                                                      │
-                                          snapshot.py ──> snapshots.csv
+                                    snapshot.py (age_out first) ──> snapshots.csv
                                                                       v
                                                                   chart.py
                                                                       │
@@ -63,7 +64,15 @@ Data flow:
 
 `chart.py` derives gains **only** from deltas between our own snapshots. There
 is no external view source. A track needs two snapshots to produce a gain, so
-new ingestion is invisible on the chart until the next snapshot lands.
+new ingestion is invisible on the chart until the next snapshot lands. This is
+why `ingest.yml` ends with a snapshot: a daily ingest that does not immediately
+seed a reading leaves its own output dark for up to six hours.
+
+`snapshot.py` retires tracks before reading. Two independent retirements:
+publication older than `AGE_DAYS` (364) sets `status: recurrent`; three
+consecutive runs with no API response sets `status: gone`. `chart.py` applies
+the same age gate independently, because carried-over entries bypass its
+eligibility filter.
 
 `ingest.py` writes `artists` as `uploader/partner`, partner names detected by
 containment against channel names, titles and `aliases.csv`. `PER_CHANNEL` and
@@ -77,10 +86,10 @@ carry far more than 40 rows. That is expected.
 | `roster.csv` | Source of truth for the panel. `name` is the English display name, `handle` is the `@handle`. |
 | `sync.py` | Resolves each `@handle` through `channels.list?forHandle` into `data/channels.csv` with `status` `ok` / `missing` / `blank`. |
 | `artist_channels.py` | Derives one canonical channel per artist from the highest-subscriber `status: ok` row. Never overwrites an existing value, so hand fixes survive. |
-| `ingest.py` | Pulls uploads for `status: ok` channels via `ytmeta.py`. Least-covered first, `MAX_ADD` / `PER_CHANNEL` capped, partners detected from titles. |
+| `ingest.py` | Pulls uploads for `status: ok` channels via `ytmeta.py`. `--tier recent` limits to channels already holding tracks; `--tier all` sweeps the roster. `--deadline` stops cleanly and still commits. Flushes every 50 channels, `MAX_ADD` / `PER_CHANNEL` capped, partners detected from titles, exits 1 above a 10% channel-failure ratio. |
 | `ytmeta.py` | Batched `videos.list` metadata. |
-| `snapshot.py` | Records `view_count` per track into `snapshots.csv`, and `subscribers` per channel into `subs.csv`. |
-| `chart.py` | Builds `chart.json`. Window selection, gains, history, artist dedupe, collab split, avatar and channel resolution. Also writes `archive/<week>.json` every run and `history/<week>.json` when a week closes. |
+| `snapshot.py` | Retires aged and vanished tracks, then records `view_count` per eligible track into `snapshots.csv`, refreshes `latest_views` / `latest_likes` in `tracks.csv`, and appends `subscribers` per channel into `subs.csv`. |
+| `chart.py` | Builds `chart.json`. Window selection, 52-week age gate, gains, history, artist dedupe, collab split, avatar and channel resolution. Also writes `archive/<week>.json` every run and `history/<week>.json` when a week closes. |
 | `newest.py` | Builds the newest feed. |
 | `avatars.py` | Backfills blank `channel_id`s, then fetches channel avatars into `avatars.csv`. |
 | `playlists.py` | Episode playlist cards. |
@@ -104,8 +113,8 @@ carry far more than 40 rows. That is expected.
 | Workflow | Trigger | Notes |
 |---|---|---|
 | `sync.yml` | manual | Resolves roster handles, then derives `artist_channels.csv`. Run before any add. |
-| `add.yml` | manual | `sync` → `artist_channels` → `ingest` → `avatars` → `snapshot` → `chart` → `newest` → `playlists` → `snapshot`, one job. |
-| `ingest.yml` | manual | `hit MAX_ADD, stopping` means run it again |
+| `add.yml` | manual | `sync` → `ingest --tier all --deadline 75` → `avatars` → `snapshot` → `chart` → `newest` → `playlists` → `snapshot`, one job. 90-minute ceiling. |
+| `ingest.yml` | daily 04:00 UTC (`recent`), Sundays 06:00 UTC (`all`), manual with tier input | Ends with snapshot + chart so new tracks get a reading immediately. 60-minute soft deadline inside a 90-minute ceiling. |
 | `snapshot.yml` | daily 05:00, 11:00, 17:00, 23:00 UTC + manual | Also rebuilds the chart, so the page tracks each reading |
 | `chart.yml` | Sundays 09:00 UTC + manual | |
 | `newest.yml` | daily 10:00 UTC + manual | |
@@ -113,8 +122,10 @@ carry far more than 40 rows. That is expected.
 | `playlists.yml` | daily 11:00 UTC + manual | |
 | `reset.yml` | manual | Destructive. Leaves a chart with nothing in it until the next add + snapshot + chart. |
 
-Every job shares `concurrency: group: data-commit` and a five-attempt
-`git pull --rebase --autostash` retry loop.
+`ingest.yml` sits an hour ahead of the first snapshot slot so the two do not
+collide. Every job shares `concurrency: group: data-commit` and a five-attempt
+`git pull --rebase --autostash` retry loop — ingest included, because it also
+runs `chart.py` and concurrent runs would conflict on `chart.json`.
 
 ## Data files
 
@@ -129,8 +140,11 @@ Every job shares `concurrency: group: data-commit` and a five-attempt
   See open item 1.
 - `avatars.csv` — `channel_id,avatar`, `s800` profile pictures.
 - `subs.csv` — `channel_id, read_at, subscribers`, appended by `snapshot.py`
-  four times daily. Append-only, never edit. Starts empty and has no backfill,
-  so the history exists only from the first snapshot after this landed.
+  four times daily. Append-only, never edit. No backfill, so history exists only
+  from the first snapshot after this landed.
+- `snapshot_misses.json` — `video_id → consecutive no-response count`. Written by
+  `snapshot.py`, cleared on any successful read, retired at 3. Must be committed
+  or nothing ever retires.
 - `artist_channels.csv` — `name, canonical_channel_id`, one row per artist.
   Derived by `artist_channels.py`; hand-editable, and a hand value is never
   overwritten.
@@ -139,11 +153,26 @@ Every job shares `concurrency: group: data-commit` and a five-attempt
 - `chart.json`, `archive/` — build output. Regenerated every run.
 - `history/` — frozen Top 10 per closed week. Written once, never rewritten.
 
+### `tracks.csv` status values
+
+- `active` — measured, eligible, chartable.
+- `recurrent` — aged past 52 weeks. Still in the file, no longer measured.
+  Set by `snapshot.py` `age_out()`.
+- `gone` — no API response for three consecutive runs. Set by `snapshot.py`.
+  Not resurrected automatically; `ingest.py` keys `known` on `video_id`.
+
+Retirement is one-way by hand only. To revive a row, set `status` back to
+`active`.
+
 ## Settled decisions
 
 - One combined Billboard. `type` is retained as a column but does not split the
   chart.
-- No recency cutoff on ingestion. Gain-based charts let old songs re-enter.
+- **52-week publication age-out.** Anything published more than 364 days ago is
+  retired. This is a *publication* rule, separate from the recurrent rule, and
+  exists because `weeks_on_chart` cannot see catalog age — a 2013 upload added
+  last week reads as one week old. Enforced in `snapshot.py` and again in
+  `chart.py`.
 - `choose_window()` falls back to week-to-date with `partial: true` when no
   snapshot lands inside the completed window. Cold start is handled by the
   fallback, not by fabricating data.
@@ -164,8 +193,13 @@ Every job shares `concurrency: group: data-commit` and a five-attempt
 - **No subscriber tiers.** Award brackets were considered and dropped; raw
   subscriber counts are captured in `subs.csv` for normalisation instead.
 - **Recurrent rule, Billboard's.** Below #50 after 20 weeks, #25 after 26, #10
-  after 52, #5 after 78. Keeps the chart from calcifying. Songs only for now;
-  the artist chart has no age rule yet.
+  after 52, #5 after 78. Keeps the chart from calcifying. `weeks_on_chart` counts
+  the **current consecutive streak**, so a re-entry starts a new run. Songs only;
+  the artist chart has no weeks rule.
+- **Ties break toward the newer release.** Two-pass stable sort: publication date
+  descending, then gain. Old catalog wins nothing on a tie.
+- `MAX_FETCH = 5000` truncates the eligible set in file order and warns when it
+  binds.
 
 ## Awards — agreed shape, not built
 
@@ -189,11 +223,11 @@ second season. Genre awards wait for a genre column.
    would print `absent`; `ingest.py` opens it behind an `os.path.exists` guard,
    so partner detection silently loses its non-English half. Rebuild it from the
    `unresolved credit(s)` log line.
-2. **Offices still chart.** `is_office()` now drops office names as trailing
-   tags, but an office is still credited when it is the uploader — FLOW GLOW
-   charts, and `Hatsuboshi Gakuen` sits at #1 without being in `OFFICE_TAGS` at
-   all. Decide whether offices are excluded outright or moved to their own
-   block, and whether group channels count as artists.
+2. **Offices still chart.** `is_office()` drops office names as trailing tags,
+   but an office is still credited when it is the uploader — FLOW GLOW charts,
+   and `Hatsuboshi Gakuen` sits at #1 without being in `OFFICE_TAGS` at all. It
+   holds 12 of the top 100. Decide whether offices are excluded outright, moved
+   to their own block, or capped per channel.
 3. **`unknown` type rate** — roughly 25% of tracks land `unknown` and are
    excluded. `classify()` needs widening; it is the single biggest distortion
    against small channels. It also makes a quarter of the catalogue ineligible
@@ -201,23 +235,34 @@ second season. Genre awards wait for a genre column.
 4. **Catalogue size still decides the artist chart.** Rank is a raw sum, so a
    65-video channel beats a 9-video one on volume alone. A per-artist cap on
    credited videos (best ~12) is agreed in principle, not built.
-5. **`playlists.py`** takes the first `Ep N` match in a 40-item scan instead of
+5. **No resurrection path.** A `recurrent` track cannot re-enter even if it goes
+   viral, because nothing measures it. Needs a monthly pass that re-reads
+   `recurrent` rows, checks for fresh activity and flips any back to `active`.
+6. **Label-hosted MVs are invisible.** Ingestion only walks `channels.csv`, so a
+   single released on a label channel is never seen. `Click Flick` (HYBE LABELS,
+   1.9M views) never entered. Needs an `extras.csv` manual path, or a `label`
+   channel flag with title-matched attribution.
+7. **Shorts-only channels contribute nothing.** Every clip fails `MIN_DURATION`
+   or `classify()` returns `unknown`. `The Wildcard Club` has been `status: ok`
+   since 11-22 with zero tracks. Needs a short-form path.
+8. **`playlists.py`** takes the first `Ep N` match in a 40-item scan instead of
    the highest, and can return duplicate thumbnails.
-6. **No `prune.py`.** Removal of non-roster tracks is still done by hand on
+9. **No `prune.py`.** Removal of non-roster tracks is still done by hand on
    `tracks.csv`.
-7. **Stale copy in `app.py`** — the About tab claims a 500-view floor (`MIN_GAIN`
-   is 1) and the Artist Top 10 caption still says "highest-gaining video shown".
-   The collab-division line has landed. `pages/2_Artist_Top_100.py` was
-   corrected; `app.py` was not.
-8. **`docs/` and the tree disagree** in a few places by design — see the retired
-   block. Delete retired files when nothing needs them.
-9. **`pages/3_Past_Weeks.py` has no entry point.** It is sidebar-only and
-   unlinked from `app.py`.
-10. **Season bounds are provisional.** `season.json` reads 2027-01-04 →
+10. **Stale copy in `app.py`** — the About tab claims a 500-view floor (`MIN_GAIN`
+    is 1) and the Artist Top 10 caption still says "highest-gaining video shown".
+    The collab-division line has landed. `pages/2_Artist_Top_100.py` was
+    corrected; `app.py` was not.
+11. **`docs/` and the tree disagree** in a few places by design — see the retired
+    block. Delete retired files when nothing needs them.
+12. **`pages/3_Past_Weeks.py` has no entry point.** It is sidebar-only and
+    unlinked from `app.py`.
+13. **Season bounds are provisional.** `season.json` reads 2027-01-04 →
     2027-12-31. Confirm the year before award work starts.
-11. **`subs.csv` growth.** ~500 rows four times daily, roughly 730k rows a year.
-    Second-largest file in `data/` within weeks. Watch the commit size.
-12. **Cosmetic list** — empty. Add to it as it comes up.
+14. **`subs.csv` growth.** ~500 rows four times daily, roughly 730k rows a year.
+    Second-largest file in `data/` within weeks. Watch the commit size. With the
+    age-out in place the snapshot set shrinks, which partly offsets it.
+15. **Cosmetic list** — empty. Add to it as it comes up.
 
 ## Gotchas
 
@@ -227,7 +272,8 @@ second season. Genre awards wait for a genre column.
   because the running app's page registry is stale. Manage app → Reboot.
 - A run that prints `0 new candidate(s)` usually means nothing was queued, not
   that nothing matched.
-- The 21-day recency filter is gone. Do not re-add it.
+- The 21-day recency filter is gone. The 52-week age-out is a different rule —
+  do not re-add the 21-day one.
 - YouTube `- Topic` channels classify as `original`. Topic channels are
   acceptable avatars but lose to main channels on subscriber count.
 - `chart.py` logs `merged N name-only duplicate(s) · M collab(s) split`. If
@@ -241,3 +287,10 @@ second season. Genre awards wait for a genre column.
 - `channels.csv` is rewritten from scratch every `sync.py` run. Anything that
   depends on it — `created_at`, `subs.csv`, `artist_channels.csv` — needs `sync`
   to have run first.
+- A hidden view count omits `viewCount` from the API response. `snapshot.py`
+  skips the row rather than writing 0, because a 0 becomes a phantom spike on
+  the next delta.
+- `ingest.py` stopping early prints `stopped early: True`. On a `recent` run that
+  means the deadline is too tight; raise it and lower `PROBE`.
+- The first run after the age-out landed retires most of the catalog. Take a copy
+  of `tracks.csv` first and dry-run the count.
