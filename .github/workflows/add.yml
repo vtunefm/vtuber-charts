@@ -31,7 +31,7 @@ jobs:
         run: python sync.py
 
       - name: Ingest approved channels
-        run: python ingest.py
+        run: python ingest.py --tier all --deadline 75
 
       - name: Fetch avatars
         run: python avatars.py
