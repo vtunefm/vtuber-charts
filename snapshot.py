@@ -1,4 +1,5 @@
 import csv
+import json
 import os
 import sys
 import time
@@ -14,16 +15,23 @@ youtube = build("youtube", "v3", developerKey=API_KEY)
 
 TRACKS = "data/tracks.csv"
 OUT = "data/snapshots.csv"
-BATCH = 50
-TRIES = 4
-COLS = ["video_id", "snapshot_at", "view_count", "like_count"]
 CHANNELS = "data/channels.csv"
 SUBS = "data/subs.csv"
-SCOLS = ["channel_id", "read_at", "subscribers"]
+MISSES = "data/snapshot_misses.json"
+
+BATCH = 50
+TRIES = 4
+FAIL_RATIO = 0.10
 AGE_DAYS = 364
+MISS_LIMIT = 3
+MIN_DURATION = 120
+MAX_DURATION = 420
+
+COLS = ["video_id", "snapshot_at", "view_count", "like_count"]
+SCOLS = ["channel_id", "read_at", "subscribers"]
 
 
-def as_int(value):
+def to_int(value):
     try:
         return int(value)
     except (TypeError, ValueError):
@@ -43,6 +51,77 @@ def fetch(chunk):
             time.sleep(3 * (attempt + 1))
 
 
+def read_rows():
+    if not os.path.exists(TRACKS):
+        return None, []
+    with open(TRACKS, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        fields = reader.fieldnames
+        rows = list(reader)
+    return fields, rows
+
+
+def write_rows(fields, rows):
+    if not fields or not rows:
+        return
+    os.makedirs("data", exist_ok=True)
+    tmp = TRACKS + ".tmp"
+    with open(tmp, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        w.writerows(rows)
+    os.replace(tmp, TRACKS)
+
+
+def age_out(rows, today):
+    """Retire tracks past the 52-week window so they stop being measured."""
+    cutoff = (today - timedelta(days=AGE_DAYS)).isoformat()
+    retired = 0
+    for row in rows:
+        if row.get("status", "active") != "active":
+            continue
+        pub = (row.get("published_at") or "")[:10]
+        if len(pub) == 10 and pub < cutoff:
+            row["status"] = "recurrent"
+            retired += 1
+    return retired
+
+
+def load_misses():
+    try:
+        with open(MISSES, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def save_misses(misses):
+    os.makedirs("data", exist_ok=True)
+    tmp = MISSES + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(misses, f, indent=2, sort_keys=True)
+    os.replace(tmp, MISSES)
+
+
+def eligible_ids(rows):
+    """Same gate chart.py applies, so we don't spend quota on ineligible rows."""
+    out = []
+    for row in rows:
+        if row.get("status", "active") != "active":
+            continue
+        if row.get("is_short") == "True" or row.get("is_long") == "True":
+            continue
+        if row.get("type") == "unknown":
+            continue
+        dur = to_int(row.get("duration_sec"))
+        if dur and not (MIN_DURATION <= dur <= MAX_DURATION):
+            continue
+        vid = row.get("video_id")
+        if vid:
+            out.append(vid)
+    return out
+
+
 def record_subs(now):
     if not os.path.exists(CHANNELS):
         return 0
@@ -52,7 +131,7 @@ def record_subs(now):
     if not ids:
         return 0
     os.makedirs("data", exist_ok=True)
-    fresh = not os.path.exists(SUBS)
+    fresh = not os.path.exists(SUBS) or os.path.getsize(SUBS) == 0
     written = 0
     with open(SUBS, "a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=SCOLS)
@@ -70,53 +149,31 @@ def record_subs(now):
                 w.writerow({
                     "channel_id": item["id"],
                     "read_at": now,
-                    "subscribers": as_int(item.get("statistics", {}).get("subscriberCount")),
+                    "subscribers": to_int(
+                        item.get("statistics", {}).get("subscriberCount")
+                    ),
                 })
                 written += 1
             time.sleep(0.3)
     return written
 
-def age_out(today):
-    """Retire tracks past the 52-week window so they stop being measured."""
-    if not os.path.exists(TRACKS):
-        return 0
-    cutoff = (today - timedelta(days=AGE_DAYS)).isoformat()
-    with open(TRACKS, newline="", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        fields = reader.fieldnames
-        rows = list(reader)
-    retired = 0
-    for row in rows:
-        if row.get("status", "active") != "active":
-            continue
-        pub = (row.get("published_at") or "")[:10]
-        if len(pub) == 10 and pub < cutoff:
-            row["status"] = "recurrent"
-            retired += 1
-    if retired:
-        tmp = TRACKS + ".tmp"
-        with open(tmp, "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=fields)
-            w.writeheader()
-            w.writerows(rows)
-        os.replace(tmp, TRACKS)
-    return retired
-
 
 def main():
-    if not os.path.exists(TRACKS):
+    fields, rows = read_rows()
+    if fields is None:
         print("no tracks.csv")
         return
 
-    retired = age_out(datetime.now(timezone.utc).date())
+    today = datetime.now(timezone.utc).date()
+    retired = age_out(rows, today)
     if retired:
+        write_rows(fields, rows)
         print(f"aged out {retired} track(s) past {AGE_DAYS} days")
 
-    with open(TRACKS, newline="", encoding="utf-8") as f:
-        ids = [
-            r["video_id"] for r in csv.DictReader(f)
-            if r.get("status", "active") == "active" and r.get("video_id")
-        ]
+    ids = eligible_ids(rows)
+    if not ids:
+        print("no eligible track(s) to snapshot")
+        return
 
     print(f"{len(ids)} track(s) to snapshot")
     os.makedirs("data", exist_ok=True)
@@ -124,6 +181,7 @@ def main():
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     written = 0
     failed = 0
+    seen = {}
 
     with open(OUT, "a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS)
@@ -141,18 +199,56 @@ def main():
 
             for item in resp.get("items", []):
                 stats = item.get("statistics", {})
+                views = stats.get("viewCount")
+                if views is None:
+                    continue
+                likes = to_int(stats.get("likeCount", 0))
                 w.writerow({
                     "video_id": item["id"],
                     "snapshot_at": now,
-                    "view_count": as_int(stats.get("viewCount", 0)),
-                    "like_count": as_int(stats.get("likeCount", 0)),
+                    "view_count": to_int(views),
+                    "like_count": likes,
                 })
+                seen[item["id"]] = (to_int(views), likes)
                 written += 1
             time.sleep(0.3)
 
     print(f"wrote {written} snapshot row(s), {failed} batch(es) failed")
+
+    # Refresh tracks.csv: latest stats for what answered, retire repeat no-shows.
+    misses = load_misses()
+    gone = 0
+    for row in rows:
+        vid = row.get("video_id")
+        if not vid or row.get("status", "active") != "active":
+            continue
+        hit = seen.get(vid)
+        if hit:
+            row["latest_views"] = str(hit[0])
+            row["latest_likes"] = str(hit[1])
+            misses.pop(vid, None)
+            continue
+        if vid in ids:
+            misses[vid] = misses.get(vid, 0) + 1
+            if misses[vid] >= MISS_LIMIT:
+                row["status"] = "gone"
+                misses.pop(vid, None)
+                gone += 1
+    if gone:
+        print(f"retired {gone} track(s) missing {MISS_LIMIT}+ runs")
+    write_rows(fields, rows)
+    save_misses(misses)
+
+    subs = record_subs(now)
+    if subs:
+        print(f"recorded {subs} subscriber reading(s)")
+
     if written == 0:
         print("nothing written")
+        sys.exit(1)
+    batches = max(1, len(ids) // BATCH)
+    if failed / batches > FAIL_RATIO:
+        print(f"FAIL: {failed}/{batches} batch(es) failed (> {FAIL_RATIO:.0%})")
         sys.exit(1)
 
 
