@@ -5,55 +5,59 @@ Settled entries get folded into `STATE.md` and deleted from here.
 
 ---
 
+## 2026-11-28 — five-day ingest gap, 52-week age-out, ingest hardening
+
+**A hit song was missing and it was not a filter.** `The Wildcard Club`'s
+`Click Flick` should have charted and never appeared. The MV is on **HYBE
+LABELS**, not on the artist's own channel, and ingestion only ever walks
+`channels.csv` — so there was no code path from the roster to the video. The
+artist channel itself is shorts and teasers, all under `MIN_DURATION` or
+unclassifiable. The channel had been `status: ok` since 11-22 with zero tracks
+the whole time.
+
+**Bigger finding: nothing had been ingested since 11-23.** `ingest.yml` is
+`workflow_dispatch` only. `snapshot.yml` is on cron, so the pipeline looked
+healthy — snapshots firing, charts rebuilding, bot committing — while the
+population sat frozen for five days. The #1 song was 12 days old because nothing
+newer existed to compete with it. The 12-day window also means every release
+from 11-24 onward is permanently short-changed: gains are snapshot deltas, so an
+unseen video's first reading becomes its baseline.
+
+**52-week age-out.** Billboard's recurrent rule was already implemented but keyed
+on `weeks_on_chart`, which cannot see catalog age — a 2013 upload added last week
+reads as one week old. Added a publication rule: `AGE_DAYS = 364`, retired to
+`status: recurrent` by `snapshot.py` before the snapshot read and gated
+independently in `chart.py`. Also fixed `weeks_on_chart` to count the current
+consecutive streak, so a re-entry starts a new run instead of inheriting a dead
+one.
+
+**Ingest hardening.** `uploads()` returns `None` on error so failure is
+distinguishable from an empty channel; `socket_timeout` and retries so one hung
+channel costs 20s; flush every 50 channels so a kill keeps its work; atomic
+writes; exit 1 above a 10% channel-failure ratio; `--deadline` for a clean stop;
+`--tier recent|all` so the daily job only touches channels already holding
+tracks. Timeout 30 → 90.
+
+**Schedule.** `ingest.yml` now runs daily at 04:00 and full-roster Sundays at
+06:00, an hour ahead of the first snapshot slot. It ends with snapshot + chart so
+new tracks get a reading immediately. Kept `group: data-commit` — both it and
+`snapshot.yml` run `chart.py` and would collide on `chart.json`.
+
+**Also fixed while in there:** hidden `viewCount` no longer writes 0 (it became a
+phantom spike on the next delta); `latest_views` / `latest_likes` refresh on
+every snapshot instead of freezing at discovery; `record_subs()` is finally
+called, which is the `subs.csv` gap; deleted videos retire after three
+consecutive no-responses via `snapshot_misses.json`; guarded archive filename
+parsing; ties break toward the newer release.
+
+**Still open:** label channels and shorts-only channels both still contribute
+nothing (needs `extras.csv` or a label flag, plus a short-form path). No
+resurrection path for `recurrent` rows. `aliases.csv` still missing. Offices
+still chart — `Hatsuboshi Gakuen` holds 12 of the top 100. Per-artist cap still
+unbuilt.
+
+**Next:** `extras.csv` for label-hosted releases, then the per-artist cap.
+
+---
+
 ## 2026-11-18 — clean-slate reset, collab split, cleanup audit
-
-The duplicates from yesterday came back on the first sync, and the alias patching
-that was meant to fix them was losing ground. `OFFICE_RE` stripping and a
-`japanese→english` alias table still left twelve artists doubled, because the
-credit strings carried names that no channel title could match.
-
-**Reset instead of patching.** `reset.py` deletes `tracks.csv`, `chart.json`,
-`newest.json` and `archive/` while keeping `channels.csv`, `avatars.csv`,
-`snapshots.csv`, `playlists.json` and `aliases.csv`. `reset.yml` wraps it. Ran
-it, then Add Roster Batch twice. The rebuilt `tracks.csv` came back with English
-names throughout, uniform `roster:` tagging and collab credits in the
-`uploader/partner` form — the partner-detection regression that motivated the
-reset was fixed by adding `load_name_index()` and `partners()` to `ingest.py`.
-
-**Snapshot, then chart.** Snapshots were an hour stale against a file that had
-just been rebuilt, so Snapshot Views ran before Build Weekly Chart. Chart
-published 100/100.
-
-**Duplicate artists were still there.** Marine at #3 and #11, twenty names
-doubled, every one an id-keyed row next to a name-keyed row. Cause: `CH_PREFIX_RE`
-in `title_variants()` strips everything *before* `Ch.` and keeps the office, so
-`Mori Calliope Ch. hololive-EN` yielded `hololive-en` and never `mori calliope`.
-Collab credits could not resolve, fell back to a name key, and opened a second
-slot.
-
-**Collab gain is now split.** Agreed with the operator: two credited artists take
-0.5 each, four take 0.25. Shipped alongside the dedupe — `CH_HEAD_RE`, a direct
-canonical-name→id index, office stripping before the divisor, credit dedupe,
-divisor floor of 1, whole-number `video_count`, share rather than raw figure in
-`top_video`, and a merge pass for anything that still keys on a name. Verified
-live: Marine's top video reads 20,078 against a raw 40,157, duplicates gone.
-
-**Cleanup audit.** Mapped every file. `resolve.py`, `autopick.py`, `resolve.yml`,
-`discover.py`, `siblings.py` and `collect.py` are dead — the first pair replaced
-by `roster.csv` + `sync.py`, the second pair still pointed at `old.vsing.info`,
-the last writing a `top10.json` nothing reads. `roster.txt` is dead to the
-pipeline but `app.py` still counts its lines. `docs/` rewritten against the tree.
-
-**Still broken / open:**
-- `data/aliases.csv` is missing from the repo. `ingest.py` guards it with
-  `os.path.exists`, so it fails silently and partner detection loses its
-  Japanese half. Highest priority.
-- `is_office()` only fires on unresolved names, so offices that resolve to a
-  channel id still chart — `hololive` at #4, plus EN, ID, ReGLOSS, NIJISANJI EN.
-  The check has to move ahead of resolution.
-- No per-artist video cap, so catalogue size still decides the artist chart.
-- `app.py` copy still wrong in three places, now including the missing note that
-  collab gain is divided.
-- `classify()`, `playlists.py` `Ep N` bug, `prune.py` all untouched.
-
-**Next:** rebuild `aliases.csv`, then move the office check ahead of resolution.
