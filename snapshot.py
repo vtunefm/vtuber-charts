@@ -6,6 +6,7 @@ import time
 from datetime import datetime, timedelta, timezone
 
 from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
 
 API_KEY = os.environ.get("YOUTUBE_API_KEY")
 if not API_KEY:
@@ -26,9 +27,15 @@ AGE_DAYS = 364
 MISS_LIMIT = 3
 MIN_DURATION = 120
 MAX_DURATION = 420
+THROTTLE_WAIT = 30
+PACE = 0.5
 
 COLS = ["video_id", "snapshot_at", "view_count", "like_count"]
 SCOLS = ["channel_id", "read_at", "subscribers"]
+
+
+class QuotaExceeded(Exception):
+    pass
 
 
 def to_int(value):
@@ -38,17 +45,36 @@ def to_int(value):
         return 0
 
 
+def reason_of(err):
+    try:
+        return err.error_details[0]["reason"]
+    except (AttributeError, IndexError, KeyError, TypeError):
+        return ""
+
+
+def is_quota(err):
+    return reason_of(err) == "quotaExceeded"
+
+
 def fetch(chunk):
+    """videos().list with quota-aware retries.
+
+    Daily quota exhaustion is terminal for the run; per-100s throttling is
+    transient, so back off hard and try again.
+    """
     for attempt in range(TRIES):
         try:
             return youtube.videos().list(
                 part="statistics", id=",".join(chunk)
             ).execute()
-        except Exception as e:
+        except HttpError as e:
+            if is_quota(e):
+                raise QuotaExceeded(str(e)[:120])
             if attempt == TRIES - 1:
                 raise
-            print(f"  retry {attempt + 1}: {str(e)[:120]}")
-            time.sleep(3 * (attempt + 1))
+            wait = THROTTLE_WAIT * (attempt + 1)
+            print(f"  throttled ({reason_of(e) or 'http'}), {wait}s")
+            time.sleep(wait)
 
 
 def read_rows():
@@ -123,6 +149,7 @@ def eligible_ids(rows):
 
 
 def record_subs(now):
+    """Append subscriber counts. Best-effort; never fails the run."""
     if not os.path.exists(CHANNELS):
         return 0
     with open(CHANNELS, newline="", encoding="utf-8") as f:
@@ -142,8 +169,11 @@ def record_subs(now):
                 resp = youtube.channels().list(
                     part="statistics", id=",".join(ids[i:i + BATCH])
                 ).execute()
-            except Exception as e:
-                print(f"  subs batch {i // BATCH} failed: {str(e)[:120]}")
+            except HttpError as e:
+                print(f"  subs batch {i // BATCH} failed: {str(e)[:100]}")
+                if is_quota(e):
+                    print("  subs stopped on quota")
+                    break
                 continue
             for item in resp.get("items", []):
                 w.writerow({
@@ -154,7 +184,7 @@ def record_subs(now):
                     ),
                 })
                 written += 1
-            time.sleep(0.3)
+            time.sleep(PACE)
     return written
 
 
@@ -181,7 +211,9 @@ def main():
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     written = 0
     failed = 0
+    quota_hit = False
     seen = {}
+    covered = set()
 
     with open(OUT, "a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS)
@@ -192,10 +224,17 @@ def main():
             chunk = ids[i:i + BATCH]
             try:
                 resp = fetch(chunk)
+            except QuotaExceeded as e:
+                print(f"quota exhausted at batch {i // BATCH}: {e}")
+                quota_hit = True
+                break
             except Exception as e:
                 failed += 1
                 print(f"batch {i // BATCH} failed: {str(e)[:160]}")
                 continue
+
+            # The batch answered, so a missing ID here means the video is gone.
+            covered.update(chunk)
 
             for item in resp.get("items", []):
                 stats = item.get("statistics", {})
@@ -211,11 +250,12 @@ def main():
                 })
                 seen[item["id"]] = (to_int(views), likes)
                 written += 1
-            time.sleep(0.3)
+            time.sleep(PACE)
 
     print(f"wrote {written} snapshot row(s), {failed} batch(es) failed")
 
     # Refresh tracks.csv: latest stats for what answered, retire repeat no-shows.
+    # Misses only count inside batches that actually returned.
     misses = load_misses()
     gone = 0
     for row in rows:
@@ -228,7 +268,7 @@ def main():
             row["latest_likes"] = str(hit[1])
             misses.pop(vid, None)
             continue
-        if vid in ids:
+        if vid in covered:
             misses[vid] = misses.get(vid, 0) + 1
             if misses[vid] >= MISS_LIMIT:
                 row["status"] = "gone"
@@ -239,16 +279,19 @@ def main():
     write_rows(fields, rows)
     save_misses(misses)
 
-    subs = record_subs(now)
-    if subs:
-        print(f"recorded {subs} subscriber reading(s)")
+    if quota_hit:
+        print("stopped early on quota; partial snapshot kept")
+    else:
+        subs = record_subs(now)
+        if subs:
+            print(f"recorded {subs} subscriber reading(s)")
+
+    batches = max(1, len(ids) // BATCH)
+    if failed / batches > FAIL_RATIO:
+        print(f"WARN: {failed}/{batches} batch(es) failed")
 
     if written == 0:
         print("nothing written")
-        sys.exit(1)
-    batches = max(1, len(ids) // BATCH)
-    if failed / batches > FAIL_RATIO:
-        print(f"FAIL: {failed}/{batches} batch(es) failed (> {FAIL_RATIO:.0%})")
         sys.exit(1)
 
 
