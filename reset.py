@@ -19,7 +19,8 @@ if os.path.isdir(ARCHIVE):
     removed += 1
 
 for keep in ("channels.csv", "avatars.csv", "snapshots.csv", "playlists.json",
-             "aliases.csv", "subs.csv", "artist_channels.csv", "season.json"):
+             "aliases.csv", "subs.csv", "artist_channels.csv", "season.json",
+             "rejects.csv", "probe_log.csv"):
     path = os.path.join(DATA, keep)
     print(f"kept {path}" if os.path.exists(path) else f"absent {path}")
 
