@@ -281,6 +281,9 @@ def main():
 
     if quota_hit:
         print("stopped early on quota; partial snapshot kept")
+        if written == 0:
+            print("nothing written — quota exhausted before any read; not a failure")
+            return
     else:
         subs = record_subs(now)
         if subs:
