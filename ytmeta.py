@@ -2,11 +2,23 @@ import os
 import re
 
 from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
 
 API_KEY = os.environ.get("YOUTUBE_API_KEY")
 youtube = build("youtube", "v3", developerKey=API_KEY) if API_KEY else None
 
 DUR_RE = re.compile(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?")
+
+
+class QuotaExceeded(Exception):
+    pass
+
+
+def reason_of(err):
+    try:
+        return err.error_details[0]["reason"]
+    except (AttributeError, IndexError, KeyError, TypeError):
+        return ""
 
 
 def parse_duration(iso):
@@ -27,8 +39,13 @@ def fetch_meta(ids):
                 part="snippet,statistics,contentDetails",
                 id=",".join(ids[i:i + 50]),
             ).execute()
+        except HttpError as e:
+            if reason_of(e) == "quotaExceeded":
+                raise QuotaExceeded(str(e)[:120])
+            print(f"meta batch failed: {str(e)[:100]}")
+            continue
         except Exception as e:
-            print(f"meta batch failed: {e}")
+            print(f"meta batch failed: {str(e)[:100]}")
             continue
         for item in resp.get("items", []):
             sn = item.get("snippet", {})
