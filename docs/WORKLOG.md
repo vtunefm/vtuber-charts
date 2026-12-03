@@ -5,6 +5,29 @@ Settled entries get folded into `STATE.md` and deleted from here.
 
 ---
 
+## 2026-12-03 — ingest ledger, rotation, batching (built, unrun)
+
+Newest feed frozen at 11-23. Cause was not one bug but three: rejects were
+never recorded so they were re-fetched and re-rejected every run; metadata
+was fetched one video at a time instead of 50; and the probe order was a
+stable sort with no rotation, so the tail of the roster was never reached
+on any run. `--tier recent` also excluded zero-track channels, hiding new
+additions from the daily job entirely.
+
+Landed a rejection ledger (`data/rejects.csv`, 365-day prune, reason
+column), a rotation clock (`data/probe_log.csv`, never-probed then
+oldest-probe), bounded probing (5 daily, 120 on `all`), batched metadata,
+a `recent` tier that includes zero-track channels, a coverage report with a
+90% floor, and a clean quota exit in `ingest.py` and `snapshot.py`. Crons
+moved past the 08:00 UTC reset; ingest is `continue-on-error` so partial
+work commits.
+
+**Unverified — no run has happened.** Full plan, run procedure, acceptance
+criteria and rollback are in `docs/LEDGER_PLAN.md`. Next session: follow it.
+`STATE.md` is deliberately untouched until the first sweep is clean.
+
+---
+
 ## 2026-11-28 — five-day ingest gap, 52-week age-out, ingest hardening
 
 **A hit song was missing and it was not a filter.** `The Wildcard Club`'s
@@ -61,3 +84,5 @@ unbuilt.
 ---
 
 ## 2026-11-18 — clean-slate reset, collab split, cleanup audit
+
+(Settled; body folded into `STATE.md`.)
