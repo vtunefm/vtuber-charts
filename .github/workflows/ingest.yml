@@ -2,8 +2,8 @@ name: Ingest Approved Channels
 
 on:
   schedule:
-    - cron: '0 4 * * *'     # daily, active channels
-    - cron: '0 6 * * 0'     # Sunday, full roster sweep
+    - cron: '15 8 * * *'     # daily, just after the 08:00 UTC quota reset
+    - cron: '45 8 * * 0'     # Sunday, full roster sweep
   workflow_dispatch:
     inputs:
       tier:
@@ -37,15 +37,22 @@ jobs:
         id: tier
         run: |
           if [ -n "${{ github.event.inputs.tier }}" ]; then
-            echo "tier=${{ github.event.inputs.tier }}" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "0 6 * * 0" ]; then
-            echo "tier=all" >> "$GITHUB_OUTPUT"
+            TIER="${{ github.event.inputs.tier }}"
+          elif [ "${{ github.event.schedule }}" = "45 8 * * 0" ]; then
+            TIER=all
           else
-            echo "tier=recent" >> "$GITHUB_OUTPUT"
+            TIER=recent
+          fi
+          echo "tier=$TIER" >> "$GITHUB_OUTPUT"
+          if [ "$TIER" = "all" ]; then
+            echo "deadline=60" >> "$GITHUB_OUTPUT"
+          else
+            echo "deadline=20" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Ingest
-        run: python ingest.py --tier "${{ steps.tier.outputs.tier }}" --deadline 60
+        continue-on-error: true
+        run: python ingest.py --tier "${{ steps.tier.outputs.tier }}" --deadline "${{ steps.tier.outputs.deadline }}"
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
 
