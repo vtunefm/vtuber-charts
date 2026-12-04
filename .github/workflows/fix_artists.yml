@@ -1,0 +1,53 @@
+name: Backfill Artist Credits
+
+on:
+  workflow_dispatch:
+    inputs:
+      write:
+        description: 'Apply changes (blank = dry run)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - run: pip install requests google-api-python-client yt-dlp
+
+      - name: Backfill
+        run: |
+          if [ "${{ github.event.inputs.write }}" = "true" ]; then
+            python fix_artists.py --write
+          else
+            python fix_artists.py
+          fi
+
+      - name: Commit
+        if: ${{ github.event.inputs.write == 'true' }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --quiet && git diff --staged --quiet; then exit 0; fi
+          git commit -m "Backfill artist credits"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            echo "push failed, retry $i"
+            sleep $((i * 5))
+          done
+          exit 1
