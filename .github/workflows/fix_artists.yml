@@ -7,6 +7,10 @@ on:
         description: 'Apply changes (blank = dry run)'
         type: boolean
         default: false
+      rebuild:
+        description: 'Rebuild from scratch (drop stale credits)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -34,11 +38,11 @@ jobs:
 
       - name: Backfill
         run: |
-          if [ "${{ github.event.inputs.write }}" = "true" ]; then
-            python fix_artists.py --write
-          else
-            python fix_artists.py
-          fi
+          ARGS=""
+          if [ "${{ github.event.inputs.write }}" = "true" ]; then ARGS="$ARGS --write"; fi
+          if [ "${{ github.event.inputs.rebuild }}" = "true" ]; then ARGS="$ARGS --rebuild"; fi
+          echo "running: python fix_artists.py$ARGS"
+          python fix_artists.py $ARGS
 
       - name: Commit
         if: ${{ github.event.inputs.write == 'true' }}
