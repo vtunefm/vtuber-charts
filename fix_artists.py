@@ -20,7 +20,6 @@ TCOLS = [
 BRACKET_RE = re.compile(r"【[^】]*】|\([^)]*\)|\[[^\]]*\]|（[^）]*）")
 SEP_RE = re.compile(r"[./|‐–—\-!！:：・、，,＆&×+]")
 WORD_SEP_RE = re.compile(r"\b(?:feat|ft|with|and|vs)\b\.?", re.I)
-CH_PREFIX_RE = re.compile(r"^.*?ch[.。]\s*", re.I)
 CH_SUFFIX_RE = re.compile(r"[\s.。]*ch[.。]?\s*$", re.I)
 TRAIL_RE = re.compile(r"[\s\-–—・!！:：。]+$")
 
@@ -29,11 +28,28 @@ STOP_WORDS = {
     "vtuber", "channel", "official",
 }
 
+# Agencies, branches and units. These are groups, not people: a title that
+# only says "hololive" or "nijisanji en" must not attribute a member, so
+# these are never used as match keys. Matched by prefix so branch suffixes
+# ("hololiveid", "nijisanji en", "regloss") are covered too.
+AGENCY_WORDS = {
+    "nijisanji", "hololive", "holostars", "regloss", "flow glow",
+    "chromashift", "advent", "justice", "holojustice", "vspo",
+    "phase connect", "idol corp", "prism project", "kamitsubaki",
+    "neo-porte", "rilise", "aogiri high school", "akavirtual",
+}
+AGENCY_FLAT = tuple(w.replace(" ", "") for w in AGENCY_WORDS)
+
 
 def _ok(v):
     if len(v) >= MIN_NAME:
         return True
     return len(v) >= MIN_NAME_CJK and not re.search(r"[0-9a-z]", v)
+
+
+def _is_agency(key):
+    flat = key.replace(" ", "")
+    return any(flat.startswith(w) for w in AGENCY_FLAT)
 
 
 def name_variants(text):
@@ -46,8 +62,7 @@ def name_variants(text):
         f = TRAIL_RE.sub("", frag.strip())
         if not f:
             continue
-        for cand in (f, CH_PREFIX_RE.sub("", f).strip(),
-                     CH_SUFFIX_RE.sub("", f).strip()):
+        for cand in (f, CH_SUFFIX_RE.sub("", f).strip()):
             c = TRAIL_RE.sub("", cand)
             if c and _ok(c):
                 out.add(c)
@@ -144,7 +159,11 @@ def main():
                   if r.get("status") == "ok" and r.get("channel_id")]
 
     index = load_name_index(roster)
+    agency = sorted(k for k in index if _is_agency(k))
+    for k in agency:
+        index.pop(k)
     print(f"{len(index)} title alias(es)")
+    print(f"ignoring {len(agency)} agency tag(s): {', '.join(agency[:10])}")
 
     tracks = read_tracks()
     changes = 0
@@ -153,8 +172,9 @@ def main():
         title = row.get("video_name") or row.get("music_name") or ""
         current = [a.strip() for a in (row.get("artists") or "").split("/") if a.strip()]
         base = [owner] if (args.rebuild and owner) else current
-        extra = [n for n, _ in partners(title, owner, index) if n not in base]
-        marks = {n: g for n, g in partners(title, owner, index)}
+        found = partners(title, owner, index)
+        marks = {n: g for n, g in found}
+        extra = [n for n, _ in found if n not in base]
         new = "/".join(base + extra)
         if new == (row.get("artists") or ""):
             continue
