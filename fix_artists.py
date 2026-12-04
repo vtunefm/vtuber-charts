@@ -32,18 +32,20 @@ STOP_WORDS = {
 }
 
 # Orgs, branches and units whose members are always named separately in the
-# same title. A tag from this list would hand a share to one arbitrary member,
-# so it is dropped. Prefix-matched on the flattened key, so "ホロライブ所属",
-# "hololive english" and "nijisanji en" are all covered.
+# same title, or which never appear in a title at all. A tag from this list
+# would hand a share to one arbitrary member, so it is dropped. Prefix-matched
+# on the flattened key, so "ホロライブ所属", "hololive english" and
+# "にじさんじカゲプロ" are all covered.
 AGENCY_WORDS = {
-    "nijisanji", "hololive", "holostars", "regloss", "flow glow", "holox",
-    "uproar", "chromashift", "advent", "justice", "holojustice", "vspo",
-    "v-dere", "v4mirai", "svp", "aegis-link", "izigenia", "cosmia",
-    "ephemira", "cozycazt", "takara live", "first stage production",
-    "whicker butler", "reverie", "pandavva", "vfleet", "v2v", "gynoid",
-    "arp", "promisu", "iriam", "stellive", "kmnz", "phase connect",
-    "idol corp", "prism project", "kamitsubaki", "neo-porte", "rilise",
-    "aogiri high school", "akavirtual", "ホロライブ", "ホロスターズ", "期生",
+    "nijisanji", "にじさんじ", "hololive", "holostars", "regloss",
+    "flow glow", "holox", "chromashift", "advent", "justice",
+    "holojustice", "vspo", "v-dere", "v4mirai", "svp", "aegis-link",
+    "izigenia", "cosmia", "ephemira", "cozycazt", "takara live",
+    "first stage production", "whicker butler", "reverie", "pandavva",
+    "vfleet", "v2v", "gynoid", "arp", "promisu", "iriam", "stellive",
+    "phase connect", "idol corp", "prism project", "kamitsubaki",
+    "neo-porte", "rilise", "aogiri high school", "akavirtual",
+    "ホロライブ", "ホロスターズ", "期生",
 }
 AGENCY_FLAT = tuple(w.replace(" ", "").replace("-", "") for w in AGENCY_WORDS)
 
@@ -68,8 +70,9 @@ def name_variants(text):
     if not raw:
         return set()
     low = _norm(raw)
+    bare = BRACKET_RE.sub(" ", raw)
     cands = set()
-    for frag in (raw, low, *SEP_RE.split(raw)):
+    for frag in (raw, low, bare, *SEP_RE.split(raw), *SEP_RE.split(bare)):
         f = frag.strip()
         if not f:
             continue
