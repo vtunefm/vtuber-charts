@@ -7,6 +7,7 @@ CHANNELS = "data/channels.csv"
 ALIASES = "data/aliases.csv"
 TRACKS = "data/tracks.csv"
 MIN_NAME = 4
+MIN_NAME_CJK = 2
 
 TCOLS = [
     "video_id", "video_name", "music_name", "artist_name", "channel_name",
@@ -16,26 +17,35 @@ TCOLS = [
 ]
 
 BRACKET_RE = re.compile(r"【[^】]*】|\([^)]*\)|\[[^\]]*\]|（[^）]*）")
-SEP_RE = re.compile(r"[/|‐–—!！:：・]")
-CH_PREFIX_RE = re.compile(r"^.*?\bch\.?\s+", re.I)
-CH_SUFFIX_RE = re.compile(r"\s*ch\.?\s*$", re.I)
-TRAIL_RE = re.compile(r"[\s\-–—・!！:：]+$")
+SEP_RE = re.compile(r"[./|‐–—\-!！:：・、，,＆&×+]")
+WORD_SEP_RE = re.compile(r"\b(?:feat|ft|with|and|vs)\b\.?", re.I)
+CH_PREFIX_RE = re.compile(r"^.*?ch[.。]\s*", re.I)
+CH_SUFFIX_RE = re.compile(r"[\s.。]*ch[.。]?\s*$", re.I)
+TRAIL_RE = re.compile(r"[\s\-–—・!！:：。]+$")
+
+
+def _ok(v):
+    if len(v) >= MIN_NAME:
+        return True
+    return len(v) >= MIN_NAME_CJK and not re.search(r"[0-9a-z]", v)
 
 
 def name_variants(text):
     low = (text or "").lower()
     if not low:
         return set()
-    stripped = BRACKET_RE.sub(" ", low)
+    stripped = WORD_SEP_RE.sub(" / ", BRACKET_RE.sub(" ", low))
     out = set()
     for frag in [low, stripped, *SEP_RE.split(stripped)]:
         f = TRAIL_RE.sub("", frag.strip())
         if not f:
             continue
-        out.add(f)
-        out.add(CH_PREFIX_RE.sub("", f).strip())
-        out.add(CH_SUFFIX_RE.sub("", f).strip())
-    return {v for v in out if len(v) >= MIN_NAME}
+        for cand in (f, CH_PREFIX_RE.sub("", f).strip(),
+                     CH_SUFFIX_RE.sub("", f).strip()):
+            c = TRAIL_RE.sub("", cand)
+            if c and _ok(c):
+                out.add(c)
+    return out
 
 
 def load_name_index(channels):
