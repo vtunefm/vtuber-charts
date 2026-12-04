@@ -253,18 +253,28 @@ def load_avatars():
 def load_channels():
     """channel_id -> canonical name, plus every accepted spelling -> that name."""
     by_id, alias = {}, {}
-    if not os.path.exists(CHANNELS):
-        return by_id, alias
-    with open(CHANNELS, newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            cid = (row.get("channel_id") or "").strip()
-            name = (row.get("name") or "").strip()
-            if not cid or not name or row.get("status") != "ok":
-                continue
-            by_id[cid] = name
-            alias[name.lower()] = name
-            for v in title_variants(row.get("channel_title")):
-                alias.setdefault(v, name)
+    if os.path.exists(CHANNELS):
+        with open(CHANNELS, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                cid = (row.get("channel_id") or "").strip()
+                name = (row.get("name") or "").strip()
+                if not cid or not name or row.get("status") != "ok":
+                    continue
+                by_id[cid] = name
+                alias[name.lower()] = name
+                for v in title_variants(row.get("channel_title")):
+                    alias.setdefault(v, name)
+    if os.path.exists(CREDITS):
+        with open(CREDITS, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                a = (row.get("alias") or "").strip()
+                cid = (row.get("channel_id") or "").strip()
+                name = (row.get("name") or "").strip()
+                if not a or not cid or not name:
+                    continue
+                by_id.setdefault(cid, name)
+                for v in title_variants(a):
+                    alias.setdefault(v, name)
     return by_id, alias
 
 
@@ -461,25 +471,28 @@ def main():
             elif len(credits) > 1:
                 splits += 1
 
-        share = song["views_gained"] / max(1, len(credits))
+        owner_key = owner_id or owner_name.lower()
+        weight = {k: (1.0 if k == owner_key else PARTNER_WEIGHT) for k in credits}
+        weight.setdefault(owner_key, 1.0)
+        unit = song["views_gained"] / sum(weight.values())
 
-        for name, cid in credits.values():
+        for ckey, (name, cid) in credits.items():
             if not name:
                 continue
             key = cid or name.lower()
             rec = artists.setdefault(key, {
                 "name": name, "display": name, "gain": 0.0, "count": 0,
-                "top": song, "top_share": share, "channel_id": cid,
+                "top": song, "top_share": unit * weight[ckey], "channel_id": cid,
                 "channel_url": "", "picture": "",
             })
             if cid and not rec["channel_url"]:
                 rec["channel_url"] = CHANNEL.format(cid)
                 rec["picture"] = avatars.get(cid, "")
-            rec["gain"] += share
+            rec["gain"] += unit * weight[ckey]
             rec["count"] += 1
             if song["views_gained"] > rec["top"]["views_gained"]:
                 rec["top"] = song
-                rec["top_share"] = share
+                rec["top_share"] = unit * weight[ckey]
 
     # Carry last week's artists in at zero too, so the artist grid holds shape.
     for entry in (load_week(past_week)[1] if past_week else []):
