@@ -5,6 +5,65 @@ Settled entries get folded into `STATE.md` and deleted from here.
 
 ---
 
+## 2026-12-04 — artist credits: three regressions closed, seven false positives opened
+
+**The first sweep over-credited, and every cause was a rule gap, not a typo.**
+にじさんじ was left off `AGENCY_WORDS`, so the kanji tag became a three-person
+key and ten Ange Katrina rows plus six Derem Kado rows picked up Kisara, Seffyna
+and Senri Ayumu. `uproar` and `kmnz` were on the stoplist, so SDLsH3zakpc lost
+all three UPROAR members and CXQN1eVmzMA lost KMNZ — the same class as
+`floratelier` and `lucid`: both are groups with their own channel whose titles
+name the members. `name_variants` split only the raw string, so `leeandlie` was
+reachable only from the bracket-stripped form and AmaLee dropped off TEXfmUHtGSQ.
+
+**Fixed and re-run.** にじさんじ added to `AGENCY_WORDS`; Derem survives through
+her own デレム and カド keys. `uproar` and `kmnz` removed. Variant fragments now
+iterate `(raw, low, bare, *SEP_RE.split(raw), *SEP_RE.split(bare))`.
+`data/credits.csv` committed — it had never existed, so every prior run logged
+`no credits.csv — index is roster-only`. A Rebuild chart step went into
+`fix_artists.yml` between Backfill and Commit, `continue-on-error`, because
+`chart.json` predated all three runs and the `PARTNER_WEIGHT` split never
+executed at all.
+
+**Verified in b2c70d6.** Ange and Derem rows collapsed to solo on both channels.
+UPROAR members back on SDLsH3zakpc, 6LP-o2f2FN4 and I9-vvGNQyoo; KMNZ back on
+all five rows. AmaLee back on TEXfmUHtGSQ. Chloe back on all fifteen. Kanata,
+Calliope and Suisei landed on their real collaborations. `chart.json`
+regenerated inside the same commit — `generated_at` equals the commit timestamp,
+so the chart step fires in-run rather than after it.
+
+**What the second sweep opened.** Seven single-word keys now match song titles:
+MIRA on p9utBgC01ZE, Cherry Bomb on BfysS3tJ-i4, Requiem on ZkFSQx7wyW4, Femme
+Fatale on om-51wRpYI, Achichi Mela on _sfBImlV06Y and T1f-eLYFY8M (matching
+"Mela!"), and Amane Kanata on TkgTYu5jFDo ("Haruka **Kanata**") and
+40WoArsMQgQ ("Kyoukai no **Kanata**"). Same class as the saki/Yuki/Mizuki
+stoplist item.
+
+**Separately, originals are being credited as performers.** Suisei gained 38
+tracks and Calliope 14, most of them covers *of* their songs where they do not
+sing — `covered by X` and `Orig. X` patterns. Suisei's `video_count` went 15 →
+21; Calliope 9 → 12 and 43 → 31. Needs a call: song-credit model (keep) or gate
+aliases to collaborator positions (strip).
+
+**Also found: the alias table covers only the six ID-branch members and the
+graduates.** Kanji roster names never match. E1iij_aF74s keeps Ayame and Chloe
+while 月ノ美兎, 天宮こころ, 兎咲ミミ and 胡桃のあ vanish; 町田ちま, 戌亥とこ,
+ネリッサ・レイヴンクロフト, ときのそら, 本間ひまわり and 八雲べに drop the same way.
+
+**Chart swing to eyeball:** Ange 74 → 52, Derem off the chart entirely, Senri
+Ayumu new at 95, Doppio new at 100. Consistent with uploader-full-credit, but the
+swing is the fix itself, not drift.
+
+**Still open:** the seven false-positive keys, the kanji alias block, the
+originals decision, the two-character CJK particle case (水槽 inside
+ミレニアの水槽, SGairMVxiE8), and `ingest.py` still opening the missing
+`aliases.csv` instead of `credits.csv`, so fresh rows come in owner-only.
+
+**Next:** one patch covering the stoplist keys and the kanji block, plus whichever
+way the originals call goes. Dry run before `--write --rebuild`.
+
+---
+
 ## 2026-12-03 — ingest ledger, rotation, batching (built, unrun)
 
 Newest feed frozen at 11-23. Cause was not one bug but three: rejects were
