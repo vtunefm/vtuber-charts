@@ -29,6 +29,9 @@ jobs:
 
       - run: pip install requests google-api-python-client yt-dlp
 
+      - name: Compile check
+        run: python -m py_compile ingest.py chart.py snapshot.py fix_artists.py ytmeta.py
+
       - name: Backfill
         run: |
           if [ "${{ github.event.inputs.write }}" = "true" ]; then
