@@ -1,7 +1,8 @@
 # Ingest ledger and rotation — built, not yet run
 
-Status: code committed 2026-12-03, **unverified**. Nothing has executed.
-First sweep is pending. Read this whole file before touching anything.
+Status: code committed 2026-12-03/04, **unverified**. Nothing has executed
+except one daily `recent` pass on 12-04, which worked. First full sweep is
+pending. Read this whole file before touching anything.
 
 ## Why
 
@@ -26,27 +27,50 @@ and never resumed.
 Quota was the visible failure (403 at `snapshot.py` batch 0, mid `add.yml`)
 but not the cause. See `docs/STATE.md` for the quota arithmetic.
 
+## Classifier: type is a label, not a gate
+
+**Settled 2026-12-04.** `classify()` returns `cover`, `original`, or empty.
+Empty never rejects. The `type != "unknown"` gate is gone from `chart.py`
+and `snapshot.py`.
+
+The duration window was already doing the real filtering — non-songs are
+overwhelmingly shorts or streams, and both are outside 120–420s. The
+classifier only ever decided *inside* the window, and everything it got
+wrong was a false reject, concentrated in bare Japanese titles that carry no
+marker at all. Keyword matching cannot fix those.
+
+Costs, both accepted: some 2–7 minute clips and highlight reels will enter
+the chart, but `MIN_GAIN = 1` and gain ranking keep them off it. The
+Original/Cover award split has no data source until the classifier improves;
+the awards are unbuilt so nothing is blocked.
+
+`rejects.csv` is now purely duration-based: `short`, `long`, `meta_fail`.
+Rows with `rejected_at == "unknown"` are ignored on read and dropped on
+write, so the file self-cleans and the ~100 existing `unknown` rows stop
+suppressing real songs. The same rows already in `tracks.csv` become
+eligible on the next chart build with no re-ingest.
+
 ## What changed
 
 | File | Change |
 |---|---|
 | `ytmeta.py` | `fetch_meta` raises `QuotaExceeded` instead of swallowing it. Adds `reason_of`. |
-| `ingest.py` | Ledger read/write with 365-day prune; `PROBE` 5 / `PROBE_MAX` 120; batched metadata (50/call); rotation sort via `probe_log.csv`; `recent` tier now includes zero-track channels; coverage report and 90% floor warning; quota handled cleanly. |
-| `snapshot.py` | Exits 0 when quota is hit and nothing was written, instead of failing the run. |
+| `ingest.py` | Ledger read/write with 365-day prune; `PROBE` 5 / `PROBE_MAX` 120; batched metadata (50/call); rotation sort via `probe_log.csv`; `recent` tier includes zero-track channels; coverage report and 90% floor warning; quota handled cleanly; `classify()` returns empty instead of `unknown`. |
+| `chart.py` | `type != "unknown"` removed from the eligible filter. |
+| `snapshot.py` | Same gate removed from `eligible_ids`. Exits 0 when quota is hit and nothing was written. |
 | `reset.py` | Keeps `rejects.csv` and `probe_log.csv`. |
 | `.github/workflows/ingest.yml` | Crons moved to 08:15 daily / 08:45 Sunday, after the 08:00 UTC reset. Deadline resolves by tier (20 / 60). Ingest step is `continue-on-error` so partial work still commits. |
 
 New data files, both created automatically:
 
 - `data/rejects.csv` — `video_id, channel_id, channel_name, song_title,
-  rejected_at, date`. `rejected_at` is `short` / `long` / `unknown` /
-  `meta_fail`. Sorted by channel name then date. Pruned at 365 days on
-  every write. **Committed, never edit except to delete a row.**
+  rejected_at, date`. Sorted by channel name then date. Pruned at 365 days
+  on every write. **Committed, never edit except to delete a row.**
 - `data/probe_log.csv` — `channel_id, last_probed_at`. Rotation clock.
   **Committed, never edit.**
 
-`MAX_ADD` still caps accepted rows per run at 4000. It no longer bounds
-metadata calls — the probe depth and `PER_CHANNEL` do.
+`MAX_ADD` still caps accepted rows per run at 4000. It does not bound
+metadata calls — probe depth and `PER_CHANNEL` do.
 
 ## Run procedure
 
@@ -54,54 +78,51 @@ Run from the Actions tab, not the CLI. Mobile web is fine: Actions →
 Ingest Approved Channels → Run workflow → tier `all`.
 
 1. Take a copy of `data/tracks.csv` before the first run.
-2. Run with tier `all`. Expect the 60-minute deadline to be hit. Expect
-   low coverage and a large `dropped` count. **Neither is a failure** —
-   the run is building the ledger.
-3. Re-run until `coverage:` reads 100% and `rejects:` stops climbing
-   between runs.
-4. Read the summary lines. `quota hit: True` is clean. `failed` above 10%
-   is not.
-5. Open `data/rejects.csv` and scan for false rejections. `unknown` is the
-   weak classifier and that is where they will sit. Delete any row that is
-   plainly a real song, then re-run ingest on that channel with tier
-   `all` so the deep probe re-examines it.
-6. Only once coverage is 100% and the list is clean, leave the crons alone.
+2. Run with tier `all`. Expect the 60-minute deadline to be hit. **Not a
+   failure** — the run is building the ledger.
+3. Re-run until `coverage:` reads 100% and `rejects:` stops climbing.
+4. Read the summary. `quota hit: True` is clean. `failed` above 10% is not.
+5. Open `data/rejects.csv` and scan for false rejections. Only `short` and
+   `long` remain; `short` rows are the ones most likely to be real songs
+   stuck behind the missing short-form path.
+6. Once coverage is 100%, leave the crons alone.
 
 ## Acceptance
 
 - `coverage:` reaches 100% across re-runs.
-- `rejects:` holds steady between runs (not climbing).
+- `rejects:` holds steady between runs.
 - `The Wildcard Club` appears in `rejects.csv` once and stops consuming
   quota.
-- `newest.json` picks up releases after 2026-11-23.
-- Daily runs show `quota hit: False` and finish well inside 20 minutes.
+- `newest.json` picks up releases after 2026-11-23. **Confirmed working
+  12-04** — five entries dated that day.
+- Daily runs show `quota hit: False` and finish inside 20 minutes.
 
 ## Rollback
 
-`git revert` the commit. `rejects.csv` and `probe_log.csv` are inert if
-left behind — nothing outside `ingest.py` reads them. `snapshot.py`'s
-exit-code change is independent and safe to keep.
+`git revert`. `rejects.csv` and `probe_log.csv` are inert if left behind —
+nothing outside `ingest.py` reads them.
 
 ## Open risks
 
-- **Unverified.** No run has happened. The batching path in particular has
-  not been exercised against a live channel.
-- `unknown` false rejects are the expected failure mode. Mitigated by
-  review, not by code. Widening `classify()` is still open item 3 in
-  `STATE.md`.
-- Coverage 100% is only reachable because the roster fits in repeated
-  runs. If the roster grows past what the deadline covers per week,
-  `COVERAGE_FLOOR` will fire every run and the floor needs raising with
-  it.
+- **Unverified beyond one daily pass.** The batched path and the `all` depth
+  have not been exercised.
+- Removing the type gate admits some non-song video in the 2–7 minute
+  window. Accepted for now; watch the chart for junk and revisit if it
+  climbs.
+- Coverage 100% is only reachable because the roster fits in repeated runs.
+  If it outgrows the deadline, `COVERAGE_FLOOR` fires every run and needs
+  raising with it.
+- The short-form path still does not exist. Every `short` reject is
+  permanent until it does, and that includes real short covers.
 
 ## Folding into STATE.md
 
 When the first sweep is clean:
 
-- Move `rejects.csv` and `probe_log.csv` into the Data files section.
-- Update the `ingest.py` row and the `ingest.yml` row in the Workflows
-  table.
-- Add a settled decision for the rotation order and the ledger, with the
-  reason.
-- Add `aliases.csv` to the ledger's known-set once open item 1 lands.
+- Move `rejects.csv` and `probe_log.csv` into Data files.
+- Update the `ingest.py` row and the `ingest.yml` row.
+- Add a settled decision for the rotation order, the ledger, and type-as-a-
+  label, each with its reason.
+- Rewrite open item 3 to cover classification quality for the awards, not
+  eligibility.
 - Add a worklog entry, then delete this file's entry from the worklog.
