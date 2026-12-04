@@ -44,6 +44,10 @@ jobs:
           echo "running: python fix_artists.py$ARGS"
           python fix_artists.py $ARGS
 
+      - name: Rebuild chart
+        continue-on-error: true
+        run: python chart.py
+
       - name: Commit
         if: ${{ github.event.inputs.write == 'true' }}
         run: |
