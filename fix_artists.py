@@ -4,7 +4,7 @@ import os
 import re
 
 CHANNELS = "data/channels.csv"
-ALIASES = "data/aliases.csv"
+CREDITS = "data/credits.csv"
 TRACKS = "data/tracks.csv"
 MIN_NAME = 4
 MIN_NAME_CJK = 2
@@ -20,26 +20,36 @@ TCOLS = [
 BRACKET_RE = re.compile(r"【[^】]*】|\([^)]*\)|\[[^\]]*\]|（[^）]*）")
 SEP_RE = re.compile(r"[./|‐–—\-!！:：・、，,＆&×+]")
 WORD_SEP_RE = re.compile(r"\b(?:feat|ft|with|and|vs)\b\.?", re.I)
-CH_PREFIX_RE = re.compile(r"^.*?ch[.。]\s*", re.I)
+CH_PREFIX_RE = re.compile(r"^.*?(?:ch[.。]|ch\s)\s*", re.I)
 CH_SUFFIX_RE = re.compile(r"[\s.。]*ch[.。]?\s*$", re.I)
 TRAIL_RE = re.compile(r"[\s\-–—・!！:：。]+$")
+NONWORD_RE = re.compile(r"[^\w\s]+")
+CJK_RE = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uff66-\uff9f]+")
 
 STOP_WORDS = {
     "ch", "chan", "san", "kun", "sama", "ちゃん", "さん", "くん", "様",
-    "vtuber", "channel", "official",
+    "vtuber", "channel", "official", "所属", "チャンネル", "ちゃんねる", "公式",
 }
 
-# Agencies, branches and units. These are groups, not people: a title that
-# only says "hololive" or "nijisanji en" must not attribute a member, so
-# these are dropped from the index. Matched by prefix so branch suffixes
-# ("hololiveid", "hololive english -advent-", "nijisanji en") are covered.
+# Orgs, branches and units whose members are always named separately in the
+# same title. A tag from this list would hand a share to one arbitrary member,
+# so it is dropped. Prefix-matched on the flattened key, so "ホロライブ所属",
+# "hololive english" and "nijisanji en" are all covered.
 AGENCY_WORDS = {
-    "nijisanji", "hololive", "holostars", "regloss", "flow glow",
-    "chromashift", "advent", "justice", "holojustice", "vspo",
-    "phase connect", "idol corp", "prism project", "kamitsubaki",
-    "neo-porte", "rilise", "aogiri high school", "akavirtual",
+    "nijisanji", "hololive", "holostars", "regloss", "flow glow", "holox",
+    "uproar", "chromashift", "advent", "justice", "holojustice", "vspo",
+    "v-dere", "v4mirai", "svp", "aegis-link", "izigenia", "cosmia",
+    "ephemira", "cozycazt", "takara live", "first stage production",
+    "whicker butler", "reverie", "pandavva", "vfleet", "v2v", "gynoid",
+    "arp", "promisu", "iriam", "stellive", "kmnz", "phase connect",
+    "idol corp", "prism project", "kamitsubaki", "neo-porte", "rilise",
+    "aogiri high school", "akavirtual", "ホロライブ", "ホロスターズ", "期生",
 }
-AGENCY_FLAT = tuple(w.replace(" ", "") for w in AGENCY_WORDS)
+AGENCY_FLAT = tuple(w.replace(" ", "").replace("-", "") for w in AGENCY_WORDS)
+
+
+def _norm(s):
+    return " ".join(NONWORD_RE.sub(" ", (s or "").lower()).split())
 
 
 def _ok(v):
@@ -49,48 +59,69 @@ def _ok(v):
 
 
 def _is_agency(key):
-    flat = key.replace(" ", "")
+    flat = key.replace(" ", "").replace("-", "")
     return any(flat.startswith(w) for w in AGENCY_FLAT)
 
 
 def name_variants(text):
-    low = (text or "").lower()
-    if not low:
+    raw = (text or "").lower().strip()
+    if not raw:
         return set()
-    stripped = WORD_SEP_RE.sub(" / ", BRACKET_RE.sub(" ", low))
-    out = set()
-    for frag in [low, stripped, *SEP_RE.split(stripped)]:
-        f = TRAIL_RE.sub("", frag.strip())
+    low = _norm(raw)
+    cands = set()
+    for frag in (raw, low, *SEP_RE.split(raw)):
+        f = frag.strip()
         if not f:
             continue
-        for cand in (f, CH_PREFIX_RE.sub("", f).strip(),
-                     CH_SUFFIX_RE.sub("", f).strip()):
-            c = TRAIL_RE.sub("", cand)
-            if c and _ok(c):
-                out.add(c)
+        cands.add(f)
+        cands.add(CH_PREFIX_RE.sub("", f).strip())
+        cands.add(CH_SUFFIX_RE.sub("", f).strip())
+    for tok in low.split():
+        if CJK_RE.search(tok):
+            cands.add(tok)
+    out = set()
+    for c in cands:
+        c = TRAIL_RE.sub("", _norm(c))
+        if c and _ok(c):
+            out.add(c)
+    for run in CJK_RE.findall(low):
+        if len(run) >= MIN_NAME_CJK:
+            out.add(run)
     return {v for v in out if v not in STOP_WORDS}
 
 
-def load_name_index(channels):
-    index = {}
+def load_index(channels):
+    """key -> set(channel_id), plus channel_id -> display name.
+
+    Derived keys come from the roster. credits.csv adds the spellings a
+    channel title cannot produce and the people who will never hold a roster
+    row (graduated, retired, label-side).
+    """
+    index, names = {}, {}
     for ch in channels:
+        cid = ch["channel_id"]
+        names[cid] = ch["name"]
         for source in (ch["name"], ch.get("channel_title")):
             for key in name_variants(source):
                 if _is_agency(key):
                     continue
-                index.setdefault(key, set()).add(ch["name"])
-    if os.path.exists(ALIASES):
-        with open(ALIASES, newline="", encoding="utf-8") as f:
+                index.setdefault(key, set()).add(cid)
+    if os.path.exists(CREDITS):
+        with open(CREDITS, newline="", encoding="utf-8") as f:
             for row in csv.DictReader(f):
-                jp = (row.get("japanese") or "").strip()
-                en = (row.get("english") or "").strip()
-                if not jp or not en:
+                alias = (row.get("alias") or "").strip()
+                cid = (row.get("channel_id") or "").strip()
+                name = (row.get("name") or "").strip()
+                if not alias or not cid or not name:
                     continue
-                for key in name_variants(jp):
+                names.setdefault(cid, name)
+                for key in name_variants(alias):
                     if _is_agency(key):
                         continue
-                    index.setdefault(key, set()).add(en)
-    return index
+                    index.setdefault(key, set()).add(cid)
+    else:
+        print("no credits.csv — index is roster-only")
+    return index, names
 
 
 def _ascii_find(key, low):
@@ -105,32 +136,54 @@ def _ascii_find(key, low):
     return -1
 
 
-def partners(title, uploader, index):
-    low = (title or "").lower()
+def _cjk_find(key, low):
+    """Short CJK keys need a boundary, or アソビ matches inside キケンナアソビ."""
+    i = low.find(key)
+    while i >= 0:
+        before = low[i - 1] if i else " "
+        j = i + len(key)
+        after = low[j] if j < len(low) else " "
+        if not CJK_RE.match(before) and not CJK_RE.match(after):
+            return i
+        i = low.find(key, i + 1)
+    return -1
+
+
+def _find(key, low):
+    if key.isascii():
+        return _ascii_find(key, low)
+    if len(key) < MIN_NAME:
+        return _cjk_find(key, low)
+    return low.find(key)
+
+
+def partners(title, uploader_id, index, names):
+    low = _norm(title)
     hits = []
-    for key, names in index.items():
-        names = {n for n in names if n != uploader}
-        if not names or len(names) > GROUP_MAX:
+    for key, ids in index.items():
+        ids = {i for i in ids if i != uploader_id}
+        if not ids or len(ids) > GROUP_MAX:
             continue
-        pos = _ascii_find(key, low) if key.isascii() else low.find(key)
+        pos = _find(key, low)
         if pos < 0:
             continue
-        hits.append((pos, pos + len(key), names))
+        hits.append((pos, pos + len(key), ids))
     hits.sort(key=lambda h: h[1] - h[0], reverse=True)
     kept = []
-    for start, end, names in hits:
+    for start, end, ids in hits:
         if any(s <= start and end <= e and (e - s) > (end - start)
                for s, e, _ in kept):
             continue
-        kept.append((start, end, names))
+        kept.append((start, end, ids))
     out = []
     seen = set()
-    for _, _, names in kept:
-        for n in sorted(names):
-            if n in seen:
+    for _, _, ids in kept:
+        for cid in sorted(ids, key=lambda i: names.get(i, "")):
+            name = names.get(cid)
+            if not name or cid in seen:
                 continue
-            seen.add(n)
-            out.append((n, len(names) > 1))
+            seen.add(cid)
+            out.append((name, len(ids) > 1))
     return out
 
 
@@ -167,8 +220,9 @@ def main():
         roster = [r for r in csv.DictReader(f)
                   if r.get("status") == "ok" and r.get("channel_id")]
 
-    index = load_name_index(roster)
-    print(f"{len(index)} title alias(es), agency tags excluded")
+    index, names = load_index(roster)
+    print(f"{len(index)} title alias(es) · {len(names)} channel(s) · "
+          f"org tags excluded")
 
     tracks = read_tracks()
     changes = 0
@@ -177,7 +231,7 @@ def main():
         title = row.get("video_name") or row.get("music_name") or ""
         current = [a.strip() for a in (row.get("artists") or "").split("/") if a.strip()]
         base = [owner] if (args.rebuild and owner) else current
-        found = partners(title, owner, index)
+        found = partners(title, row.get("channel_id") or "", index, names)
         marks = {n: g for n, g in found}
         extra = [n for n, _ in found if n not in base]
         new = "/".join(base + extra)
