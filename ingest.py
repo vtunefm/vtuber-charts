@@ -51,6 +51,14 @@ ORIG_RE = re.compile(
 )
 NEUTRAL_RE = re.compile(r"\bft\.?\b|\bfeat\b|\bver\.?\b|\bversion\b", re.I)
 
+# Title furniture that gets in the way of matching a name inside a channel title.
+BRACKET_RE = re.compile(r"【[^】]*】|\([^)]*\)|\[[^\]]*\]|（[^）]*）")
+SEP_RE = re.compile(r"[/|‐–—!！:：・]")
+CH_PREFIX_RE = re.compile(r"^.*?\bch\.?\s+", re.I)
+CH_SUFFIX_RE = re.compile(r"\s*ch\.?\s*$", re.I)
+TRAIL_RE = re.compile(r"[\s\-–—・!！:：]+$")
+COLLAB_RE = re.compile(r"[×＆&＋]|\bfeat\b|\bft\b|(?<=\s)/(?=\s)", re.I)
+
 
 def classify(title, channel):
     """Label only. Empty never rejects — the duration window is the gate."""
@@ -64,6 +72,28 @@ def classify(title, channel):
     if channel and "- topic" in channel.lower():
         return "original"
     return ""
+
+
+def name_variants(text):
+    """Every usable spelling of a name, with channel-title furniture stripped.
+
+    Channel titles look like `Mela Ch. 熱千めら‐ アソビ★まわり隊!`. Indexing that
+    whole string as one containment key almost never matches a video title, so
+    brackets, separators and the `Ch.` prefix come off first.
+    """
+    low = (text or "").lower()
+    if not low:
+        return set()
+    stripped = BRACKET_RE.sub(" ", low)
+    out = set()
+    for frag in [low, stripped, *SEP_RE.split(stripped)]:
+        f = TRAIL_RE.sub("", frag.strip())
+        if not f:
+            continue
+        out.add(f)
+        out.add(CH_PREFIX_RE.sub("", f).strip())
+        out.add(CH_SUFFIX_RE.sub("", f).strip())
+    return {v for v in out if len(v) >= MIN_NAME}
 
 
 def uploads(channel_id, limit):
@@ -150,19 +180,21 @@ def write_probe_log(log):
 
 
 def load_name_index(channels):
+    """Every accepted spelling of every roster name -> canonical English name."""
     index = {}
     for ch in channels:
         for source in (ch["name"], ch.get("channel_title")):
-            key = (source or "").strip().lower()
-            if len(key) >= MIN_NAME:
+            for key in name_variants(source):
                 index.setdefault(key, ch["name"])
     if os.path.exists(ALIASES):
         with open(ALIASES, newline="", encoding="utf-8") as f:
             for row in csv.DictReader(f):
-                jp = (row.get("japanese") or "").strip().lower()
+                jp = (row.get("japanese") or "").strip()
                 en = (row.get("english") or "").strip()
-                if jp and en and len(jp) >= MIN_NAME:
-                    index.setdefault(jp, en)
+                if not jp or not en:
+                    continue
+                for key in name_variants(jp):
+                    index.setdefault(key, en)
     return index
 
 
@@ -240,7 +272,7 @@ def main():
     order(channels, tracks, log)
     print(f"tier={args.tier}: {len(channels)} of {len(roster)} channel(s), "
           f"oldest-probe first, {len(known)} known id(s), "
-          f"{len(rejects)} rejection(s)")
+          f"{len(rejects)} rejection(s), {len(index)} title alias(es)")
 
     if not channels:
         print("nothing eligible for this tier")
@@ -248,7 +280,7 @@ def main():
 
     depth = PROBE_MAX if args.tier == "all" else PROBE
     deadline = time.monotonic() + args.deadline * 60 if args.deadline else None
-    added = checked = failed = stopped = quota_hit = 0
+    added = checked = failed = stopped = quota_hit = undetected = 0
     seen = set()
     dropped_short = dropped_long = dropped_meta = 0
 
@@ -308,9 +340,73 @@ def main():
 
                 kind = classify(title, info["channel"])
                 extra = partners(title, ch["name"], index)
+                if not extra and COLLAB_RE.search(title):
+                    undetected += 1
+                    print(f"  ? collab not credited: {ch['name']} — {title[:80]}")
+
                 credits = "/".join([ch["name"]] + extra)
                 tracks.append({
                     "video_id": vid,
+                    "video_name": title,
+                    "music_name": title,
+                    "artist_name": ch["name"],
+                    "channel_name": info["channel"] or ch.get("channel_title", ""),
+                    "channel_key": ch.get("channel_title", ""),
+                    "channel_id": cid,
+                    "artists": credits,
+                    "offices": "",
+                    "published_at": info["published"],
+                    "duration_sec": dur,
+                    "type": kind,
+                    "is_short": str("#shorts" in title.lower()),
+                    "is_long": str(dur > MAX_DURATION),
+                    "first_stat_date": "",
+                    "latest_views": info["views"],
+                    "latest_likes": info["likes"],
+                    "discovered_via": f"roster:{ch['name']}",
+                    "first_seen": today,
+                    "status": "active",
+                })
+                rejects.pop(vid, None)
+                known.add(vid)
+                added += 1
+                got += 1
+
+            if got:
+                print(f"  +{got}")
+            if checked % FLUSH_EVERY == 0:
+                write_tracks(tracks)
+                write_rejects(rejects)
+                write_probe_log(log)
+                print(f"-- flushed at {checked} channel(s), {len(tracks)} tracks")
+    except QuotaExceeded as e:
+        quota_hit = 1
+        print(f"quota exhausted after {checked} channel(s): {e}")
+
+    write_tracks(tracks)
+    write_rejects(rejects)
+    write_probe_log(log)
+
+    oldest = min((v for v in log.values() if v), default="—")
+    coverage = checked / len(roster) if roster else 0
+    print(f"done. {len(tracks)} tracks (+{added}) across {checked} channel(s)")
+    print(f"failed: {failed}, stopped early: {bool(stopped)}, quota hit: {bool(quota_hit)}")
+    print(f"dropped: {dropped_short} short, {dropped_long} long, "
+          f"{dropped_meta} no metadata")
+    print(f"rejects: {len(rejects)} held")
+    print(f"collabs not credited: {undetected}")
+    print(f"coverage: {checked}/{len(roster)} ({coverage:.0%}) · oldest probe {oldest}")
+
+    if coverage < COVERAGE_FLOOR and not quota_hit:
+        print(f"WARN: coverage below {COVERAGE_FLOOR:.0%} — widen the deadline")
+
+    if checked and failed / checked > FAIL_RATIO:
+        print(f"FAIL: {failed}/{checked} channels errored (> {FAIL_RATIO:.0%})")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()                    "video_id": vid,
                     "video_name": title,
                     "music_name": title,
                     "artist_name": ch["name"],
