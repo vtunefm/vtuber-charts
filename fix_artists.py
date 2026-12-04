@@ -8,6 +8,7 @@ ALIASES = "data/aliases.csv"
 TRACKS = "data/tracks.csv"
 MIN_NAME = 4
 MIN_NAME_CJK = 2
+GROUP_MAX = 6
 
 TCOLS = [
     "video_id", "video_name", "music_name", "artist_name", "channel_name",
@@ -22,6 +23,11 @@ WORD_SEP_RE = re.compile(r"\b(?:feat|ft|with|and|vs)\b\.?", re.I)
 CH_PREFIX_RE = re.compile(r"^.*?ch[.。]\s*", re.I)
 CH_SUFFIX_RE = re.compile(r"[\s.。]*ch[.。]?\s*$", re.I)
 TRAIL_RE = re.compile(r"[\s\-–—・!！:：。]+$")
+
+STOP_WORDS = {
+    "ch", "chan", "san", "kun", "sama", "ちゃん", "さん", "くん", "様",
+    "vtuber", "channel", "official",
+}
 
 
 def _ok(v):
@@ -45,7 +51,7 @@ def name_variants(text):
             c = TRAIL_RE.sub("", cand)
             if c and _ok(c):
                 out.add(c)
-    return out
+    return {v for v in out if v not in STOP_WORDS}
 
 
 def load_name_index(channels):
@@ -53,7 +59,7 @@ def load_name_index(channels):
     for ch in channels:
         for source in (ch["name"], ch.get("channel_title")):
             for key in name_variants(source):
-                index.setdefault(key, ch["name"])
+                index.setdefault(key, set()).add(ch["name"])
     if os.path.exists(ALIASES):
         with open(ALIASES, newline="", encoding="utf-8") as f:
             for row in csv.DictReader(f):
@@ -62,19 +68,46 @@ def load_name_index(channels):
                 if not jp or not en:
                     continue
                 for key in name_variants(jp):
-                    index.setdefault(key, en)
+                    index.setdefault(key, set()).add(en)
     return index
+
+
+def _ascii_find(key, low):
+    i = low.find(key)
+    while i >= 0:
+        before = low[i - 1] if i else " "
+        j = i + len(key)
+        after = low[j] if j < len(low) else " "
+        if not before.isalnum() and not after.isalnum():
+            return i
+        i = low.find(key, i + 1)
+    return -1
 
 
 def partners(title, uploader, index):
     low = (title or "").lower()
-    found = []
-    for key, name in index.items():
-        if name == uploader or name in found:
+    hits = []
+    for key, names in index.items():
+        names = {n for n in names if n != uploader}
+        if not names or len(names) > GROUP_MAX:
             continue
-        if key in low:
-            found.append(name)
-    return found
+        pos = _ascii_find(key, low) if key.isascii() else low.find(key)
+        if pos < 0:
+            continue
+        hits.append((pos, pos + len(key), names))
+    hits.sort(key=lambda h: h[1] - h[0], reverse=True)
+    kept = []
+    for start, end, names in hits:
+        if any(s <= start and end <= e and (e - s) > (end - start)
+               for s, e, _ in kept):
+            continue
+        kept.append((start, end, names))
+    out = []
+    for _, _, names in kept:
+        for n in sorted(names):
+            if n not in out:
+                out.append((n, len(names) > 1))
+    return out
 
 
 def read_tracks():
@@ -98,6 +131,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true",
                     help="apply the changes; without it this is a dry run")
+    ap.add_argument("--rebuild", action="store_true",
+                    help="recompute artists from scratch instead of appending")
     args = ap.parse_args()
 
     if not os.path.exists(CHANNELS):
@@ -117,15 +152,19 @@ def main():
         owner = row.get("artist_name") or ""
         title = row.get("video_name") or row.get("music_name") or ""
         current = [a.strip() for a in (row.get("artists") or "").split("/") if a.strip()]
-        extra = [n for n in partners(title, owner, index) if n not in current]
-        if not extra:
+        base = [owner] if (args.rebuild and owner) else current
+        extra = [n for n, _ in partners(title, owner, index) if n not in base]
+        marks = {n: g for n, g in partners(title, owner, index)}
+        new = "/".join(base + extra)
+        if new == (row.get("artists") or ""):
             continue
         changes += 1
-        print(f"{row['video_id']} · {' / '.join(current)} -> {' / '.join(current + extra)}")
+        shown = [f"{n}*" if marks.get(n) else n for n in extra]
+        print(f"{row['video_id']} · {' / '.join(current)} -> {' / '.join(base + shown)}")
         print(f"    {title[:90]}")
-        row["artists"] = "/".join(current + extra)
+        row["artists"] = new
 
-    print(f"\n{changes} of {len(tracks)} row(s) would gain a credit")
+    print(f"\n{changes} of {len(tracks)} row(s) changed")
     if args.write and changes:
         write_tracks(tracks)
         print("written to data/tracks.csv")
