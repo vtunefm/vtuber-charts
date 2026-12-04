@@ -20,6 +20,7 @@ TCOLS = [
 BRACKET_RE = re.compile(r"【[^】]*】|\([^)]*\)|\[[^\]]*\]|（[^）]*）")
 SEP_RE = re.compile(r"[./|‐–—\-!！:：・、，,＆&×+]")
 WORD_SEP_RE = re.compile(r"\b(?:feat|ft|with|and|vs)\b\.?", re.I)
+CH_PREFIX_RE = re.compile(r"^.*?ch[.。]\s*", re.I)
 CH_SUFFIX_RE = re.compile(r"[\s.。]*ch[.。]?\s*$", re.I)
 TRAIL_RE = re.compile(r"[\s\-–—・!！:：。]+$")
 
@@ -30,8 +31,8 @@ STOP_WORDS = {
 
 # Agencies, branches and units. These are groups, not people: a title that
 # only says "hololive" or "nijisanji en" must not attribute a member, so
-# these are never used as match keys. Matched by prefix so branch suffixes
-# ("hololiveid", "nijisanji en", "regloss") are covered too.
+# these are dropped from the index. Matched by prefix so branch suffixes
+# ("hololiveid", "hololive english -advent-", "nijisanji en") are covered.
 AGENCY_WORDS = {
     "nijisanji", "hololive", "holostars", "regloss", "flow glow",
     "chromashift", "advent", "justice", "holojustice", "vspo",
@@ -62,7 +63,8 @@ def name_variants(text):
         f = TRAIL_RE.sub("", frag.strip())
         if not f:
             continue
-        for cand in (f, CH_SUFFIX_RE.sub("", f).strip()):
+        for cand in (f, CH_PREFIX_RE.sub("", f).strip(),
+                     CH_SUFFIX_RE.sub("", f).strip()):
             c = TRAIL_RE.sub("", cand)
             if c and _ok(c):
                 out.add(c)
@@ -74,6 +76,8 @@ def load_name_index(channels):
     for ch in channels:
         for source in (ch["name"], ch.get("channel_title")):
             for key in name_variants(source):
+                if _is_agency(key):
+                    continue
                 index.setdefault(key, set()).add(ch["name"])
     if os.path.exists(ALIASES):
         with open(ALIASES, newline="", encoding="utf-8") as f:
@@ -83,6 +87,8 @@ def load_name_index(channels):
                 if not jp or not en:
                     continue
                 for key in name_variants(jp):
+                    if _is_agency(key):
+                        continue
                     index.setdefault(key, set()).add(en)
     return index
 
@@ -118,10 +124,13 @@ def partners(title, uploader, index):
             continue
         kept.append((start, end, names))
     out = []
+    seen = set()
     for _, _, names in kept:
         for n in sorted(names):
-            if n not in out:
-                out.append((n, len(names) > 1))
+            if n in seen:
+                continue
+            seen.add(n)
+            out.append((n, len(names) > 1))
     return out
 
 
@@ -159,11 +168,7 @@ def main():
                   if r.get("status") == "ok" and r.get("channel_id")]
 
     index = load_name_index(roster)
-    agency = sorted(k for k in index if _is_agency(k))
-    for k in agency:
-        index.pop(k)
-    print(f"{len(index)} title alias(es)")
-    print(f"ignoring {len(agency)} agency tag(s): {', '.join(agency[:10])}")
+    print(f"{len(index)} title alias(es), agency tags excluded")
 
     tracks = read_tracks()
     changes = 0
