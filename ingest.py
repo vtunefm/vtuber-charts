@@ -51,7 +51,6 @@ ORIG_RE = re.compile(
 )
 NEUTRAL_RE = re.compile(r"\bft\.?\b|\bfeat\b|\bver\.?\b|\bversion\b", re.I)
 
-# Title furniture that gets in the way of matching a name inside a channel title.
 BRACKET_RE = re.compile(r"【[^】]*】|\([^)]*\)|\[[^\]]*\]|（[^）]*）")
 SEP_RE = re.compile(r"[/|‐–—!！:：・]")
 CH_PREFIX_RE = re.compile(r"^.*?\bch\.?\s+", re.I)
@@ -75,12 +74,7 @@ def classify(title, channel):
 
 
 def name_variants(text):
-    """Every usable spelling of a name, with channel-title furniture stripped.
-
-    Channel titles look like `Mela Ch. 熱千めら‐ アソビ★まわり隊!`. Indexing that
-    whole string as one containment key almost never matches a video title, so
-    brackets, separators and the `Ch.` prefix come off first.
-    """
+    """Every usable spelling of a name, with channel-title furniture stripped."""
     low = (text or "").lower()
     if not low:
         return set()
@@ -395,130 +389,6 @@ def main():
           f"{dropped_meta} no metadata")
     print(f"rejects: {len(rejects)} held")
     print(f"collabs not credited: {undetected}")
-    print(f"coverage: {checked}/{len(roster)} ({coverage:.0%}) · oldest probe {oldest}")
-
-    if coverage < COVERAGE_FLOOR and not quota_hit:
-        print(f"WARN: coverage below {COVERAGE_FLOOR:.0%} — widen the deadline")
-
-    if checked and failed / checked > FAIL_RATIO:
-        print(f"FAIL: {failed}/{checked} channels errored (> {FAIL_RATIO:.0%})")
-        sys.exit(1)
-
-
-if __name__ == "__main__":
-    main()                    "video_id": vid,
-                    "video_name": title,
-                    "music_name": title,
-                    "artist_name": ch["name"],
-                    "channel_name": info["channel"] or ch.get("channel_title", ""),
-                    "channel_key": ch.get("channel_title", ""),
-                    "channel_id": cid,
-                    "artists": credits,
-                    "offices": "",
-                    "published_at": info["published"],
-                    "duration_sec": dur,
-                    "type": kind,
-                    "is_short": str("#shorts" in title.lower()),
-                    "is_long": str(dur > MAX_DURATION),
-                    "first_stat_date": "",
-                    "latest_views": info["views"],
-                    "latest_likes": info["likes"],
-                    "discovered_via": f"roster:{ch['name']}",
-                    "first_seen": today,
-                    "status": "active",
-                })
-                rejects.pop(vid, None)
-                known.add(vid)
-                added += 1
-                got += 1
-
-            if got:
-                print(f"  +{got}")
-            if checked % FLUSH_EVERY == 0:
-                write_tracks(tracks)
-                write_rejects(rejects)
-                write_probe_log(log)
-                print(f"-- flushed at {checked} channel(s), {len(tracks)} tracks")
-    except QuotaExceeded as e:
-        quota_hit = 1
-        print(f"quota exhausted after {checked} channel(s): {e}")
-
-    write_tracks(tracks)
-    write_rejects(rejects)
-    write_probe_log(log)
-
-    oldest = min((v for v in log.values() if v), default="—")
-    coverage = checked / len(roster) if roster else 0
-    print(f"done. {len(tracks)} tracks (+{added}) across {checked} channel(s)")
-    print(f"failed: {failed}, stopped early: {bool(stopped)}, quota hit: {bool(quota_hit)}")
-    print(f"dropped: {dropped_short} short, {dropped_long} long, "
-          f"{dropped_meta} no metadata")
-    print(f"rejects: {len(rejects)} held")
-    print(f"coverage: {checked}/{len(roster)} ({coverage:.0%}) · oldest probe {oldest}")
-
-    if coverage < COVERAGE_FLOOR and not quota_hit:
-        print(f"WARN: coverage below {COVERAGE_FLOOR:.0%} — widen the deadline")
-
-    if checked and failed / checked > FAIL_RATIO:
-        print(f"FAIL: {failed}/{checked} channels errored (> {FAIL_RATIO:.0%})")
-        sys.exit(1)
-
-
-if __name__ == "__main__":
-    main() or added >= MAX_ADD:
-                    continue
-
-                extra = partners(title, ch["name"], index)
-                credits = "/".join([ch["name"]] + extra)
-                tracks.append({
-                    "video_id": vid,
-                    "video_name": title,
-                    "music_name": title,
-                    "artist_name": ch["name"],
-                    "channel_name": info["channel"] or ch.get("channel_title", ""),
-                    "channel_key": ch.get("channel_title", ""),
-                    "channel_id": cid,
-                    "artists": credits,
-                    "offices": "",
-                    "published_at": info["published"],
-                    "duration_sec": dur,
-                    "type": kind,
-                    "is_short": str("#shorts" in title.lower() or 0 < dur <= MIN_DURATION),
-                    "is_long": str(dur > MAX_DURATION),
-                    "first_stat_date": "",
-                    "latest_views": info["views"],
-                    "latest_likes": info["likes"],
-                    "discovered_via": f"roster:{ch['name']}",
-                    "first_seen": today,
-                    "status": "active",
-                })
-                rejects.pop(vid, None)
-                known.add(vid)
-                added += 1
-                got += 1
-
-            if got:
-                print(f"  +{got}")
-            if checked % FLUSH_EVERY == 0:
-                write_tracks(tracks)
-                write_rejects(rejects)
-                write_probe_log(log)
-                print(f"-- flushed at {checked} channel(s), {len(tracks)} tracks")
-    except QuotaExceeded as e:
-        quota_hit = 1
-        print(f"quota exhausted after {checked} channel(s): {e}")
-
-    write_tracks(tracks)
-    pruned = write_rejects(rejects)
-    write_probe_log(log)
-
-    oldest = min((v for v in log.values() if v), default="—")
-    coverage = checked / len(roster) if roster else 0
-    print(f"done. {len(tracks)} tracks (+{added}) across {checked} channel(s)")
-    print(f"failed: {failed}, stopped early: {bool(stopped)}, quota hit: {bool(quota_hit)}")
-    print(f"dropped: {dropped_short} short, {dropped_long} long, "
-          f"{dropped_type} unclassifiable, {dropped_meta} no metadata")
-    print(f"rejects: {len(rejects)} held, {pruned} pruned past {PRUNE_DAYS}d")
     print(f"coverage: {checked}/{len(roster)} ({coverage:.0%}) · oldest probe {oldest}")
 
     if coverage < COVERAGE_FLOOR and not quota_hit:
