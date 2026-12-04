@@ -137,8 +137,6 @@ def eligible_ids(rows):
             continue
         if row.get("is_short") == "True" or row.get("is_long") == "True":
             continue
-        if row.get("type") == "unknown":
-            continue
         dur = to_int(row.get("duration_sec"))
         if dur and not (MIN_DURATION <= dur <= MAX_DURATION):
             continue
