@@ -45,13 +45,15 @@ COVER_RE = re.compile(
 )
 ORIG_RE = re.compile(
     r"\boriginal|オリジナル|書き下ろし|\bmv\b|【mv】|\bofficial video"
-    r"|\bmusic video|\blyric video|\bdebut song|\bost\b",
+    r"|\bmusic video|\blyric video|\bdebut song|\bost\b"
+    r"|\bofficial live video|\bofficial audio|\bofficial mv",
     re.I,
 )
 NEUTRAL_RE = re.compile(r"\bft\.?\b|\bfeat\b|\bver\.?\b|\bversion\b", re.I)
 
 
 def classify(title, channel):
+    """Label only. Empty never rejects — the duration window is the gate."""
     low = title or ""
     if COVER_RE.search(low):
         return "cover"
@@ -61,7 +63,7 @@ def classify(title, channel):
         return "original"
     if channel and "- topic" in channel.lower():
         return "original"
-    return "unknown"
+    return ""
 
 
 def uploads(channel_id, limit):
@@ -103,16 +105,20 @@ def write_tracks(rows):
 
 
 def read_rejects():
+    """Unknown-reason rows are ignored — they no longer gate anything."""
     if not os.path.exists(REJECTS):
         return {}
     with open(REJECTS, newline="", encoding="utf-8") as f:
-        return {r["video_id"]: r for r in csv.DictReader(f) if r.get("video_id")}
+        return {r["video_id"]: r for r in csv.DictReader(f)
+                if r.get("video_id") and r.get("rejected_at") != "unknown"}
 
 
 def write_rejects(rejects):
-    """Prune by age on every write so the file stays bounded."""
+    """Prune by age and drop retired unknown rows on every write."""
     cutoff = (date.today() - timedelta(days=PRUNE_DAYS)).isoformat()
-    keep = [r for r in rejects.values() if (r.get("date") or "") >= cutoff]
+    keep = [r for r in rejects.values()
+            if (r.get("date") or "") >= cutoff
+            and r.get("rejected_at") != "unknown"]
     os.makedirs("data", exist_ok=True)
     tmp = REJECTS + ".tmp"
     with open(tmp, "w", newline="", encoding="utf-8") as f:
@@ -122,7 +128,6 @@ def write_rejects(rejects):
                                                r.get("date") or "")):
             w.writerow({k: row.get(k, "") for k in RCOLS})
     os.replace(tmp, REJECTS)
-    return len(rejects) - len(keep)
 
 
 def read_probe_log():
@@ -173,11 +178,7 @@ def partners(title, uploader, index):
 
 
 def select(channels, tier, tracks):
-    """recent = channels holding tracks, plus any channel holding none.
-
-    A zero-track channel must stay in the daily set or a new addition can
-    never acquire its first track until the weekly sweep.
-    """
+    """recent = channels holding tracks, plus any channel holding none."""
     if tier == "all":
         return channels
     holding = {r.get("channel_id") for r in tracks if r.get("channel_id")}
@@ -187,11 +188,7 @@ def select(channels, tier, tracks):
 
 
 def order(channels, tracks, log):
-    """Never-probed first, then oldest probe, then least-covered.
-
-    Rotation is the point: without it the tail of the roster is starved on
-    every run and never gets probed at all.
-    """
+    """Never-probed first, then oldest probe, then least-covered."""
     counts = Counter(r.get("channel_id") or "" for r in tracks)
     channels.sort(key=lambda c: (
         0 if counts.get(c["channel_id"], 0) == 0 else 1,
@@ -253,7 +250,7 @@ def main():
     deadline = time.monotonic() + args.deadline * 60 if args.deadline else None
     added = checked = failed = stopped = quota_hit = 0
     seen = set()
-    dropped_short = dropped_long = dropped_type = dropped_meta = 0
+    dropped_short = dropped_long = dropped_meta = 0
 
     try:
         for ch in channels:
@@ -306,14 +303,73 @@ def main():
                     known.add(vid)
                     continue
 
-                kind = classify(title, info["channel"])
-                if kind == "unknown":
-                    dropped_type += 1
-                    reject(rejects, vid, ch, title, "unknown", today)
-                    known.add(vid)
+                if got >= PER_CHANNEL or added >= MAX_ADD:
                     continue
 
-                if got >= PER_CHANNEL or added >= MAX_ADD:
+                kind = classify(title, info["channel"])
+                extra = partners(title, ch["name"], index)
+                credits = "/".join([ch["name"]] + extra)
+                tracks.append({
+                    "video_id": vid,
+                    "video_name": title,
+                    "music_name": title,
+                    "artist_name": ch["name"],
+                    "channel_name": info["channel"] or ch.get("channel_title", ""),
+                    "channel_key": ch.get("channel_title", ""),
+                    "channel_id": cid,
+                    "artists": credits,
+                    "offices": "",
+                    "published_at": info["published"],
+                    "duration_sec": dur,
+                    "type": kind,
+                    "is_short": str("#shorts" in title.lower()),
+                    "is_long": str(dur > MAX_DURATION),
+                    "first_stat_date": "",
+                    "latest_views": info["views"],
+                    "latest_likes": info["likes"],
+                    "discovered_via": f"roster:{ch['name']}",
+                    "first_seen": today,
+                    "status": "active",
+                })
+                rejects.pop(vid, None)
+                known.add(vid)
+                added += 1
+                got += 1
+
+            if got:
+                print(f"  +{got}")
+            if checked % FLUSH_EVERY == 0:
+                write_tracks(tracks)
+                write_rejects(rejects)
+                write_probe_log(log)
+                print(f"-- flushed at {checked} channel(s), {len(tracks)} tracks")
+    except QuotaExceeded as e:
+        quota_hit = 1
+        print(f"quota exhausted after {checked} channel(s): {e}")
+
+    write_tracks(tracks)
+    write_rejects(rejects)
+    write_probe_log(log)
+
+    oldest = min((v for v in log.values() if v), default="—")
+    coverage = checked / len(roster) if roster else 0
+    print(f"done. {len(tracks)} tracks (+{added}) across {checked} channel(s)")
+    print(f"failed: {failed}, stopped early: {bool(stopped)}, quota hit: {bool(quota_hit)}")
+    print(f"dropped: {dropped_short} short, {dropped_long} long, "
+          f"{dropped_meta} no metadata")
+    print(f"rejects: {len(rejects)} held")
+    print(f"coverage: {checked}/{len(roster)} ({coverage:.0%}) · oldest probe {oldest}")
+
+    if coverage < COVERAGE_FLOOR and not quota_hit:
+        print(f"WARN: coverage below {COVERAGE_FLOOR:.0%} — widen the deadline")
+
+    if checked and failed / checked > FAIL_RATIO:
+        print(f"FAIL: {failed}/{checked} channels errored (> {FAIL_RATIO:.0%})")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main() or added >= MAX_ADD:
                     continue
 
                 extra = partners(title, ch["name"], index)
