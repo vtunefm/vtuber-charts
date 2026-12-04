@@ -1,97 +1,180 @@
 {
-  "generated_at": "2026-12-03T12:11:44+00:00",
-  "today": [],
-  "yesterday": [],
+  "generated_at": "2026-12-04T10:52:14+00:00",
+  "today": [
+    {
+      "video_id": "hJIYXKRzRpo",
+      "title": "ミカヅキ - さユり // covered by メーメントヴァニタス",
+      "artists": "MEMENTOVANITAS",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-04",
+      "thumbnail": "https://i.ytimg.com/vi/hJIYXKRzRpo/hqdefault.jpg"
+    },
+    {
+      "video_id": "6Lv4Q5-T1UU",
+      "title": "Marshall Maximizer/マーシャル・マキシマイザー（OSTER project本気REMIX）(Cover) 【Tokaku~ん】",
+      "artists": "Tokaku〜ん",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-04",
+      "thumbnail": "https://i.ytimg.com/vi/6Lv4Q5-T1UU/hqdefault.jpg"
+    },
+    {
+      "video_id": "d0w4P8tfC1U",
+      "title": "Magic of Love/白上フブキ.儒烏風亭らでん.綺々羅々ヴィヴィ(cover)",
+      "artists": "Shirakami Fubuki",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-04",
+      "thumbnail": "https://i.ytimg.com/vi/d0w4P8tfC1U/hqdefault.jpg"
+    },
+    {
+      "video_id": "bkwPjcJ0aW4",
+      "title": "Lovefield - underscores [Isaa Corva Cover]",
+      "artists": "Isaa Corva",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-04",
+      "thumbnail": "https://i.ytimg.com/vi/bkwPjcJ0aW4/hqdefault.jpg"
+    },
+    {
+      "video_id": "_WlgVXRSrqI",
+      "title": "Iron Lotus (Library of Ruina) - Mili / covered by eili",
+      "artists": "eili",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-04",
+      "thumbnail": "https://i.ytimg.com/vi/_WlgVXRSrqI/hqdefault.jpg"
+    }
+  ],
+  "yesterday": [
+    {
+      "video_id": "vL38DQ1eu3I",
+      "title": "Youngblood - 5SOS [VLTG Cover]",
+      "artists": "VLTG",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-03",
+      "thumbnail": "https://i.ytimg.com/vi/vL38DQ1eu3I/hqdefault.jpg"
+    },
+    {
+      "video_id": "LTtcKkef5jM",
+      "title": "Zedd - Clarity || Michi Mochievee",
+      "artists": "Michi Mochievee",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-03",
+      "thumbnail": "https://i.ytimg.com/vi/LTtcKkef5jM/hqdefault.jpg"
+    },
+    {
+      "video_id": "AwsDGI6oNVQ",
+      "title": "【Cover】好きですが好きですか？【Mako Sameshima and @rakunpoko 】",
+      "artists": "Mako Sameshima",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-03",
+      "thumbnail": "https://i.ytimg.com/vi/AwsDGI6oNVQ/hqdefault.jpg"
+    },
+    {
+      "video_id": "TuM5TS5eqUk",
+      "title": "Love Me Not【Cover】",
+      "artists": "Immy Bisou",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-03",
+      "thumbnail": "https://i.ytimg.com/vi/TuM5TS5eqUk/hqdefault.jpg"
+    }
+  ],
   "earlier": [
     {
-      "video_id": "YnvABKEizsE",
-      "title": "【Original】Reverberate / 響咲リオナ【Official MV】",
-      "artists": "Isaki Riona",
+      "video_id": "qq-mSLxJjtw",
+      "title": "【Original Anime MV】アピっちゃうもん♡／結城さくな【HoneyWorks 】",
+      "artists": "Yuuki Sakuna",
       "office": "",
       "type": "original",
-      "published_at": "2026-11-23",
-      "thumbnail": "https://i.ytimg.com/vi/YnvABKEizsE/hqdefault.jpg"
+      "published_at": "2026-12-02",
+      "thumbnail": "https://i.ytimg.com/vi/qq-mSLxJjtw/hqdefault.jpg"
     },
     {
-      "video_id": "mCGEfj_XqAg",
-      "title": "オリエンス / 陽月るるふ 【 Official MV 】",
-      "artists": "Rurufu Hizuki",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-11-23",
-      "thumbnail": "https://i.ytimg.com/vi/mCGEfj_XqAg/hqdefault.jpg"
-    },
-    {
-      "video_id": "RzBFVQiD-ic",
-      "title": "Ironmouse Cover - Party of Your Lifetime from Warframe @ Club Ironmouse San Diego 2026",
-      "artists": "Ironmouse",
+      "video_id": "13JUySc43SY",
+      "title": "分かっちゃいないね - monet / cover by LUCKY LOVESHOT",
+      "artists": "Lucky Loveshot",
       "office": "",
       "type": "cover",
-      "published_at": "2026-11-23",
-      "thumbnail": "https://i.ytimg.com/vi/RzBFVQiD-ic/hqdefault.jpg"
+      "published_at": "2026-12-02",
+      "thumbnail": "https://i.ytimg.com/vi/13JUySc43SY/hqdefault.jpg"
     },
     {
-      "video_id": "_3inuWwamuY",
-      "title": "愛の残滓 / 棗いつき(cover)",
-      "artists": "Itsuki Natsume",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-11-23",
-      "thumbnail": "https://i.ytimg.com/vi/_3inuWwamuY/hqdefault.jpg"
-    },
-    {
-      "video_id": "k-Fk3h9nsjo",
-      "title": "SOULSYNC - ダイダイダイダイダイキライ 【歌ってみた】",
-      "artists": "SOULSYNC",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-11-22",
-      "thumbnail": "https://i.ytimg.com/vi/k-Fk3h9nsjo/hqdefault.jpg"
-    },
-    {
-      "video_id": "DhBypFd0pgI",
-      "title": "「CC」 'through the cracks' (MV) | Original Song",
-      "artists": "universebunny",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-11-22",
-      "thumbnail": "https://i.ytimg.com/vi/DhBypFd0pgI/hqdefault.jpg"
-    },
-    {
-      "video_id": "8AKr6xIBXxQ",
-      "title": "「CC」 'Little Lonely Child' (MV) | Original Song",
-      "artists": "universebunny",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-11-22",
-      "thumbnail": "https://i.ytimg.com/vi/8AKr6xIBXxQ/hqdefault.jpg"
-    },
-    {
-      "video_id": "M-yrSmiWk5M",
-      "title": "「CC」 'the wind no longer sings' (MV) | Original Song",
-      "artists": "universebunny",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-11-22",
-      "thumbnail": "https://i.ytimg.com/vi/M-yrSmiWk5M/hqdefault.jpg"
-    },
-    {
-      "video_id": "I099hkNj6uQ",
-      "title": "You Can't Run From Me - Rico Nasty [ Neko Mikki + Ani Meida Cover ]",
-      "artists": "Neko Mikki/Ani Meida",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-11-21",
-      "thumbnail": "https://i.ytimg.com/vi/I099hkNj6uQ/hqdefault.jpg"
-    },
-    {
-      "video_id": "_di2jwLfnRU",
-      "title": "偽顔 Cover - BAMBI【HONK THE HORN】",
+      "video_id": "NJRiPpCF5_o",
+      "title": "ラブ＆デストロイ Cover - MOCO【HONK THE HORN】",
       "artists": "Honk The Horn",
       "office": "",
       "type": "cover",
-      "published_at": "2026-11-21",
-      "thumbnail": "https://i.ytimg.com/vi/_di2jwLfnRU/hqdefault.jpg"
+      "published_at": "2026-12-02",
+      "thumbnail": "https://i.ytimg.com/vi/NJRiPpCF5_o/hqdefault.jpg"
+    },
+    {
+      "video_id": "w5mH90Ow97M",
+      "title": "【English Cover】 Stellar Stellar by Hoshimachi Suisei 【Serena Starstruck | Stellar Verse Productions】",
+      "artists": "Serena Starstruck/Hoshimachi Suisei",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-02",
+      "thumbnail": "https://i.ytimg.com/vi/w5mH90Ow97M/hqdefault.jpg"
+    },
+    {
+      "video_id": "xnr7gdFcvj8",
+      "title": "Sempurnanya Aku - NPD (Female Ver.)【 Cover by njess x @ThaliaSymphonia  】",
+      "artists": "Njess",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-02",
+      "thumbnail": "https://i.ytimg.com/vi/xnr7gdFcvj8/hqdefault.jpg"
+    },
+    {
+      "video_id": "Daf-qlAcyhU",
+      "title": "夢幻 coverd by 虎金妃笑虎＆鷹嶺ルイ【3D LIVE／ホロライブ】",
+      "artists": "Takane Lui",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-02",
+      "thumbnail": "https://i.ytimg.com/vi/Daf-qlAcyhU/hqdefault.jpg"
+    },
+    {
+      "video_id": "P7UWZONINd0",
+      "title": "地球最後の告白を - kemu // covered by 妃那子",
+      "artists": "Hinako",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-02",
+      "thumbnail": "https://i.ytimg.com/vi/P7UWZONINd0/hqdefault.jpg"
+    },
+    {
+      "video_id": "dB-73kfv2kg",
+      "title": "Ne-Yo - So Sick [Cover by ASHA]",
+      "artists": "ASHA",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-01",
+      "thumbnail": "https://i.ytimg.com/vi/dB-73kfv2kg/hqdefault.jpg"
+    },
+    {
+      "video_id": "w2SIv3lTifo",
+      "title": "【cover】หนูชอบพี่ที่สุดเลย - PONCHET feat.VARINZ 【Hiyoribouzu】",
+      "artists": "Hiyoribouzu",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-01",
+      "thumbnail": "https://i.ytimg.com/vi/w2SIv3lTifo/hqdefault.jpg"
+    },
+    {
+      "video_id": "wRI3A-LXK9k",
+      "title": "I Am...All Of Me/Shadow The Hedgehog ver. Scarle Yonaguni",
+      "artists": "Scarle Yonaguni",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-01",
+      "thumbnail": "https://i.ytimg.com/vi/wRI3A-LXK9k/hqdefault.jpg"
     }
   ]
 }
