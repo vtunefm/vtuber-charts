@@ -5,6 +5,7 @@ import re
 from datetime import date, datetime, timedelta, timezone
 
 MIN_GAIN = 1
+PARTNER_WEIGHT = 0.5
 MAX_ENTRIES = 100
 MAX_FETCH = 5000
 MIN_DURATION = 120
@@ -20,6 +21,7 @@ TRACKS = "data/tracks.csv"
 SNAPSHOTS = "data/snapshots.csv"
 AVATARS = "data/avatars.csv"
 CHANNELS = "data/channels.csv"
+CREDITS = "data/credits.csv"
 OUT = "data/chart.json"
 ARCHIVE = "data/archive"
 HISTORY = "data/history"
@@ -277,7 +279,6 @@ def load_channels():
                     alias.setdefault(v, name)
     return by_id, alias
 
-
 def carry_over(songs, cutoff, end):
     """Hold last week's slots at zero so the grid survives the week rollover."""
     prev_week = past_week_for(end)
@@ -471,10 +472,13 @@ def main():
             elif len(credits) > 1:
                 splits += 1
 
-        owner_key = owner_id or owner_name.lower()
+        owner_key = next(
+            (k for k, (_, cid) in credits.items()
+             if (cid and cid == owner_id) or k == owner_name.lower()),
+            None,
+        )
         weight = {k: (1.0 if k == owner_key else PARTNER_WEIGHT) for k in credits}
-        weight.setdefault(owner_key, 1.0)
-        unit = song["views_gained"] / sum(weight.values())
+        unit = song["views_gained"] / max(1.0, sum(weight.values()))
 
         for ckey, (name, cid) in credits.items():
             if not name:
