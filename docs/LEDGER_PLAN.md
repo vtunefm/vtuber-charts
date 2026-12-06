@@ -1,8 +1,8 @@
-# Ingest ledger and rotation — built, not yet run
+# Ingest ledger and rotation — built, run
 
-Status: code committed 2026-12-03/04, **unverified**. Nothing has executed
-except one daily `recent` pass on 12-04, which worked. First full sweep is
-pending. Read this whole file before touching anything.
+Status: code committed 2026-12-03/04. The daily `recent` pass and the `all`
+sweep have both run; coverage reached 100% on 12-04. Read this whole file
+before touching anything.
 
 ## Why
 
