@@ -1,15 +1,6 @@
 {
-  "generated_at": "2026-12-06T10:47:03+00:00",
+  "generated_at": "2026-12-06T18:24:06+00:00",
   "today": [
-    {
-      "video_id": "DABlWrp4HtI",
-      "title": "I Got in Trouble For Saying This... 😭",
-      "artists": "Matara Kan",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-06",
-      "thumbnail": "https://i.ytimg.com/vi/DABlWrp4HtI/hqdefault.jpg"
-    },
     {
       "video_id": "2FD2ldl6QQk",
       "title": "‘World is Mine(CPK! Remix) - ryo(supercell)’ | Cover by IVI, SUA",
@@ -27,33 +18,6 @@
       "type": "cover",
       "published_at": "2026-12-06",
       "thumbnail": "https://i.ytimg.com/vi/Coa-Fzx3lzk/hqdefault.jpg"
-    },
-    {
-      "video_id": "zb1vYOxVMBA",
-      "title": "【購入品紹介】ブラックフライデーのお買い物楽しすぎた【Vlog】",
-      "artists": "Koganei Niko",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-06",
-      "thumbnail": "https://i.ytimg.com/vi/zb1vYOxVMBA/hqdefault.jpg"
-    },
-    {
-      "video_id": "OzpwCns-Lrw",
-      "title": "【アニメ】存在しない祭りを作ろう！",
-      "artists": "hololive",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-06",
-      "thumbnail": "https://i.ytimg.com/vi/OzpwCns-Lrw/hqdefault.jpg"
-    },
-    {
-      "video_id": "qc3t4eL7cDQ",
-      "title": "【開封＆食べ比べ】無印良品のカレーと不揃いバウムを爆食！【ルイ姉、今日なにする？】#10",
-      "artists": "Takane Lui",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-06",
-      "thumbnail": "https://i.ytimg.com/vi/qc3t4eL7cDQ/hqdefault.jpg"
     },
     {
       "video_id": "w2CxBNUHsk0",
@@ -74,15 +38,6 @@
       "type": "cover",
       "published_at": "2026-12-05",
       "thumbnail": "https://i.ytimg.com/vi/2sa_nWiOchU/hqdefault.jpg"
-    },
-    {
-      "video_id": "uEn9JJJiC4c",
-      "title": "抗う君への鎮魂歌 / 鷹嶺ルイ(official)",
-      "artists": "Takane Lui",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-05",
-      "thumbnail": "https://i.ytimg.com/vi/uEn9JJJiC4c/hqdefault.jpg"
     },
     {
       "video_id": "9TCbsRGcvXU",
@@ -195,15 +150,6 @@
       "thumbnail": "https://i.ytimg.com/vi/tNpQfVuesbg/hqdefault.jpg"
     },
     {
-      "video_id": "_vN6rsq5HQs",
-      "title": "【試聴サンプル】メーメントヴァニタス ASMR ※KU100収録「ふたりでナイショの作戦会議」【好評発売中！】",
-      "artists": "MEMENTOVANITAS",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-04",
-      "thumbnail": "https://i.ytimg.com/vi/_vN6rsq5HQs/hqdefault.jpg"
-    },
-    {
       "video_id": "b4De4cA68J0",
       "title": "Odyssey - Hololive English 「FRENCH VTUBERS COVER」",
       "artists": "Reiru*/Anya Melfissa/hololive EN",
@@ -220,6 +166,15 @@
       "type": "cover",
       "published_at": "2026-12-04",
       "thumbnail": "https://i.ytimg.com/vi/8G4nQqMT4ys/hqdefault.jpg"
+    },
+    {
+      "video_id": "zCSvx7IzDsw",
+      "title": "【LIVE MV】「夜空を舞う」from CIEL 1st ONE-MAN LIVE『晴途』",
+      "artists": "CIEL",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-04",
+      "thumbnail": "https://i.ytimg.com/vi/zCSvx7IzDsw/hqdefault.jpg"
     }
   ]
 }
