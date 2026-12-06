@@ -9,6 +9,7 @@ from datetime import date, timedelta
 
 import yt_dlp
 
+from musicgate import COVER_RE, ORIG_RE, is_music, load_variants, name_variants
 from ytmeta import QuotaExceeded, fetch_meta
 
 CHANNELS = "data/channels.csv"
@@ -40,54 +41,19 @@ FAIL_RATIO = 0.10
 PRUNE_DAYS = 365
 COVERAGE_FLOOR = 0.90
 
-COVER_RE = re.compile(
-    r"\bcover|カバー|歌ってみた|歌枠|歌配信|\bcovered by", re.I
-)
-ORIG_RE = re.compile(
-    r"\boriginal|オリジナル|書き下ろし|\bmv\b|【mv】|\bofficial video"
-    r"|\bmusic video|\blyric video|\bdebut song|\bost\b"
-    r"|\bofficial live video|\bofficial audio|\bofficial mv",
-    re.I,
-)
-NEUTRAL_RE = re.compile(r"\bft\.?\b|\bfeat\b|\bver\.?\b|\bversion\b", re.I)
-
-BRACKET_RE = re.compile(r"【[^】]*】|\([^)]*\)|\[[^\]]*\]|（[^）]*）")
-SEP_RE = re.compile(r"[/|‐–—!！:：・]")
-CH_PREFIX_RE = re.compile(r"^.*?\bch\.?\s+", re.I)
-CH_SUFFIX_RE = re.compile(r"\s*ch\.?\s*$", re.I)
-TRAIL_RE = re.compile(r"[\s\-–—・!！:：]+$")
 COLLAB_RE = re.compile(r"[×＆&＋]|\bfeat\b|\bft\b|(?<=\s)/(?=\s)", re.I)
 
 
 def classify(title, channel):
-    """Label only. Empty never rejects — the duration window is the gate."""
+    """Label only. Empty never rejects — the gate and duration window decide."""
     low = title or ""
     if COVER_RE.search(low):
         return "cover"
     if ORIG_RE.search(low):
         return "original"
-    if NEUTRAL_RE.search(low):
-        return "original"
     if channel and "- topic" in channel.lower():
         return "original"
     return ""
-
-
-def name_variants(text):
-    """Every usable spelling of a name, with channel-title furniture stripped."""
-    low = (text or "").lower()
-    if not low:
-        return set()
-    stripped = BRACKET_RE.sub(" ", low)
-    out = set()
-    for frag in [low, stripped, *SEP_RE.split(stripped)]:
-        f = TRAIL_RE.sub("", frag.strip())
-        if not f:
-            continue
-        out.add(f)
-        out.add(CH_PREFIX_RE.sub("", f).strip())
-        out.add(CH_SUFFIX_RE.sub("", f).strip())
-    return {v for v in out if len(v) >= MIN_NAME}
 
 
 def uploads(channel_id, limit):
@@ -256,6 +222,7 @@ def main():
         ]
 
     index = load_name_index(roster)
+    variants = load_variants()
     tracks = read_tracks()
     rejects = read_rejects()
     log = read_probe_log()
@@ -266,7 +233,8 @@ def main():
     order(channels, tracks, log)
     print(f"tier={args.tier}: {len(channels)} of {len(roster)} channel(s), "
           f"oldest-probe first, {len(known)} known id(s), "
-          f"{len(rejects)} rejection(s), {len(index)} title alias(es)")
+          f"{len(rejects)} rejection(s), {len(index)} title alias(es), "
+          f"{len(variants)} gate variant(s)")
 
     if not channels:
         print("nothing eligible for this tier")
@@ -276,7 +244,7 @@ def main():
     deadline = time.monotonic() + args.deadline * 60 if args.deadline else None
     added = checked = failed = stopped = quota_hit = undetected = 0
     seen = set()
-    dropped_short = dropped_long = dropped_meta = 0
+    dropped_short = dropped_long = dropped_meta = dropped_nonmusic = 0
 
     try:
         for ch in channels:
@@ -326,6 +294,13 @@ def main():
                 if dur > MAX_DURATION:
                     dropped_long += 1
                     reject(rejects, vid, ch, title, "long", today)
+                    known.add(vid)
+                    continue
+
+                keep, why = is_music(title, ch["name"], variants)
+                if not keep:
+                    dropped_nonmusic += 1
+                    reject(rejects, vid, ch, title, "not_music", today)
                     known.add(vid)
                     continue
 
@@ -386,7 +361,7 @@ def main():
     print(f"done. {len(tracks)} tracks (+{added}) across {checked} channel(s)")
     print(f"failed: {failed}, stopped early: {bool(stopped)}, quota hit: {bool(quota_hit)}")
     print(f"dropped: {dropped_short} short, {dropped_long} long, "
-          f"{dropped_meta} no metadata")
+          f"{dropped_meta} no metadata, {dropped_nonmusic} not music")
     print(f"rejects: {len(rejects)} held")
     print(f"collabs not credited: {undetected}")
     print(f"coverage: {checked}/{len(roster)} ({coverage:.0%}) · oldest probe {oldest}")
