@@ -1,6 +1,71 @@
 {
-  "generated_at": "2026-12-05T10:48:29+00:00",
+  "generated_at": "2026-12-06T10:47:03+00:00",
   "today": [
+    {
+      "video_id": "DABlWrp4HtI",
+      "title": "I Got in Trouble For Saying This... 😭",
+      "artists": "Matara Kan",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-06",
+      "thumbnail": "https://i.ytimg.com/vi/DABlWrp4HtI/hqdefault.jpg"
+    },
+    {
+      "video_id": "2FD2ldl6QQk",
+      "title": "‘World is Mine(CPK! Remix) - ryo(supercell)’ | Cover by IVI, SUA",
+      "artists": "MW:MEU",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-06",
+      "thumbnail": "https://i.ytimg.com/vi/2FD2ldl6QQk/hqdefault.jpg"
+    },
+    {
+      "video_id": "Coa-Fzx3lzk",
+      "title": "【Rina Lunette】 君だけじゃないさ...friends 【Cover | 歌ってみた 】",
+      "artists": "Rina Lunette",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-06",
+      "thumbnail": "https://i.ytimg.com/vi/Coa-Fzx3lzk/hqdefault.jpg"
+    },
+    {
+      "video_id": "zb1vYOxVMBA",
+      "title": "【購入品紹介】ブラックフライデーのお買い物楽しすぎた【Vlog】",
+      "artists": "Koganei Niko",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-06",
+      "thumbnail": "https://i.ytimg.com/vi/zb1vYOxVMBA/hqdefault.jpg"
+    },
+    {
+      "video_id": "OzpwCns-Lrw",
+      "title": "【アニメ】存在しない祭りを作ろう！",
+      "artists": "hololive",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-06",
+      "thumbnail": "https://i.ytimg.com/vi/OzpwCns-Lrw/hqdefault.jpg"
+    },
+    {
+      "video_id": "qc3t4eL7cDQ",
+      "title": "【開封＆食べ比べ】無印良品のカレーと不揃いバウムを爆食！【ルイ姉、今日なにする？】#10",
+      "artists": "Takane Lui",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-06",
+      "thumbnail": "https://i.ytimg.com/vi/qc3t4eL7cDQ/hqdefault.jpg"
+    },
+    {
+      "video_id": "w2CxBNUHsk0",
+      "title": "#超絶かわいい (Chouzetsu Kawaii) / HoneyWorks 歌ってみた cover by Miyuora",
+      "artists": "Miyuora",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-06",
+      "thumbnail": "https://i.ytimg.com/vi/w2CxBNUHsk0/hqdefault.jpg"
+    }
+  ],
+  "yesterday": [
     {
       "video_id": "2sa_nWiOchU",
       "title": "【MaeFae】Music Box of Fate (Symphonic Metal Cover) 「IRONMOUSE」",
@@ -36,9 +101,36 @@
       "type": "cover",
       "published_at": "2026-12-05",
       "thumbnail": "https://i.ytimg.com/vi/mU4PQPGLifU/hqdefault.jpg"
+    },
+    {
+      "video_id": "_qvnuoRtzrw",
+      "title": "Chroma Drift / PLAVE cover by Shun Nightsong",
+      "artists": "Shun Nightsong",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-05",
+      "thumbnail": "https://i.ytimg.com/vi/_qvnuoRtzrw/hqdefault.jpg"
+    },
+    {
+      "video_id": "9DeHEdGWfAM",
+      "title": "【Original Song MV】exordium. 【Anya Melfissa】",
+      "artists": "Anya Melfissa",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-05",
+      "thumbnail": "https://i.ytimg.com/vi/9DeHEdGWfAM/hqdefault.jpg"
+    },
+    {
+      "video_id": "VYwf7kWoYVk",
+      "title": "【プロセカ】 Gimme more! (Mellowcle) Cover 【4人合唱】",
+      "artists": "Lunarveil",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-05",
+      "thumbnail": "https://i.ytimg.com/vi/VYwf7kWoYVk/hqdefault.jpg"
     }
   ],
-  "yesterday": [
+  "earlier": [
     {
       "video_id": "hJIYXKRzRpo",
       "title": "ミカヅキ - さユり // covered by メーメントヴァニタス",
@@ -128,98 +220,6 @@
       "type": "cover",
       "published_at": "2026-12-04",
       "thumbnail": "https://i.ytimg.com/vi/8G4nQqMT4ys/hqdefault.jpg"
-    }
-  ],
-  "earlier": [
-    {
-      "video_id": "vL38DQ1eu3I",
-      "title": "Youngblood - 5SOS [VLTG Cover]",
-      "artists": "VLTG",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-03",
-      "thumbnail": "https://i.ytimg.com/vi/vL38DQ1eu3I/hqdefault.jpg"
-    },
-    {
-      "video_id": "LTtcKkef5jM",
-      "title": "Zedd - Clarity || Michi Mochievee",
-      "artists": "Michi Mochievee",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-03",
-      "thumbnail": "https://i.ytimg.com/vi/LTtcKkef5jM/hqdefault.jpg"
-    },
-    {
-      "video_id": "AwsDGI6oNVQ",
-      "title": "【Cover】好きですが好きですか？【Mako Sameshima and @rakunpoko 】",
-      "artists": "Mako Sameshima",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-03",
-      "thumbnail": "https://i.ytimg.com/vi/AwsDGI6oNVQ/hqdefault.jpg"
-    },
-    {
-      "video_id": "TuM5TS5eqUk",
-      "title": "Love Me Not【Cover】",
-      "artists": "Immy Bisou",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-03",
-      "thumbnail": "https://i.ytimg.com/vi/TuM5TS5eqUk/hqdefault.jpg"
-    },
-    {
-      "video_id": "cn7MvVzOv3M",
-      "title": "Casella - Re:Spark | Grand Archive TCG",
-      "artists": "Casella Voxilis",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-03",
-      "thumbnail": "https://i.ytimg.com/vi/cn7MvVzOv3M/hqdefault.jpg"
-    },
-    {
-      "video_id": "Z3VFpLWcUy0",
-      "title": "Young Girl A but I'm in a noticeable amount of pain",
-      "artists": "Kijori Konno",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-03",
-      "thumbnail": "https://i.ytimg.com/vi/Z3VFpLWcUy0/hqdefault.jpg"
-    },
-    {
-      "video_id": "-2EogaRJLKA",
-      "title": "VOTEZ POUR MOI... ou conséquence",
-      "artists": "Sumashu",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-03",
-      "thumbnail": "https://i.ytimg.com/vi/-2EogaRJLKA/hqdefault.jpg"
-    },
-    {
-      "video_id": "Dw-4YQx2P3M",
-      "title": "【新ボイス】銀華の余白を埋める、ふたりの体温。",
-      "artists": "hololive",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-03",
-      "thumbnail": "https://i.ytimg.com/vi/Dw-4YQx2P3M/hqdefault.jpg"
-    },
-    {
-      "video_id": "KWlrDvi5pJY",
-      "title": "KMNZ - GALAXY 2026 at Zepp Shinjuku #KMNZ5thONEMAN [Official Live Video]",
-      "artists": "KMNZ",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-12-03",
-      "thumbnail": "https://i.ytimg.com/vi/KWlrDvi5pJY/hqdefault.jpg"
-    },
-    {
-      "video_id": "B_mHMXY75MA",
-      "title": "はぴらきちゅー／Cover - ZiL × こたいん × KOMAINU.",
-      "artists": "KOMAINU.",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-03",
-      "thumbnail": "https://i.ytimg.com/vi/B_mHMXY75MA/hqdefault.jpg"
     }
   ]
 }
