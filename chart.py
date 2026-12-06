@@ -4,6 +4,8 @@ import os
 import re
 from datetime import date, datetime, timedelta, timezone
 
+from musicgate import is_music, is_office, load_variants
+
 MIN_GAIN = 1
 PARTNER_WEIGHT = 0.5
 MAX_ENTRIES = 100
@@ -33,16 +35,6 @@ ARTIST_SPLIT_RE = re.compile(r"\s*/\s*")
 CH_SUFFIX_RE = re.compile(r"\s*ch\.?\s*$", re.I)
 CH_PREFIX_RE = re.compile(r"^.*?\bch\.?\s+", re.I)
 CH_HEAD_RE = re.compile(r"\bch\.?\b.*$", re.I)
-
-# Offices and agencies. They take a credit only when they are the uploader —
-# group songs are released on the company channel and nowhere else — and never
-# as a trailing source tag on somebody's own video.
-OFFICE_TAGS = {
-    "hololive", "hololive en", "hololive id", "hololive dev_is", "holostars",
-    "holostars en", "nijisanji", "nijisanji en", "nijisanji id", "nijisanji kr",
-    "regloss", "flow glow", "vspo", "vsinger", "aogiri", "neo-porte",
-    "phase connect", "idol corp", "prism project", "kizuna ai inc.",
-}
 
 
 def to_int(value):
@@ -224,10 +216,6 @@ def split_artists(value):
     return [a.strip() for a in ARTIST_SPLIT_RE.split(value or "") if a.strip()]
 
 
-def is_office(name):
-    return (name or "").strip().lower() in OFFICE_TAGS
-
-
 def title_variants(text):
     out = set()
     for part in ARTIST_SPLIT_RE.split(text or ""):
@@ -278,6 +266,7 @@ def load_channels():
                 for v in title_variants(a):
                     alias.setdefault(v, name)
     return by_id, alias
+
 
 def carry_over(songs, cutoff, end):
     """Hold last week's slots at zero so the grid survives the week rollover."""
@@ -352,6 +341,15 @@ def main():
         tracks = list(csv.DictReader(f))
 
     cutoff = datetime.now(timezone.utc).date() - timedelta(days=AGE_DAYS)
+
+    def song_ok(t):
+        return is_music(
+            t.get("music_name") or t.get("video_name"),
+            t.get("artist_name") or "",
+            gate_variants,
+        )[0]
+
+    gate_variants = load_variants()
     eligible = [
         t for t in tracks
         if t.get("is_short") != "True"
@@ -360,6 +358,7 @@ def main():
         and not too_old(t.get("published_at"), cutoff)
         and (not to_int(t.get("duration_sec"))
              or MIN_DURATION <= to_int(t.get("duration_sec")) <= MAX_DURATION)
+        and song_ok(t)
     ]
     print(f"{len(eligible)}/{len(tracks)} eligible after filters")
     if len(eligible) > MAX_FETCH:
