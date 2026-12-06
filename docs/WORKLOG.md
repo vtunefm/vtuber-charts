@@ -5,6 +5,50 @@ Settled entries get folded into `STATE.md` and deleted from here.
 
 ---
 
+## 2026-12-06 — non-music gate, prune pass, ledger reason
+
+**The 12-04 eligibility change had no negative half.** Dropping the `type`
+gate was right, but nothing replaced it, so duration was the only filter left.
+Non-music walked straight in: `【アニメ】存在しない祭りを作ろう！` sat at #2 on
+472k views, `【開封＆食べ比べ】…` at #11, `【アニメ】ホロぐら…` at #13, and 5 of 7
+"Today's Releases" were clips, vlogs and an ASMR sample. `newest.py` still
+carried `type != "unknown"`, dead since the value became `""`.
+
+**The missing signal was the artist's own name.** `『TAKO∞TAKOVER』 - Ninomae
+Ina'nis` is a song with no marker anywhere in the title. A roster name in the
+title is a self-credit, and `name_variants()` already builds those spellings for
+partner detection. That let the bare-ASCII question resolve to default-reject:
+the songs carry a name, the clips do not.
+
+**Landed `musicgate.py`**, one shared `is_music()` with an ordered ladder:
+strong marker wins outright (so `【original anime MV】` beats `アニメ`),
+non-music marker rejects, version tag or name-in-title keeps, nothing rejects.
+Offices are out of the name index — a trailing office is a source tag, not a
+credit — but still count as uploader. `takover`/`kover` added, because
+`\bcover` misses the K.
+
+**Wired into all four call sites**: `ingest.py` rejects at discovery with ledger
+reason `not_music`, `chart.py` and `snapshot.py` gate eligibility, `newest.py`
+drops the dead check. Skipping any one moves the leak rather than closing it.
+
+**`prune.py` built and run** — the missing tool from open item 9. Dry run by
+default, `--write` moves matches to `rejects.csv` and rewrites. `prune.yml`
+wraps it with a `write` input and rebuilds chart and newest on commit.
+`snapshots.csv` deliberately untouched; orphaned readings are harmless.
+
+**Still open:** `歌枠`/`歌配信` sit in the strong set, so clipped singing streams
+pass and they are the sloppiest thing that will. The name-in-title weak signal
+is only as good as `credits.csv`, which still covers six ID-branch members and
+the graduates — bare kanji song titles by unaliased members can now be
+rejected, so watch the `unmarked` count. The seven false-positive keys from
+12-04 are untouched. `ingest.py` still opens the missing `aliases.csv` rather
+than `credits.csv`.
+
+**Next:** decide 歌枠, then the kanji alias block, then re-read the `unmarked`
+sample in the prune dry run to see what the gate is eating.
+
+---
+
 ## 2026-12-04 — artist credits: three regressions closed, seven false positives opened
 
 **The first sweep over-credited, and every cause was a rule gap, not a typo.**
