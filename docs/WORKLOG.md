@@ -5,6 +5,62 @@ Settled entries get folded into `STATE.md` and deleted from here.
 
 ---
 
+## 2026-12-07 — drop_channel, two channels out, sync step dead
+
+**Pulling songs for the show and two channels were not VTubers.** Hatsuboshi
+Gakuen is a game, Casella Voxilis a TCG tie-in, and Hatsuboshi held 12 of the
+top 100. There was no removal path at all — the gate answers whether something
+is a song, not who made it.
+
+**Built `drop_channel.py` and `drop_channel.yml`.** Removal is roster first:
+`sync.py` rewrites `channels.csv` from `roster.csv`, so the roster line is the
+only durable half and `ingest.py` walks nothing else. `channels.csv` loses its
+row immediately so the name, link and avatar stop resolving without waiting for
+a sync. Tracks go to `status: gone` rather than being deleted, which keeps the
+ids in ingest's `known` set so nothing is re-added and makes a reversal a
+one-word edit. The carry-over archive is stripped and reranked, because
+`carry_over()` reads it and would otherwise hold both channels at 0 views gained
+until Thursday. Dry run by default, `--write` commits, an ambiguous token aborts
+before any write.
+
+**Ran it twice: 48 tracks retired for Hatsuboshi, 5 for Casella.** Each lost its
+roster and `channels.csv` line. `chart.json` is back to a clean 100/100 with
+neither id anywhere; `newest.json` had nothing of theirs. The 2026-12-03 archive
+lost 15 songs and 1 artist and was reranked. One Hatsuboshi collab went with it,
+as designed.
+
+**Broke on the first attempt.** `drop_channel_rows` pulled the header with
+`next(csv.reader(f))` and then handed the same handle to `csv.DictReader`, which
+took the first data row as its fieldnames — `ValueError: dict contains fields
+not in fieldnames`. It crashed after `roster.csv` had already been rewritten and
+before anything else. The step has no `continue-on-error`, so nothing was
+committed and the runner's half-written files were discarded. Fixed by taking
+`reader.fieldnames` off a live DictReader.
+
+**The Sync roster step did nothing in either run.** `drop.yml` has no
+`pip install` and `sync.py` imports `googleapiclient` at module level, so it
+dies on import and `continue-on-error` hides it. Evidence: 20–21s runs against a
+700-handle sync that cannot finish under 70s from its own sleeps alone, and a
+one-line `channels.csv` diff with zero subscriber refresh. The end state is
+still right — the roster is already clean and the next real sync rebuilds the
+file without them — but the install has to land before this workflow can be
+trusted to leave `channels.csv` honest.
+
+**Side effect:** `roster.csv` gained a BOM. `read_lines` and `write_lines` both
+use `utf-8-sig` so it round-trips, and `read_roster` skips the header anyway.
+Harmless, but the header now diffs as a changed line on every write.
+
+**Still open:** there is no blocklist. `gone` now carries two meanings — vanished
+from the API, and deliberately removed — and nothing distinguishes them. A third
+status (`dropped`) would. Re-adding a handle brings the channel back but leaves
+its tracks `gone`, so a re-add is a two-step. `--ledger` writes `not_vtuber`
+rows that survive a reset but also block a clean re-add.
+
+**Next:** add the missing install, then decide whether `gone` stays overloaded or
+gets a `dropped` sibling before the next batch.
+
+---
+
 ## 2026-12-06 — non-music gate, prune pass, ledger reason
 
 **The 12-04 eligibility change had no negative half.** Dropping the `type`
@@ -85,8 +141,8 @@ stoplist item.
 
 **Separately, originals are being credited as performers.** Suisei gained 38
 tracks and Calliope 14, most of them covers *of* their songs where they do not
-sing — `covered by X` and `Orig. X` patterns. Suisei's `video_count` went 15 →
-21; Calliope 9 → 12 and 43 → 31. Needs a call: song-credit model (keep) or gate
+sing — `covered by X` and `Orig. X` patterns. Suisei's `video_count` went 15 → 21;
+Calliope 9 → 12 and 43 → 31. Needs a call: song-credit model (keep) or gate
 aliases to collaborator positions (strip).
 
 **Also found: the alias table covers only the six ID-branch members and the
