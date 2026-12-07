@@ -1,6 +1,44 @@
 {
-  "generated_at": "2026-12-06T18:27:28+00:00",
+  "generated_at": "2026-12-07T11:05:17+00:00",
   "today": [
+    {
+      "video_id": "KxSELI3MwXg",
+      "title": "Caviar (Dance Gavin Dance cover) - Muu Muyu & Himemiya Rie",
+      "artists": "Muu Muyu/Himemiya Rie",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-07",
+      "thumbnail": "https://i.ytimg.com/vi/KxSELI3MwXg/hqdefault.jpg"
+    },
+    {
+      "video_id": "CHRUBlLmKGg",
+      "title": "'JANE DOE - 米津玄師 (Kenshi Yonezu), 宇多田ヒカル (Hikaru Utada)' | Cover by ZHAN, KANA",
+      "artists": "MW:MEU",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-07",
+      "thumbnail": "https://i.ytimg.com/vi/CHRUBlLmKGg/hqdefault.jpg"
+    },
+    {
+      "video_id": "pg3pgNnXN7o",
+      "title": "lost kitten - metric 【Covered by Lemi Lichen】",
+      "artists": "Lemi Lichen",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-07",
+      "thumbnail": "https://i.ytimg.com/vi/pg3pgNnXN7o/hqdefault.jpg"
+    },
+    {
+      "video_id": "tCV4RsWxYMU",
+      "title": "？？？  /  大神ミオ. official MV",
+      "artists": "Ookami Mio",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-07",
+      "thumbnail": "https://i.ytimg.com/vi/tCV4RsWxYMU/hqdefault.jpg"
+    }
+  ],
+  "yesterday": [
     {
       "video_id": "2FD2ldl6QQk",
       "title": "‘World is Mine(CPK! Remix) - ryo(supercell)’ | Cover by IVI, SUA",
@@ -27,9 +65,72 @@
       "type": "cover",
       "published_at": "2026-12-06",
       "thumbnail": "https://i.ytimg.com/vi/w2CxBNUHsk0/hqdefault.jpg"
+    },
+    {
+      "video_id": "oGJb9I4rWbA",
+      "title": "【初めての恋が終わる時】When First Love Ends / covered by Kumisa Umare",
+      "artists": "Kumisa Umare",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-06",
+      "thumbnail": "https://i.ytimg.com/vi/oGJb9I4rWbA/hqdefault.jpg"
+    },
+    {
+      "video_id": "VeToDpQ0OyM",
+      "title": "【Original Song】Orange Cream Dream ✍︎ by Runie Ruse",
+      "artists": "Runie Ruse",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-06",
+      "thumbnail": "https://i.ytimg.com/vi/VeToDpQ0OyM/hqdefault.jpg"
+    },
+    {
+      "video_id": "CXBzNVHrvAY",
+      "title": "end of a life - Calliope Mori 【 Perry Winkleton Cover 】",
+      "artists": "Perry Winkleton",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-06",
+      "thumbnail": "https://i.ytimg.com/vi/CXBzNVHrvAY/hqdefault.jpg"
+    },
+    {
+      "video_id": "WyYb8WiYRcU",
+      "title": "【Blessing / Shukufuku】Millie Parfait ver.",
+      "artists": "Millie Parfait",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-06",
+      "thumbnail": "https://i.ytimg.com/vi/WyYb8WiYRcU/hqdefault.jpg"
+    },
+    {
+      "video_id": "tfTxDIGbiDc",
+      "title": "【歌ってみた】虎視眈々/Covered by癒月ちょこ＆龍ヶ崎リン【ホロライブ/ななしいんく】",
+      "artists": "Yuzuki Choco",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-06",
+      "thumbnail": "https://i.ytimg.com/vi/tfTxDIGbiDc/hqdefault.jpg"
+    },
+    {
+      "video_id": "YvOVIEP1kss",
+      "title": "【LIVE MV】「ほしつなぎ」from CIEL 1st ONE-MAN LIVE『晴途』",
+      "artists": "CIEL",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-06",
+      "thumbnail": "https://i.ytimg.com/vi/YvOVIEP1kss/hqdefault.jpg"
+    },
+    {
+      "video_id": "YA8EyMF3jmo",
+      "title": "フラレガイガール / さユり - Covered by しほ",
+      "artists": "Shiho Haruta",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-06",
+      "thumbnail": "https://i.ytimg.com/vi/YA8EyMF3jmo/hqdefault.jpg"
     }
   ],
-  "yesterday": [
+  "earlier": [
     {
       "video_id": "2sa_nWiOchU",
       "title": "【MaeFae】Music Box of Fate (Symphonic Metal Cover) 「IRONMOUSE」",
@@ -83,9 +184,7 @@
       "type": "cover",
       "published_at": "2026-12-05",
       "thumbnail": "https://i.ytimg.com/vi/VYwf7kWoYVk/hqdefault.jpg"
-    }
-  ],
-  "earlier": [
+    },
     {
       "video_id": "hJIYXKRzRpo",
       "title": "ミカヅキ - さユり // covered by メーメントヴァニタス",
@@ -121,60 +220,6 @@
       "type": "cover",
       "published_at": "2026-12-04",
       "thumbnail": "https://i.ytimg.com/vi/bkwPjcJ0aW4/hqdefault.jpg"
-    },
-    {
-      "video_id": "_WlgVXRSrqI",
-      "title": "Iron Lotus (Library of Ruina) - Mili / covered by eili",
-      "artists": "eili",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-04",
-      "thumbnail": "https://i.ytimg.com/vi/_WlgVXRSrqI/hqdefault.jpg"
-    },
-    {
-      "video_id": "PStX7ntgOJ8",
-      "title": "The Wildcard Club 'Click Flick' Holiday Remix Visualizer |  AmaLee, Dokibird, ironmouse, Rin Penrose",
-      "artists": "The Wildcard Club/AmaLee/Ironmouse/Rin Penrose",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-04",
-      "thumbnail": "https://i.ytimg.com/vi/PStX7ntgOJ8/hqdefault.jpg"
-    },
-    {
-      "video_id": "tNpQfVuesbg",
-      "title": "SeeU Re:Voice | Harry Hz & SmilE - Fiesta (feat. 시유) | 4th Demo-song",
-      "artists": "SeeU",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-12-04",
-      "thumbnail": "https://i.ytimg.com/vi/tNpQfVuesbg/hqdefault.jpg"
-    },
-    {
-      "video_id": "b4De4cA68J0",
-      "title": "Odyssey - Hololive English 「FRENCH VTUBERS COVER」",
-      "artists": "Reiru*/Anya Melfissa/hololive EN",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-04",
-      "thumbnail": "https://i.ytimg.com/vi/b4De4cA68J0/hqdefault.jpg"
-    },
-    {
-      "video_id": "8G4nQqMT4ys",
-      "title": "【COVER】If I could be a constellation (Indonesian ver.) / Airi Cordelia",
-      "artists": "Airi Cordelia",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-04",
-      "thumbnail": "https://i.ytimg.com/vi/8G4nQqMT4ys/hqdefault.jpg"
-    },
-    {
-      "video_id": "zCSvx7IzDsw",
-      "title": "【LIVE MV】「夜空を舞う」from CIEL 1st ONE-MAN LIVE『晴途』",
-      "artists": "CIEL",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-12-04",
-      "thumbnail": "https://i.ytimg.com/vi/zCSvx7IzDsw/hqdefault.jpg"
     }
   ]
 }
