@@ -1,8 +1,8 @@
 """Remove a channel from the panel, permanently and in one pass.
 
-Takes a @handle, a channel id, or an exact roster name. Dry run by default;
-`--write` commits. An ambiguous or unmatched token aborts before anything is
-touched.
+Takes a @handle, a channel id, or an exact roster name, as arguments or via a
+newline/comma separated CHANNELS env var. Dry run by default; `--write`
+commits. An ambiguous or unmatched token aborts before anything is touched.
 
 `--write` does four things, in this order:
 
@@ -35,6 +35,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import sys
 from datetime import date, timedelta
 
@@ -178,7 +179,7 @@ def ghost_target():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("channel", nargs="+",
+    ap.add_argument("channel", nargs="*",
                     help="@handle, channel id, or exact roster name")
     ap.add_argument("--write", action="store_true", help="commit the removal")
     ap.add_argument("--credits", action="store_true",
@@ -191,13 +192,21 @@ def main():
                     help="sample rows to print")
     args = ap.parse_args()
 
+    tokens = args.channel or [
+        t.strip() for t in re.split(r"[\n,]+", os.environ.get("CHANNELS", ""))
+        if t.strip()
+    ]
+    if not tokens:
+        print("no channel given")
+        sys.exit(1)
+
     roster = read_lines(ROSTER)
     by_id = read_channels()
     tfields, tracks = read_csv(TRACKS)
     cfields, credits = read_csv(CREDITS)
 
     plans, errors, seen = [], [], set()
-    for token in args.channel:
+    for token in tokens:
         lines, ids, err = resolve(token, roster[1:], by_id, tracks)
         lines = {i + 1 for i in lines}
         if err:
