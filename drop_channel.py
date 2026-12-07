@@ -111,10 +111,11 @@ def drop_channel_rows(ids):
     if not os.path.exists(CHANNELS):
         return
     with open(CHANNELS, newline="", encoding="utf-8") as f:
-        fields = next(csv.reader(f), None)
+        reader = csv.DictReader(f)
+        fields = reader.fieldnames
         if not fields:
             return
-        kept = [r for r in csv.DictReader(f) if r.get("channel_id") not in ids]
+        kept = [r for r in reader if r.get("channel_id") not in ids]
     write_csv(CHANNELS, fields, kept)
 
 
