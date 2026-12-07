@@ -1,6 +1,6 @@
 # VTune FM Charts — State of the Build
 
-Last updated: 2026-12-06
+Last updated: 2026-12-07
 
 Read this before touching anything. It exists so a fresh session does not
 re-litigate settled decisions or re-break fixed bugs. Read the repo tree too —
@@ -80,6 +80,10 @@ eligibility filter.
 `musicgate.py` decides whether a video is a song at all, separately from
 `type`. Called from ingest, chart, snapshot and newest. See Settled decisions.
 
+`drop_channel.py` takes a channel off the panel by hand: roster row, channels
+row, its tracks to `gone`, and its entries out of the carry-over archive. It is
+the only path that removes rather than filters, and it is manual by design.
+
 `ingest.py` writes `artists` as `uploader/partner`, partner names detected by
 containment against channel names, titles and `aliases.csv`. `PER_CHANNEL` and
 `MAX_ADD` are **per-run** caps and re-runs stack, so a channel swept twice can
@@ -100,6 +104,7 @@ fetched 50 IDs per call.
 | `ingest.py` | Discovery. Pulls uploads for `status: ok` channels via `yt_dlp`, metadata via `ytmeta.py`. `--tier recent` = channels holding tracks plus any holding none, 5 deep; `--tier all` = whole roster, 120 deep. Oldest-probe-first rotation. Ledgered rejects, batched metadata, `MAX_ADD` / `PER_CHANNEL` caps, partners from titles, coverage report, exits 1 above a 10% channel-failure ratio. |
 | `musicgate.py` | `is_music()` — the one eligibility predicate. Ordered ladder, see Settled decisions. Also owns `is_office`, `name_variants` and `load_variants`. |
 | `prune.py` | Applies the gate to `tracks.csv`, moves matches to `rejects.csv` as `not_music`, rewrites. Dry run by default, `--write` commits. Run after any gate change. |
+| `drop_channel.py` | Removes a channel. Drops the roster and `channels.csv` rows, sets its active tracks to `gone`, strips it from the carry-over archive. Dry run by default, `--write` commits, ambiguous tokens abort before any write. |
 | `ytmeta.py` | Batched `videos.list` metadata. Raises `QuotaExceeded` so callers can stop cleanly. |
 | `snapshot.py` | Retires aged and vanished tracks, then records `view_count` per eligible track into `snapshots.csv`, refreshes `latest_views` / `latest_likes` in `tracks.csv`, and appends `subscribers` per channel into `subs.csv`. Exits 0 on quota exhaustion with nothing written. |
 | `chart.py` | Builds `chart.json`. Window selection, 52-week age gate, gate, gains, history, artist dedupe, collab split, avatar and channel resolution. Also writes `archive/<week>.json` every run and `history/<week>.json` when a week closes. |
@@ -134,6 +139,7 @@ fetched 50 IDs per call.
 | `avatars.yml` | daily 06:00 UTC + manual | Also rebuilds the chart, so pictures cannot drift from `chart.json` |
 | `playlists.yml` | daily 11:00 UTC + manual | |
 | `prune.yml` | manual, `write` input | Applies `prune.py`. Dry run unless `write` is set, then rebuilds chart and newest and commits. |
+| `drop_channel.yml` | manual, `channel` + `write` inputs | Applies `drop_channel.py`. Dry run unless `write` is set, then syncs, rebuilds chart and newest, and commits `data/` and `roster.csv`. **Has no `pip install`, so the sync step currently dies on `googleapiclient` and is hidden by `continue-on-error`.** |
 | `reset.yml` | manual | Destructive. Leaves a chart with nothing in it until the next add + snapshot + chart. |
 
 `ingest.yml` runs after the quota reset and ahead of the 11:00 snapshot slot.
@@ -157,8 +163,8 @@ runs `chart.py` and concurrent runs would conflict on `chart.json`.
   See open item 1.
 - `rejects.csv` — `video_id, channel_id, channel_name, song_title, rejected_at,
   date`. Written by `ingest.py` and `prune.py`. Reasons are `short`, `long`,
-  `meta_fail`, `not_music`. Pruned at 365 days on every write. Never edit except
-  to delete a row you want re-examined.
+  `meta_fail`, `not_music`, `not_vtuber`. Pruned at 365 days on every write.
+  Never edit except to delete a row you want re-examined.
 - `probe_log.csv` — `channel_id, last_probed_at`. Rotation clock. Never edit.
 - `avatars.csv` — `channel_id,avatar`, `s800` profile pictures.
 - `subs.csv` — `channel_id, read_at, subscribers`, appended by `snapshot.py`
@@ -180,8 +186,9 @@ runs `chart.py` and concurrent runs would conflict on `chart.json`.
 - `active` — measured, eligible, chartable.
 - `recurrent` — aged past 52 weeks. Still in the file, no longer measured.
   Set by `snapshot.py` `age_out()`.
-- `gone` — no API response for three consecutive runs. Set by `snapshot.py`.
-  Not resurrected automatically; `ingest.py` keys `known` on `video_id`.
+- `gone` — either no API response for three consecutive runs, or removed by hand
+  with `drop_channel.py`. Not measured and not charted, and the id stays in
+  ingest's `known` set so it is never re-added.
 
 Retirement is one-way by hand only. To revive a row, set `status` back to
 `active`.
@@ -203,6 +210,14 @@ Retirement is one-way by hand only. To revive a row, set `status` back to
   exists because `weeks_on_chart` cannot see catalog age — a 2013 upload added
   last week reads as one week old. Enforced in `snapshot.py` and again in
   `chart.py`.
+- **Removal is roster-first, and it is `gone`, never a deletion.** `sync.py`
+  rewrites `channels.csv` from `roster.csv`, so the roster line is the only
+  durable half; deleting from `channels.csv` alone is undone by the next sync.
+  The tracks are flagged rather than deleted so the ids stay in ingest's `known`
+  set and the rows stay reversible. The carry-over archive is stripped in the
+  same pass, because `carry_over()` reads it and would otherwise hold a removed
+  channel at 0 views gained until the week closes. `drop_channel.py` is the only
+  thing that does this; do not hand-edit the three files separately.
 - `choose_window()` falls back to week-to-date with `partial: true` when no
   snapshot lands inside the completed window. Cold start is handled by the
   fallback, not by fabricating data.
@@ -255,9 +270,10 @@ second season. Genre awards wait for a genre column.
    `unresolved credit(s)` log line.
 2. **Offices still chart.** `is_office()` drops office names as trailing tags,
    but an office is still credited when it is the uploader — FLOW GLOW charts,
-   and `Hatsuboshi Gakuen` sits at #1 without being in `OFFICE_TAGS` at all. It
-   holds 12 of the top 100. Decide whether offices are excluded outright, moved
-   to their own block, or capped per channel.
+   and `Hatsuboshi Gakuen` sat at #1 without being in `OFFICE_TAGS` at all. It
+   held 12 of the top 100 and was removed by hand on 12-07; the other offices
+   are still there. Decide whether offices are excluded outright, moved to their
+   own block, or capped per channel.
 3. **Classification quality, awards only.** `classify()` is weak on bare
    Japanese titles and returns empty for them. Eligibility no longer depends on
    it, but the Original/Cover award split still has no data source until it
@@ -302,7 +318,24 @@ second season. Genre awards wait for a genre column.
 16. **`subs.csv` growth.** ~500 rows four times daily, roughly 730k rows a year.
     Second-largest file in `data/` within weeks. Watch the commit size. With the
     age-out in place the snapshot set shrinks, which partly offsets it.
-17. **Cosmetic list** — empty. Add to it as it comes up.
+17. **There is no blocklist.** A removed channel is out of the roster, but
+    nothing records *why*, so a re-add is a judgement call and `drop_channel.py`
+    cannot tell a deliberate removal from one that has aged out of relevance.
+    `--ledger` writes `not_vtuber` rows that survive a `reset.py`, but they also
+    block a clean re-add, so the two mechanisms pull against each other.
+18. **`gone` now means two things** — vanished from the API, and removed by
+    hand. Nothing distinguishes them, and `snapshot.py`'s miss counter does not
+    touch a row already `gone`. A third status (`dropped`) filtered the same way
+    would separate intent from inference.
+19. **`drop_channel.yml` has no dependency install.** `sync.py` imports
+    `googleapiclient` at module level, so the Sync roster step dies on import and
+    `continue-on-error` hides it. End state is still correct because the roster
+    is clean and the next real sync rebuilds `channels.csv`, but the step should
+    either install `google-api-python-client` or be dropped as redundant.
+20. **Cosmetic list** — `roster.csv` now carries a BOM, so its header diffs as a
+    changed line on every write. `read_lines` and `write_lines` both use
+    `utf-8-sig` and `read_roster` skips the header, so it round-trips and is
+    harmless. Add to this list as it comes up.
 
 ## Gotchas
 
@@ -325,7 +358,7 @@ second season. Genre awards wait for a genre column.
   match as a trailing tag, that is a different rule, not a deletion from
   `OFFICE_TAGS`.
 - `prune.py` leaves `snapshots.csv` alone. Orphaned readings for pruned ids are
-  expected; do not "clean" them.
+  expected; do not "clean" them. `drop_channel.py` leaves them alone too.
 - `chart.py` logs `merged N name-only duplicate(s) · M collab(s) split`. If
   `merged` climbs, resolution is regressing. If `M` is 0 on a week with collabs,
   the split is not firing.
@@ -346,3 +379,11 @@ second season. Genre awards wait for a genre column.
   probe depth (5 vs 120) and deadline (20 vs 60). The names are misleading.
 - The first run after the age-out landed retires most of the catalog. Take a copy
   of `tracks.csv` first and dry-run the count.
+- `csv.reader(f)` and `csv.DictReader(f)` cannot share a file handle: the reader
+  consumes the header, then DictReader takes the first data row as fieldnames.
+  `drop_channel_rows` broke on exactly this. Take `reader.fieldnames` off a live
+  DictReader instead.
+- `drop_channel.py` writes roster before anything else, so a crash mid-run leaves
+  the roster edited and the rest not. The Drop step has no `continue-on-error`,
+  so nothing is committed — re-run once the bug is fixed, and check
+  `channels.csv` still holds the row.
