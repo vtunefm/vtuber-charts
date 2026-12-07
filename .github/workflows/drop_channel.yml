@@ -1,0 +1,79 @@
+name: Drop Channel
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: '@handle, channel id, or exact roster name (space-separated for several)'
+        required: true
+        type: string
+      write:
+        description: 'Apply the removal (blank = dry run)'
+        type: boolean
+        default: false
+      credits:
+        description: 'Also drop credits.csv rows'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  drop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Compile check
+        run: python -m py_compile drop_channel.py musicgate.py chart.py newest.py
+
+      - name: Drop
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.write }}" = "true" ]; then ARGS="$ARGS --write"; fi
+          if [ "${{ github.event.inputs.credits }}" = "true" ]; then ARGS="$ARGS --credits"; fi
+          echo "running: python drop_channel.py ${{ github.event.inputs.channel }}$ARGS"
+          python drop_channel.py ${{ github.event.inputs.channel }} $ARGS
+
+      - name: Sync roster
+        if: ${{ github.event.inputs.write == 'true' }}
+        continue-on-error: true
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python sync.py
+
+      - name: Rebuild chart
+        if: ${{ github.event.inputs.write == 'true' }}
+        continue-on-error: true
+        run: python chart.py
+
+      - name: Rebuild newest
+        if: ${{ github.event.inputs.write == 'true' }}
+        continue-on-error: true
+        run: python newest.py
+
+      - name: Commit
+        if: ${{ github.event.inputs.write == 'true' }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ roster.csv
+          if git diff --quiet && git diff --staged --quiet; then exit 0; fi
+          git commit -m "Drop channel(s): ${{ github.event.inputs.channel }}"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            echo "push failed, retry $i"
+            sleep $((i * 5))
+          done
+          exit 1
