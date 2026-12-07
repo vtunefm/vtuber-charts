@@ -98,13 +98,26 @@ def write_csv(path, fields, rows):
 
 
 def write_lines(path, lines):
+    if lines and not lines[-1].strip():
+        lines = lines[:-1]
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8-sig", newline="") as f:
         f.write("\n".join(lines) + "\n")
     os.replace(tmp, path)
 
 
-def resolve(token, roster, by_id):
+def drop_channel_rows(ids):
+    if not os.path.exists(CHANNELS):
+        return
+    with open(CHANNELS, newline="", encoding="utf-8") as f:
+        fields = next(csv.reader(f), None)
+        if not fields:
+            return
+        kept = [r for r in csv.DictReader(f) if r.get("channel_id") not in ids]
+    write_csv(CHANNELS, fields, kept)
+
+
+def resolve(token, roster, by_id, tracks):
     """-> (line indices, channel ids, error). Nothing is guessed."""
     tok = token.strip()
     low = tok.lower()
@@ -143,36 +156,24 @@ def resolve(token, roster, by_id):
     if len(ids) > 1:
         names = ", ".join(sorted(by_id[c][0] or c for c in ids))
         return lines, ids, f"ambiguous: {token} matches {names}"
+
+    # A roster line with no resolvable id still has to reach the tracks.
+    if not ids and lines:
+        names = {roster_key(roster[i])[0].lower() for i in lines}
+        cand = {r.get("channel_id") for r in tracks
+                if (r.get("artist_name") or "").lower() in names
+                and r.get("channel_id")}
+        if len(cand) == 1:
+            ids = cand
+            print(f"  note: id recovered from tracks.csv for {token}")
+        elif not cand:
+            return lines, ids, f"no channel_id for {token} — run sync.py first"
     return lines, ids, None
 
 
 def ghost_target():
     _, end, _ = choose_window()
     return past_week_for(end)
-
-
-def plan_ghost(week, ids):
-    """Strip the channel from the carry-over week and rerank what is left."""
-    path = os.path.join(ARCHIVE, f"{week}.json") if week else ""
-    if not path or not os.path.exists(path):
-        return None, [], []
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
-    titles, artists = [], []
-    for key in ("entries", "artists"):
-        keep = []
-        for item in data.get(key) or []:
-            if (item.get("channel_id") or "") in ids:
-                if key == "entries":
-                    titles.append(item.get("title") or item.get("video_id") or "")
-                else:
-                    artists.append(item.get("name") or "")
-                continue
-            keep.append(item)
-        for i, item in enumerate(keep, start=1):
-            item["rank"] = i
-        data[key] = keep
-    return data, titles, artists
 
 
 def main():
@@ -195,27 +196,26 @@ def main():
     tfields, tracks = read_csv(TRACKS)
     cfields, credits = read_csv(CREDITS)
 
-    plans, errors = [], []
+    plans, errors, seen = [], [], set()
     for token in args.channel:
-        lines, ids, err = resolve(token, roster[1:], by_id)
+        lines, ids, err = resolve(token, roster[1:], by_id, tracks)
         lines = {i + 1 for i in lines}
         if err:
             errors.append(err)
             continue
         cid = next(iter(ids))
+        if cid in seen:
+            print(f"  note: {token} already queued, skipping")
+            continue
+        seen.add(cid)
         name, handle = by_id.get(cid, ("", ""))
         rows = [r for r in tracks if r.get("channel_id") == cid]
         active = [r for r in rows if r.get("status", "active") == "active"]
-        collabs = [r for r in active
-                   if "/" in (r.get("artists") or "")]
-        crows = [r for r in (credits or []) if r.get("channel_id") == cid]
-        week = None if args.no_ghost else ghost_target()
-        payload, titles, ghosts = plan_ghost(week, ids) if week else (None, [], [])
         plans.append({
             "cid": cid, "name": name, "handle": handle, "lines": lines,
-            "rows": rows, "active": active, "collabs": collabs,
-            "crows": crows, "week": week, "payload": payload,
-            "titles": titles, "ghosts": ghosts,
+            "rows": rows, "active": active,
+            "collabs": [r for r in active if "/" in (r.get("artists") or "")],
+            "crows": [r for r in (credits or []) if r.get("channel_id") == cid],
         })
 
     if errors:
@@ -224,12 +224,30 @@ def main():
         print("nothing touched")
         sys.exit(1)
 
+    ids = {p["cid"] for p in plans}
+
+    # Read the carry-over week once, strip by the whole set, write once.
+    week = None if args.no_ghost else ghost_target()
+    archive, apath = None, ""
+    if week:
+        apath = os.path.join(ARCHIVE, f"{week}.json")
+        if os.path.exists(apath):
+            with open(apath, encoding="utf-8") as f:
+                archive = json.load(f)
+
     for p in plans:
-        print(f"\n{p['name']} ({p['handle']}) · {p['cid']}")
-        print(f"  roster line(s): {len(p['lines'])}")
+        ents = (archive or {}).get("entries") or []
+        arts = (archive or {}).get("artists") or []
+        p["titles"] = [e.get("title") or e.get("video_id") or ""
+                       for e in ents if (e.get("channel_id") or "") in ids]
+        p["ghosts"] = [a.get("name") or ""
+                       for a in arts if (a.get("channel_id") or "") in ids]
+
+        print(f"\n{p['name'] or p['cid']} ({p['handle'] or 'no handle'}) · {p['cid']}")
+        print(f"  roster line(s): {len(p['lines'])}"
+              + ("" if p["lines"] else "  (already clean, or the handle differs)"))
         print(f"  channel row:    {'yes' if p['cid'] in by_id else 'absent'}")
-        print(f"  active track(s): {len(p['active'])} "
-              f"of {len(p['rows'])} row(s)")
+        print(f"  active track(s): {len(p['active'])} of {len(p['rows'])} row(s)")
         if not p["active"] and p["rows"]:
             print("    all rows already retired")
         if p["collabs"]:
@@ -238,11 +256,11 @@ def main():
         if p["crows"] and not args.credits:
             print(f"    {len(p['crows'])} credits.csv row(s) kept — pass "
                   f"--credits to drop them")
-        if p["ghosts"] or p["titles"]:
+        if p["titles"] or p["ghosts"]:
             print(f"    carry-over: {len(p['titles'])} song(s), "
-                  f"{len(p['ghosts'])} artist(s) out of {p['week']}")
-        if is_office(p["name"]):
-            print("    office — dropping it removes the channel, not its roster")
+                  f"{len(p['ghosts'])} artist(s) out of {week}")
+        if p["name"] and is_office(p["name"]):
+            print("    office — this drops the channel, not the whole roster")
 
         for r in p["active"][:args.limit]:
             print(f"    - {(r.get('video_name') or '')[:76]}")
@@ -260,13 +278,7 @@ def main():
         write_lines(ROSTER, [ln for i, ln in enumerate(roster)
                              if i not in drop_lines])
 
-    ids = {p["cid"] for p in plans}
-    if by_id:
-        write_csv(CHANNELS, ["name", "handle", "channel_id", "channel_title",
-                             "subscribers", "status"],
-                  [r for r in csv.DictReader(open(CHANNELS, newline="",
-                                                  encoding="utf-8"))
-                   if r.get("channel_id") not in ids])
+    drop_channel_rows(ids)
 
     flipped = 0
     for r in tracks:
@@ -280,11 +292,15 @@ def main():
         write_csv(CREDITS, cfields,
                   [r for r in credits if r.get("channel_id") not in ids])
 
-    for p in plans:
-        if p["payload"]:
-            with open(os.path.join(ARCHIVE, f"{p['week']}.json"), "w",
-                      encoding="utf-8") as f:
-                json.dump(p["payload"], f, ensure_ascii=False, indent=2)
+    if archive:
+        for key in ("entries", "artists"):
+            keep = [x for x in archive.get(key) or []
+                    if (x.get("channel_id") or "") not in ids]
+            for i, x in enumerate(keep, start=1):
+                x["rank"] = i
+            archive[key] = keep
+        with open(apath, "w", encoding="utf-8") as f:
+            json.dump(archive, f, ensure_ascii=False, indent=2)
 
     if args.ledger:
         rejects = {}
@@ -301,7 +317,8 @@ def main():
                     continue
                 rejects[vid] = {
                     "video_id": vid, "channel_id": p["cid"],
-                    "channel_name": p["name"], "song_title": r.get("video_name", ""),
+                    "channel_name": p["name"],
+                    "song_title": r.get("video_name", ""),
                     "rejected_at": "not_vtuber", "date": today,
                 }
         keep = [r for r in rejects.values() if (r.get("date") or "") >= cutoff]
@@ -309,10 +326,9 @@ def main():
                   sorted(keep, key=lambda r: (r.get("channel_name") or "",
                                               r.get("date") or "")))
 
-    names = ", ".join(p["name"] for p in plans)
     print(f"\ndropped {len(plans)} channel(s) · {flipped} track(s) retired")
-    print(f"next: python sync.py, then python chart.py, then python newest.py")
-    print(f"commit message: drop {names} — not a VTuber")
+    print("next: python sync.py, then python chart.py, then python newest.py")
+    print("commit: drop " + ", ".join(p["name"] or p["cid"] for p in plans))
 
 
 if __name__ == "__main__":
