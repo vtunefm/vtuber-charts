@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       channel:
-        description: '@handle, channel id, or exact roster name (space-separated for several)'
+        description: 'Handle, channel id, or exact roster name (one per line for several)'
         required: true
         type: string
       write:
@@ -13,6 +13,14 @@ on:
         default: false
       credits:
         description: 'Also drop credits.csv rows'
+        type: boolean
+        default: false
+      ledger:
+        description: 'Also ledger ids as not_vtuber'
+        type: boolean
+        default: false
+      no_ghost:
+        description: 'Leave the carry-over archive alone'
         type: boolean
         default: false
 
@@ -39,12 +47,15 @@ jobs:
         run: python -m py_compile drop_channel.py musicgate.py chart.py newest.py
 
       - name: Drop
+        env:
+          CHANNELS: ${{ github.event.inputs.channel }}
         run: |
           ARGS=""
           if [ "${{ github.event.inputs.write }}" = "true" ]; then ARGS="$ARGS --write"; fi
           if [ "${{ github.event.inputs.credits }}" = "true" ]; then ARGS="$ARGS --credits"; fi
-          echo "running: python drop_channel.py ${{ github.event.inputs.channel }}$ARGS"
-          python drop_channel.py ${{ github.event.inputs.channel }} $ARGS
+          if [ "${{ github.event.inputs.ledger }}" = "true" ]; then ARGS="$ARGS --ledger"; fi
+          if [ "${{ github.event.inputs.no_ghost }}" = "true" ]; then ARGS="$ARGS --no-ghost"; fi
+          python drop_channel.py $ARGS
 
       - name: Sync roster
         if: ${{ github.event.inputs.write == 'true' }}
@@ -70,7 +81,7 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add data/ roster.csv
           if git diff --quiet && git diff --staged --quiet; then exit 0; fi
-          git commit -m "Drop channel(s): ${{ github.event.inputs.channel }}"
+          git commit -m "Drop channel(s): $(echo "${{ github.event.inputs.channel }}" | tr '\n' ' ')"
           for i in 1 2 3 4 5; do
             git pull --rebase --autostash origin main && git push && exit 0
             echo "push failed, retry $i"
