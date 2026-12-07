@@ -1,0 +1,57 @@
+name: Daily Release Dump
+
+on:
+  schedule:
+    - cron: '0 0 * * *'   # 20:00 EDT / 19:00 EST
+    - cron: '0 1 * * *'   # 20:00 EST / 21:00 EDT
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Lookback window in days'
+        default: '7'
+      since:
+        description: 'Hard floor (YYYY-MM-DD), overrides days — use for backfill'
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Dump releases
+        env:
+          DAYS: ${{ inputs.days }}
+          SINCE: ${{ inputs.since }}
+        run: |
+          ARGS="--local-hour 20 --tz America/New_York"
+          [ -n "$DAYS" ] && ARGS="$ARGS --days $DAYS"
+          [ -n "$SINCE" ] && ARGS="$ARGS --since $SINCE"
+          python releases.py $ARGS
+
+      - name: Commit
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/releases.csv
+          if git diff --quiet && git diff --staged --quiet; then exit 0; fi
+          git commit -m "Dump new releases"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            echo "push failed, retry $i"
+            sleep $((i * 5))
+          done
+          exit 1
