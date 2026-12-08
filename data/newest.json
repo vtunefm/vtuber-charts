@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-07T15:25:42+00:00",
+  "generated_at": "2026-12-08T10:52:53+00:00",
   "today": [
+    {
+      "video_id": "IUmwJq79iWM",
+      "title": "【COVER】NO ESCAPE / Dead by Daylight feat. Kevin Woo【Komiyama Ambros x Sarugaku Leon Jr.】",
+      "artists": "Komiyama Ambros",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-08",
+      "thumbnail": "https://i.ytimg.com/vi/IUmwJq79iWM/hqdefault.jpg"
+    },
+    {
+      "video_id": "fgqjJgdfk_M",
+      "title": "'잔혹한 천사의 테제 - 高橋 洋子 (Yoko Takahashi)' | Cover by CHOEUN",
+      "artists": "MW:MEU",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-08",
+      "thumbnail": "https://i.ytimg.com/vi/fgqjJgdfk_M/hqdefault.jpg"
+    }
+  ],
+  "yesterday": [
     {
       "video_id": "KxSELI3MwXg",
       "title": "Caviar (Dance Gavin Dance cover) - Muu Muyu & Himemiya Rie",
@@ -36,9 +56,18 @@
       "type": "original",
       "published_at": "2026-12-07",
       "thumbnail": "https://i.ytimg.com/vi/tCV4RsWxYMU/hqdefault.jpg"
+    },
+    {
+      "video_id": "n1CxStdiy1Y",
+      "title": "\"the wired\" - Eva Ananova (Official Music Video)",
+      "artists": "Eva Ananova",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-07",
+      "thumbnail": "https://i.ytimg.com/vi/n1CxStdiy1Y/hqdefault.jpg"
     }
   ],
-  "yesterday": [
+  "earlier": [
     {
       "video_id": "2FD2ldl6QQk",
       "title": "‘World is Mine(CPK! Remix) - ryo(supercell)’ | Cover by IVI, SUA",
@@ -128,98 +157,6 @@
       "type": "cover",
       "published_at": "2026-12-06",
       "thumbnail": "https://i.ytimg.com/vi/YA8EyMF3jmo/hqdefault.jpg"
-    }
-  ],
-  "earlier": [
-    {
-      "video_id": "2sa_nWiOchU",
-      "title": "【MaeFae】Music Box of Fate (Symphonic Metal Cover) 「IRONMOUSE」",
-      "artists": "MaeFae/Ironmouse",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-05",
-      "thumbnail": "https://i.ytimg.com/vi/2sa_nWiOchU/hqdefault.jpg"
-    },
-    {
-      "video_id": "9TCbsRGcvXU",
-      "title": "IRISÉ (아이리제) ‘TRAUMA (Feat. Takanashi Kiara)’ Dance Practice",
-      "artists": "IRISÉ/Takanashi Kiara",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-12-05",
-      "thumbnail": "https://i.ytimg.com/vi/9TCbsRGcvXU/hqdefault.jpg"
-    },
-    {
-      "video_id": "mU4PQPGLifU",
-      "title": "JANE DOE  covered by  Robocosan , Astelleda",
-      "artists": "Roboco-san",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-05",
-      "thumbnail": "https://i.ytimg.com/vi/mU4PQPGLifU/hqdefault.jpg"
-    },
-    {
-      "video_id": "_qvnuoRtzrw",
-      "title": "Chroma Drift / PLAVE cover by Shun Nightsong",
-      "artists": "Shun Nightsong",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-05",
-      "thumbnail": "https://i.ytimg.com/vi/_qvnuoRtzrw/hqdefault.jpg"
-    },
-    {
-      "video_id": "9DeHEdGWfAM",
-      "title": "【Original Song MV】exordium. 【Anya Melfissa】",
-      "artists": "Anya Melfissa",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-12-05",
-      "thumbnail": "https://i.ytimg.com/vi/9DeHEdGWfAM/hqdefault.jpg"
-    },
-    {
-      "video_id": "VYwf7kWoYVk",
-      "title": "【プロセカ】 Gimme more! (Mellowcle) Cover 【4人合唱】",
-      "artists": "Lunarveil",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-05",
-      "thumbnail": "https://i.ytimg.com/vi/VYwf7kWoYVk/hqdefault.jpg"
-    },
-    {
-      "video_id": "hJIYXKRzRpo",
-      "title": "ミカヅキ - さユり // covered by メーメントヴァニタス",
-      "artists": "MEMENTOVANITAS",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-04",
-      "thumbnail": "https://i.ytimg.com/vi/hJIYXKRzRpo/hqdefault.jpg"
-    },
-    {
-      "video_id": "6Lv4Q5-T1UU",
-      "title": "Marshall Maximizer/マーシャル・マキシマイザー（OSTER project本気REMIX）(Cover) 【Tokaku~ん】",
-      "artists": "Tokaku〜ん",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-04",
-      "thumbnail": "https://i.ytimg.com/vi/6Lv4Q5-T1UU/hqdefault.jpg"
-    },
-    {
-      "video_id": "d0w4P8tfC1U",
-      "title": "Magic of Love/白上フブキ.儒烏風亭らでん.綺々羅々ヴィヴィ(cover)",
-      "artists": "Shirakami Fubuki/Kikirara Vivi/Juufuutei Raden",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-04",
-      "thumbnail": "https://i.ytimg.com/vi/d0w4P8tfC1U/hqdefault.jpg"
-    },
-    {
-      "video_id": "bkwPjcJ0aW4",
-      "title": "Lovefield - underscores [Isaa Corva Cover]",
-      "artists": "Isaa Corva",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-04",
-      "thumbnail": "https://i.ytimg.com/vi/bkwPjcJ0aW4/hqdefault.jpg"
     }
   ]
 }
