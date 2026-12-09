@@ -5,6 +5,36 @@ Settled entries get folded into `STATE.md` and deleted from here.
 
 ---
 
+## 2026-12-09 — Eligible Candidates page
+
+**The panel was closed and silent.** Nothing outside `roster.csv` charts, but
+nothing published who is in it, so a VSingers had no way to check whether they
+qualified and no way to ask. Built `pages/4_Eligible_Candidates.py`: every
+`status: ok` row of `data/channels.csv`, alphabetical, name and channel link
+only, with a search box that filters and highlights. Mailto to
+vtunefm@gmail.com, subject `Add me to the charts!`, body pre-filled with Name and
+YouTube link lines.
+
+**Read `channels.csv`, not `roster.csv`.** A name that has never resolved has no
+channel id and therefore no link, so it cannot appear on a name-and-link page.
+Only `ok` rows render; `missing` and `blank` drop out. No build step needed —
+`sync.py` already rewrites the file every run, so the page tracks the panel for
+free.
+
+**Sort is `casefold()`, search matches name and handle.** `9Lana`, `*Namirin`
+and the CJK handles all land where the string puts them. Highlight runs
+`re.IGNORECASE` over the raw name and escapes each slice, so an `&` cannot break
+the markup. Grid is `auto-fill` at 230px, so it collapses to one column on a
+phone.
+
+**Also linked `3_Past_Weeks.py`** from the About tab — it had no entry point at
+all, which closes that open item.
+
+**Next:** look at the page on a phone at ~700 rows before the mailto goes out.
+700 rows in one scroll is the open question, not the layout.
+
+---
+
 ## 2026-12-07 — drop_channel, two channels out, sync step dead
 
 **Pulling songs for the show and two channels were not VTubers.** Hatsuboshi
