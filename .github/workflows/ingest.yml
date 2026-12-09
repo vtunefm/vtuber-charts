@@ -3,6 +3,7 @@ name: Ingest Approved Channels
 on:
   schedule:
     - cron: '15 8 * * *'     # daily, just after the 08:00 UTC quota reset
+    - cron: '15 20 * * *'    # 2nd sweep, 12 hours later
     - cron: '45 8 * * 0'     # Sunday, full roster sweep
   workflow_dispatch:
     inputs:
