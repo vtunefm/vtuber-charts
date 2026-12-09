@@ -1,6 +1,6 @@
 # VTune FM Charts — State of the Build
 
-Last updated: 2026-12-07
+Last updated: 2026-12-09
 
 Read this before touching anything. It exists so a fresh session does not
 re-litigate settled decisions or re-break fixed bugs. Read the repo tree too —
@@ -12,7 +12,7 @@ the tree wins and this file gets fixed.
 The charts site for VTune FM, a VTuber music radio show. Live at
 `vtuber-charts.streamlit.app`, source at `vtunefm/vtuber-charts`.
 
-Three surfaces, per the original brief:
+Four surfaces, per the original brief:
 
 - **Music Top 100** — a Billboard-style weekly chart, Friday–Thursday window.
   The window opens the moment the new chart publishes, so a Friday drop gets the
@@ -22,6 +22,9 @@ Three surfaces, per the original brief:
   feeds; the build has not split them.
 - **Artist Top 100** — one entry per artist, deduped, collab gains divided
   between credited artists, avatar and channel link, never a duplicate slot.
+- **Eligible Candidates** — the panel itself, published: alphabetical, name and
+  channel link only, searchable, with a mailto to ask for an add. Built so a
+  VSingers can check whether they qualify and so the list doubles as discovery.
 
 The long game is an awards show. The chart is the credibility engine for it.
 
@@ -94,6 +97,11 @@ is written to `rejects.csv` with a reason, and every channel touched is stamped
 in `probe_log.csv` so the next run starts with the oldest probe. Metadata is
 fetched 50 IDs per call.
 
+The Eligible Candidates page reads `data/channels.csv` directly and needs no
+build step: `sync.py` already rewrites that file from `roster.csv` on every run,
+so the page tracks the panel without its own job. Only `status: ok` rows render,
+because they are the only rows carrying a `channel_id` to link.
+
 ## Files
 
 | File | Role |
@@ -111,8 +119,8 @@ fetched 50 IDs per call.
 | `newest.py` | Builds the newest feed. Same gate as the chart. |
 | `avatars.py` | Backfills blank `channel_id`s, then fetches channel avatars into `avatars.csv`. |
 | `playlists.py` | Episode playlist cards. |
-| `ui.py` | All rendering and CSS. |
-| `app.py`, `pages/*` | Streamlit surfaces. `pages/3_Past_Weeks.py` renders `data/history` and is sidebar-only. |
+| `ui.py` | All rendering and CSS, including `load_channels()` and the candidate grid. |
+| `app.py`, `pages/*` | Streamlit surfaces. `pages/4_Eligible_Candidates.py` renders the public panel index; `pages/3_Past_Weeks.py` renders `data/history`. |
 | `reset.py` | Deletes `tracks.csv`, `chart.json`, `newest.json` and `archive/`. Keeps channels, avatars, snapshots, playlists, aliases, subs, artist_channels, season, rejects and probe_log. |
 
 ### Retired, still in the tree, unreferenced
@@ -153,10 +161,10 @@ runs `chart.py` and concurrent runs would conflict on `chart.json`.
   deleting `chart.json` or `archive/` alone changes nothing.
 - `snapshots.csv` — raw `view_count` readings. Never edit. Rows for pruned ids
   are left in place; the chart keys off `tracks.csv`.
-- `channels.csv` — `name, handle, channel_id, channel_title, created_at,
-  subscribers, status`. Only `status: ok` rows are ingested, credited, given
-  avatars and linked. Rewritten from `roster.csv` on every `sync.py` run, so
-  `created_at` repopulates itself — no backfill script is needed.
+- `channels.csv` — `name, handle, channel_id, channel_title, subscribers,
+  status`. Only `status: ok` rows are ingested, credited, given avatars, linked
+  and published on the candidates page. Rewritten from `roster.csv` on every
+  `sync.py` run, so it repopulates itself — no backfill script is needed.
 - `credits.csv` — `alias, channel_id, name`. Feeds credit resolution and the
   gate's name index. Covers only the six ID-branch members and the graduates.
 - `aliases.csv` — `japanese,english` pairs. **Currently missing from the repo.**
@@ -245,6 +253,10 @@ Retirement is one-way by hand only. To revive a row, set `status` back to
   descending, then gain. Old catalog wins nothing on a tie.
 - `MAX_FETCH = 5000` truncates the eligible set in file order and warns when it
   binds.
+- **The panel is public.** The candidates page publishes the roster's resolvable
+  half, name and channel link only, alphabetical, with an add-me mailto. No
+  subscriber counts, no view counts, no rank — it is a directory, not a chart.
+  Search matches name and handle, casefolded, and highlights the hit.
 
 ## Awards — agreed shape, not built
 
@@ -311,31 +323,34 @@ second season. Genre awards wait for a genre column.
     line has landed.
 13. **`docs/` and the tree disagree** in a few places by design — see the
     retired block. Delete retired files when nothing needs them.
-14. **`pages/3_Past_Weeks.py` has no entry point.** It is sidebar-only and
-    unlinked from `app.py`.
-15. **Season bounds are provisional.** `season.json` reads 2027-01-04 →
+14. **Season bounds are provisional.** `season.json` reads 2027-01-04 →
     2027-12-31. Confirm the year before award work starts.
-16. **`subs.csv` growth.** ~500 rows four times daily, roughly 730k rows a year.
+15. **`subs.csv` growth.** ~500 rows four times daily, roughly 730k rows a year.
     Second-largest file in `data/` within weeks. Watch the commit size. With the
     age-out in place the snapshot set shrinks, which partly offsets it.
-17. **There is no blocklist.** A removed channel is out of the roster, but
+16. **There is no blocklist.** A removed channel is out of the roster, but
     nothing records *why*, so a re-add is a judgement call and `drop_channel.py`
     cannot tell a deliberate removal from one that has aged out of relevance.
     `--ledger` writes `not_vtuber` rows that survive a `reset.py`, but they also
     block a clean re-add, so the two mechanisms pull against each other.
-18. **`gone` now means two things** — vanished from the API, and removed by
+17. **`gone` now means two things** — vanished from the API, and removed by
     hand. Nothing distinguishes them, and `snapshot.py`'s miss counter does not
     touch a row already `gone`. A third status (`dropped`) filtered the same way
     would separate intent from inference.
-19. **`drop_channel.yml` has no dependency install.** `sync.py` imports
+18. **`drop_channel.yml` has no dependency install.** `sync.py` imports
     `googleapiclient` at module level, so the Sync roster step dies on import and
     `continue-on-error` hides it. End state is still correct because the roster
     is clean and the next real sync rebuilds `channels.csv`, but the step should
     either install `google-api-python-client` or be dropped as redundant.
-20. **Cosmetic list** — `roster.csv` now carries a BOM, so its header diffs as a
+19. **Cosmetic list** — `roster.csv` now carries a BOM, so its header diffs as a
     changed line on every write. `read_lines` and `write_lines` both use
     `utf-8-sig` and `read_roster` skips the header, so it round-trips and is
     harmless. Add to this list as it comes up.
+20. **The candidates page hides unresolvable roster names.** A `missing` or
+    `blank` row is on the panel but has no `channel_id`, so it cannot appear on a
+    name-and-link list. About 20 handles are in that state. Watch whether the
+    page's count and the About panel size drift apart; the fix, if it matters, is
+    a re-resolution pass, not a page change.
 
 ## Gotchas
 
@@ -368,8 +383,8 @@ second season. Genre awards wait for a genre column.
 - A reset also drops `archive/`, so every entry comes back `NEW` with no
   movement. It self-corrects once one archive exists.
 - `channels.csv` is rewritten from scratch every `sync.py` run. Anything that
-  depends on it — `created_at`, `subs.csv`, `artist_channels.csv` — needs `sync`
-  to have run first.
+  depends on it — `created_at`, `subs.csv`, `artist_channels.csv`, the candidates
+  page — needs `sync` to have run first.
 - A hidden view count omits `viewCount` from the API response. `snapshot.py`
   skips the row rather than writing 0, because a 0 becomes a phantom spike on
   the next delta.
@@ -387,3 +402,8 @@ second season. Genre awards wait for a genre column.
   the roster edited and the rest not. The Drop step has no `continue-on-error`,
   so nothing is committed — re-run once the bug is fixed, and check
   `channels.csv` still holds the row.
+- `ui.load_channels()` sorts on `casefold()`, so `9Lana` and `*Namirin` lead the
+  list and CJK handles sit under their romanised names. Do not "fix" the sort
+  with a locale — it would reorder on the runner's machine.
+- `highlight()` escapes each slice *after* splitting, never the whole string
+  first. `&` in a name is why.
