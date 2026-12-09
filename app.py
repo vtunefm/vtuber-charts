@@ -33,8 +33,10 @@ if os.path.exists("roster.csv"):
     with open("roster.csv", encoding="utf-8-sig") as f:
         panel_size = sum(1 for line in f if line.strip() and not line.startswith("0name")) - 1
 
-chart_tab, newest_tab, show_tab, about_tab = st.tabs(
-    ["Charts", "Newest Releases", "From the Show", "About"]
+candidate_count = len(ui.load_channels())
+
+chart_tab, newest_tab, show_tab, candidates_tab, about_tab = st.tabs(
+    ["Charts", "Newest Releases", "From the Show", "Eligible Candidates", "About"]
 )
 
 with chart_tab:
@@ -115,6 +117,17 @@ with show_tab:
             else:
                 st.caption("Playlist not loaded yet.")
 
+with candidates_tab:
+    st.subheader("Eligible Candidates")
+    st.markdown(
+        "Every channel on this list is already on the panel and eligible to chart. "
+        "Use it to find new VSingers — or to check whether you are on it."
+    )
+    st.caption(f"{candidate_count} channels are currently eligible.")
+    st.link_button("Add me to the charts", ui.MAILTO)
+    st.caption("Name and YouTube channel link required to qualify.")
+    st.page_link("pages/4_Eligible_Candidates.py", label="See the full list and search →")
+
 with about_tab:
     st.subheader("How the chart works")
     st.markdown(
@@ -132,7 +145,8 @@ lifetime totals. An older song competes on the same footing as one released
 yesterday, because only the week's movement counts.
 
 **The panel.** The chart covers a curated panel of {panel_size or "several"} VTubers and
-VSingers. It is not an open index — artists are added deliberately.
+VSingers. It is not an open index — artists are added deliberately. The current
+panel is published under Eligible Candidates.
 
 **Eligibility.** Shorts and vertical clips are excluded, as are videos under 2
 minutes, over 7 minutes, and anything that can't be placed as a cover or an
@@ -154,5 +168,6 @@ artists.
         "Data: YouTube view counts collected four times daily. Chart placement is "
         "automated; the panel is curated by hand."
     )
+    st.page_link("pages/3_Past_Weeks.py", label="Past weeks →")
 
 st.caption("Views are counted Friday–Thursday. The count resets to zero at midnight UTC on Friday.")
