@@ -1,10 +1,17 @@
+import csv
 import html
 import json
 import os
+import re
 
 import streamlit as st
 
 WATCH = "https://www.youtube.com/watch?v={}"
+CHANNEL = "https://www.youtube.com/channel/{}"
+MAILTO = (
+    "mailto:vtunefm@gmail.com?subject=Add%20me%20to%20the%20charts%21"
+    "&body=Name%3A%20%0D%0AYouTube%20channel%20link%3A%20%0D%0A"
+)
 
 CSS = """
   .stApp { background: #0d0f14; }
@@ -45,6 +52,12 @@ CSS = """
                   text-transform: uppercase; }
   .hero .big { font-size: 1.6rem; font-weight: 800; color: #fff; margin: 4px 0; }
   .hero .big a { color: #fff; text-decoration: none; }
+  .candgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+              gap: 2px 18px; }
+  .cand { padding: .3rem 0; border-bottom: 1px solid #1c2029; font-size: .95rem; }
+  .cand a { color: #eceef5; text-decoration: none; }
+  .cand a:hover { color: #a78bfa; text-decoration: underline; }
+  mark { background: #fbbf24; color: #0d0f14; border-radius: 2px; padding: 0 2px; }
 """
 
 
@@ -57,6 +70,53 @@ def load(path):
         return None
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_channels(path="data/channels.csv"):
+    """Resolvable roster channels, alphabetically by display name.
+
+    Only `status: ok` rows carry a channel_id, and a row with no id has no link
+    to show, so everything else drops out.
+    """
+    if not os.path.exists(path):
+        return []
+    rows = []
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        for rec in csv.DictReader(f):
+            name = (rec.get("name") or "").strip()
+            cid = (rec.get("channel_id") or "").strip()
+            if not name or not cid or (rec.get("status") or "").strip() != "ok":
+                continue
+            rows.append(
+                {"name": name, "channel_id": cid, "handle": (rec.get("handle") or "").strip()}
+            )
+    rows.sort(key=lambda r: (r["name"].casefold(), r["name"]))
+    return rows
+
+
+def highlight(name, query):
+    """Escape `name`, wrapping every case-insensitive hit on `query` in <mark>."""
+    if not query:
+        return html.escape(name)
+    out, last = [], 0
+    for m in re.finditer(re.escape(query), name, re.IGNORECASE):
+        out.append(html.escape(name[last:m.start()]))
+        out.append(f"<mark>{html.escape(m.group(0))}</mark>")
+        last = m.end()
+    out.append(html.escape(name[last:]))
+    return "".join(out)
+
+
+def candidate_list(rows, query=""):
+    if not rows:
+        return ""
+    items = "".join(
+        f"<div class='cand'>"
+        f"<a href='{CHANNEL.format(r['channel_id'])}' target='_blank' rel='noopener'>"
+        f"{highlight(r['name'], query)}</a></div>"
+        for r in rows
+    )
+    return f"<div class='candgrid'>{items}</div>"
 
 
 def movement(entry):
