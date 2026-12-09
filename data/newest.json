@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-08T10:52:53+00:00",
+  "generated_at": "2026-12-09T11:36:21+00:00",
   "today": [
+    {
+      "video_id": "sKj8QpaOuEw",
+      "title": "Particle / 獅白ぼたん【original】",
+      "artists": "Shishiro Botan",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-09",
+      "thumbnail": "https://i.ytimg.com/vi/sKj8QpaOuEw/hqdefault.jpg"
+    },
+    {
+      "video_id": "KT_w1wmpnmY",
+      "title": "糸 - 中島みゆき // covered by 妃那子",
+      "artists": "Hinako",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-09",
+      "thumbnail": "https://i.ytimg.com/vi/KT_w1wmpnmY/hqdefault.jpg"
+    }
+  ],
+  "yesterday": [
     {
       "video_id": "IUmwJq79iWM",
       "title": "【COVER】NO ESCAPE / Dead by Daylight feat. Kevin Woo【Komiyama Ambros x Sarugaku Leon Jr.】",
@@ -18,9 +38,54 @@
       "type": "cover",
       "published_at": "2026-12-08",
       "thumbnail": "https://i.ytimg.com/vi/fgqjJgdfk_M/hqdefault.jpg"
+    },
+    {
+      "video_id": "CWamvTd0zbg",
+      "title": "【COVER】Hitorigotsu (ひとりごつ) / Sinon Sinfonia",
+      "artists": "Sinon Sinfonia",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-08",
+      "thumbnail": "https://i.ytimg.com/vi/CWamvTd0zbg/hqdefault.jpg"
+    },
+    {
+      "video_id": "Dnyi8_RLICI",
+      "title": "คนสวยมหานคร / Jaydayung | Cover by Lucid",
+      "artists": "Lucid",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-08",
+      "thumbnail": "https://i.ytimg.com/vi/Dnyi8_RLICI/hqdefault.jpg"
+    },
+    {
+      "video_id": "IV6lIG3vbZc",
+      "title": "【歌ってみた】 First Love - 宇多田ヒカル covered by 琶舞【神椿】",
+      "artists": "Bema",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-08",
+      "thumbnail": "https://i.ytimg.com/vi/IV6lIG3vbZc/hqdefault.jpg"
+    },
+    {
+      "video_id": "2djn2FDOib8",
+      "title": "【歌ってみた】silent - SEKAI NO OWARI covered by 明透【神椿】",
+      "artists": "ASU",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-08",
+      "thumbnail": "https://i.ytimg.com/vi/2djn2FDOib8/hqdefault.jpg"
+    },
+    {
+      "video_id": "yPBUOFehF-Y",
+      "title": "the hand chip",
+      "artists": "chip shio",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-08",
+      "thumbnail": "https://i.ytimg.com/vi/yPBUOFehF-Y/hqdefault.jpg"
     }
   ],
-  "yesterday": [
+  "earlier": [
     {
       "video_id": "KxSELI3MwXg",
       "title": "Caviar (Dance Gavin Dance cover) - Muu Muyu & Himemiya Rie",
@@ -65,9 +130,25 @@
       "type": "original",
       "published_at": "2026-12-07",
       "thumbnail": "https://i.ytimg.com/vi/n1CxStdiy1Y/hqdefault.jpg"
-    }
-  ],
-  "earlier": [
+    },
+    {
+      "video_id": "zn1QfqQ3FKc",
+      "title": "VOICE【COVER VOCALOID】Aitzu Arashi",
+      "artists": "Aitzu Arashi",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-07",
+      "thumbnail": "https://i.ytimg.com/vi/zn1QfqQ3FKc/hqdefault.jpg"
+    },
+    {
+      "video_id": "d8GHIy2N9zw",
+      "title": "メランコリーキッチン covered by 音ノ乃のの",
+      "artists": "Nonono Nono",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-07",
+      "thumbnail": "https://i.ytimg.com/vi/d8GHIy2N9zw/hqdefault.jpg"
+    },
     {
       "video_id": "2FD2ldl6QQk",
       "title": "‘World is Mine(CPK! Remix) - ryo(supercell)’ | Cover by IVI, SUA",
@@ -94,69 +175,6 @@
       "type": "cover",
       "published_at": "2026-12-06",
       "thumbnail": "https://i.ytimg.com/vi/w2CxBNUHsk0/hqdefault.jpg"
-    },
-    {
-      "video_id": "oGJb9I4rWbA",
-      "title": "【初めての恋が終わる時】When First Love Ends / covered by Kumisa Umare",
-      "artists": "Kumisa Umare",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-06",
-      "thumbnail": "https://i.ytimg.com/vi/oGJb9I4rWbA/hqdefault.jpg"
-    },
-    {
-      "video_id": "VeToDpQ0OyM",
-      "title": "【Original Song】Orange Cream Dream ✍︎ by Runie Ruse",
-      "artists": "Runie Ruse",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-12-06",
-      "thumbnail": "https://i.ytimg.com/vi/VeToDpQ0OyM/hqdefault.jpg"
-    },
-    {
-      "video_id": "CXBzNVHrvAY",
-      "title": "end of a life - Calliope Mori 【 Perry Winkleton Cover 】",
-      "artists": "Perry Winkleton",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-06",
-      "thumbnail": "https://i.ytimg.com/vi/CXBzNVHrvAY/hqdefault.jpg"
-    },
-    {
-      "video_id": "WyYb8WiYRcU",
-      "title": "【Blessing / Shukufuku】Millie Parfait ver.",
-      "artists": "Millie Parfait",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-06",
-      "thumbnail": "https://i.ytimg.com/vi/WyYb8WiYRcU/hqdefault.jpg"
-    },
-    {
-      "video_id": "tfTxDIGbiDc",
-      "title": "【歌ってみた】虎視眈々/Covered by癒月ちょこ＆龍ヶ崎リン【ホロライブ/ななしいんく】",
-      "artists": "Yuzuki Choco",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-06",
-      "thumbnail": "https://i.ytimg.com/vi/tfTxDIGbiDc/hqdefault.jpg"
-    },
-    {
-      "video_id": "YvOVIEP1kss",
-      "title": "【LIVE MV】「ほしつなぎ」from CIEL 1st ONE-MAN LIVE『晴途』",
-      "artists": "CIEL",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-12-06",
-      "thumbnail": "https://i.ytimg.com/vi/YvOVIEP1kss/hqdefault.jpg"
-    },
-    {
-      "video_id": "YA8EyMF3jmo",
-      "title": "フラレガイガール / さユり - Covered by しほ",
-      "artists": "Shiho Haruta",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-06",
-      "thumbnail": "https://i.ytimg.com/vi/YA8EyMF3jmo/hqdefault.jpg"
     }
   ]
 }
