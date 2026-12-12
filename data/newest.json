@@ -1,6 +1,80 @@
 {
-  "generated_at": "2026-12-11T11:26:19+00:00",
+  "generated_at": "2026-12-12T10:56:23+00:00",
   "today": [
+    {
+      "video_id": "nUZnaaIyZHI",
+      "title": "【Original】かつおぱーてぃ/轟はじめ",
+      "artists": "Todoroki Hajime",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-12",
+      "thumbnail": "https://i.ytimg.com/vi/nUZnaaIyZHI/hqdefault.jpg"
+    },
+    {
+      "video_id": "0O-UdOqKApk",
+      "title": "【Embrace】Millie Parfait Original Song",
+      "artists": "Millie Parfait",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-12",
+      "thumbnail": "https://i.ytimg.com/vi/0O-UdOqKApk/hqdefault.jpg"
+    },
+    {
+      "video_id": "genKZKeOQ_4",
+      "title": "Angel With A Shotgun 【AzuRyuna Cover】",
+      "artists": "AzuRyuna",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-12",
+      "thumbnail": "https://i.ytimg.com/vi/genKZKeOQ_4/hqdefault.jpg"
+    },
+    {
+      "video_id": "y8mt7fp2CAI",
+      "title": "[RÉ:CORD] League Of Legends - Legends Never Die | KIIRI",
+      "artists": "IRISÉ",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-12",
+      "thumbnail": "https://i.ytimg.com/vi/y8mt7fp2CAI/hqdefault.jpg"
+    },
+    {
+      "video_id": "dq87yquKeRk",
+      "title": "Oops, I’m dead! / 死んでしまったっ！ ENGLISH",
+      "artists": "Tomoe Carmine",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-12",
+      "thumbnail": "https://i.ytimg.com/vi/dq87yquKeRk/hqdefault.jpg"
+    },
+    {
+      "video_id": "v12nZlRG0ig",
+      "title": "【〈物語〉シリーズコラボ】白金ディスコ / 博衣こより(cover)【歌ってみた】",
+      "artists": "Hakui Koyori",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-12",
+      "thumbnail": "https://i.ytimg.com/vi/v12nZlRG0ig/hqdefault.jpg"
+    },
+    {
+      "video_id": "v5jU8sqxyJo",
+      "title": "Won't Hold My Breath (Prod. Cereal Experiments) Feat. ANRI Requiem (Synthesizer V 2)",
+      "artists": "AUDIOLOGIE/Requiem",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-12",
+      "thumbnail": "https://i.ytimg.com/vi/v5jU8sqxyJo/hqdefault.jpg"
+    },
+    {
+      "video_id": "ejTsH5Ofwco",
+      "title": "アイネクライネ - 米津玄師 / dongdang【歌ってみた】",
+      "artists": "Dongdang",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-12",
+      "thumbnail": "https://i.ytimg.com/vi/ejTsH5Ofwco/hqdefault.jpg"
+    }
+  ],
+  "yesterday": [
     {
       "video_id": "XB25oXRHk6A",
       "title": "【受傷報告】昏昏沉沉的早晨、AI科技的利用以及可怕大便作｜烤糖の心間電波",
@@ -18,9 +92,72 @@
       "type": "original",
       "published_at": "2026-12-11",
       "thumbnail": "https://i.ytimg.com/vi/giUi3vXM1-A/hqdefault.jpg"
+    },
+    {
+      "video_id": "2djUWYqzKQg",
+      "title": "VTuber reacts to HAUNTED CLOWN DOLLS? | Depts of Despair 20 SCARIEST Ghost Videos",
+      "artists": "Kuromiya Lucien/Asora Hanabi",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-11",
+      "thumbnail": "https://i.ytimg.com/vi/2djUWYqzKQg/hqdefault.jpg"
+    },
+    {
+      "video_id": "4q3DVX-wZ18",
+      "title": "【100万回再生記念】Reverberate Dance practice ver.",
+      "artists": "Isaki Riona/Era",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-11",
+      "thumbnail": "https://i.ytimg.com/vi/4q3DVX-wZ18/hqdefault.jpg"
+    },
+    {
+      "video_id": "V0a9v2mKxz8",
+      "title": "【歌ってみた】「fake face dance music」/ Laphipi",
+      "artists": "Laphipi",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-11",
+      "thumbnail": "https://i.ytimg.com/vi/V0a9v2mKxz8/hqdefault.jpg"
+    },
+    {
+      "video_id": "vkTPo4gYHqc",
+      "title": "【〈物語〉シリーズコラボ】恋愛サーキュレーション / 風真いろは(cover)【歌ってみた】",
+      "artists": "Kazama Iroha",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-11",
+      "thumbnail": "https://i.ytimg.com/vi/vkTPo4gYHqc/hqdefault.jpg"
+    },
+    {
+      "video_id": "_at_RQqD7vM",
+      "title": "Santa Tell Me | aPlotTwist | Ariana Grande Cover + Lyric Video",
+      "artists": "aPlotTwist",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-11",
+      "thumbnail": "https://i.ytimg.com/vi/_at_RQqD7vM/hqdefault.jpg"
+    },
+    {
+      "video_id": "KMf58kbteDc",
+      "title": "「CC」 'Falling in love was this hard' (cover) | søye (소이에)",
+      "artists": "universebunny",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-11",
+      "thumbnail": "https://i.ytimg.com/vi/KMf58kbteDc/hqdefault.jpg"
+    },
+    {
+      "video_id": "ERUF-1T6dbY",
+      "title": "KMNZ - WE ARE BACK 2025 at Spotify O-EAST #KMNZ3rdONEMAN [Official Live Video]",
+      "artists": "KMNZ",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-11",
+      "thumbnail": "https://i.ytimg.com/vi/ERUF-1T6dbY/hqdefault.jpg"
     }
   ],
-  "yesterday": [
+  "earlier": [
     {
       "video_id": "Cen9UCQyP5w",
       "title": "[AGF 2026] 3D LIVE - 마루노우치 새디스틱 / 아모레또",
@@ -110,98 +247,6 @@
       "type": "cover",
       "published_at": "2026-12-10",
       "thumbnail": "https://i.ytimg.com/vi/QBNN6JZ3Juw/hqdefault.jpg"
-    }
-  ],
-  "earlier": [
-    {
-      "video_id": "sKj8QpaOuEw",
-      "title": "Particle / 獅白ぼたん【original】",
-      "artists": "Shishiro Botan",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-12-09",
-      "thumbnail": "https://i.ytimg.com/vi/sKj8QpaOuEw/hqdefault.jpg"
-    },
-    {
-      "video_id": "KT_w1wmpnmY",
-      "title": "糸 - 中島みゆき // covered by 妃那子",
-      "artists": "Hinako",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-09",
-      "thumbnail": "https://i.ytimg.com/vi/KT_w1wmpnmY/hqdefault.jpg"
-    },
-    {
-      "video_id": "f5IDOx4V5OA",
-      "title": "Snow - Yung Lixo | Cover por Tiz Kurotaro",
-      "artists": "Tiz Kurotaro",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-09",
-      "thumbnail": "https://i.ytimg.com/vi/f5IDOx4V5OA/hqdefault.jpg"
-    },
-    {
-      "video_id": "uJ9DONq9JhI",
-      "title": "【COVER】Pareidolia (by ‪@KSherwoodOps & @elenasiegmanmusic ) 【Futakuchi Mana 二口魔菜】",
-      "artists": "Futakuchi Mana/Rinkou Ashelia",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-09",
-      "thumbnail": "https://i.ytimg.com/vi/uJ9DONq9JhI/hqdefault.jpg"
-    },
-    {
-      "video_id": "zOO2bkfBr8w",
-      "title": "Teardrops - Bring Me The Horizon (Female Cover) | Cover |【HEAVYMETALMAY】",
-      "artists": "HeavyMetalMay",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-09",
-      "thumbnail": "https://i.ytimg.com/vi/zOO2bkfBr8w/hqdefault.jpg"
-    },
-    {
-      "video_id": "2SQxUNqXqZo",
-      "title": "【COVER】\"雪の華/Yuki no Hana\" by Mika Nakashima | Astrea Colornatura",
-      "artists": "Astrea Colornatura/Yuki",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-09",
-      "thumbnail": "https://i.ytimg.com/vi/2SQxUNqXqZo/hqdefault.jpg"
-    },
-    {
-      "video_id": "vPuFd6XJcM4",
-      "title": "だって僕は / 星街すいせい(official)",
-      "artists": "Hoshimachi Suisei",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-09",
-      "thumbnail": "https://i.ytimg.com/vi/vPuFd6XJcM4/hqdefault.jpg"
-    },
-    {
-      "video_id": "IUmwJq79iWM",
-      "title": "【COVER】NO ESCAPE / Dead by Daylight feat. Kevin Woo【Komiyama Ambros x Sarugaku Leon Jr.】",
-      "artists": "Komiyama Ambros",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-08",
-      "thumbnail": "https://i.ytimg.com/vi/IUmwJq79iWM/hqdefault.jpg"
-    },
-    {
-      "video_id": "fgqjJgdfk_M",
-      "title": "'잔혹한 천사의 테제 - 高橋 洋子 (Yoko Takahashi)' | Cover by CHOEUN",
-      "artists": "MW:MEU",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-08",
-      "thumbnail": "https://i.ytimg.com/vi/fgqjJgdfk_M/hqdefault.jpg"
-    },
-    {
-      "video_id": "CWamvTd0zbg",
-      "title": "【COVER】Hitorigotsu (ひとりごつ) / Sinon Sinfonia",
-      "artists": "Sinon Sinfonia",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-08",
-      "thumbnail": "https://i.ytimg.com/vi/CWamvTd0zbg/hqdefault.jpg"
     }
   ]
 }
