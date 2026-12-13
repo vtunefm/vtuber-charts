@@ -1,6 +1,35 @@
 {
-  "generated_at": "2026-12-12T10:56:23+00:00",
+  "generated_at": "2026-12-13T11:10:58+00:00",
   "today": [
+    {
+      "video_id": "v-mJACvz_lk",
+      "title": "【ACAPELLA】 Stellar Stellar by Hoshimachi Suisei 【Serena Starstruck | Stellar Verse Productions】",
+      "artists": "Serena Starstruck/Hoshimachi Suisei",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-13",
+      "thumbnail": "https://i.ytimg.com/vi/v-mJACvz_lk/hqdefault.jpg"
+    },
+    {
+      "video_id": "cV_q2rPm6qk",
+      "title": "僕らの手には何もないけど / RAM WIRE  | Covered by 秋月祁【歌ってみた】",
+      "artists": "Akitsuki Inori (秋月祁)",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-13",
+      "thumbnail": "https://i.ytimg.com/vi/cV_q2rPm6qk/hqdefault.jpg"
+    },
+    {
+      "video_id": "xxqFEIkr98w",
+      "title": "TOKYO通信 ～Urbs Communication～ - SOUL'd OUT (Cover) / ファム・ファタル #FFFF",
+      "artists": "Femme Fatale",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-13",
+      "thumbnail": "https://i.ytimg.com/vi/xxqFEIkr98w/hqdefault.jpg"
+    }
+  ],
+  "yesterday": [
     {
       "video_id": "nUZnaaIyZHI",
       "title": "【Original】かつおぱーてぃ/轟はじめ",
@@ -72,9 +101,27 @@
       "type": "cover",
       "published_at": "2026-12-12",
       "thumbnail": "https://i.ytimg.com/vi/ejTsH5Ofwco/hqdefault.jpg"
+    },
+    {
+      "video_id": "mMUTlI9pijU",
+      "title": "FOCUS / Kira Cover by 音羽奏來",
+      "artists": "Otoha Sora",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-12",
+      "thumbnail": "https://i.ytimg.com/vi/mMUTlI9pijU/hqdefault.jpg"
+    },
+    {
+      "video_id": "b2FcWIPykG4",
+      "title": "Frontline Girl  - Oshiriko | Karaoke Video  [Kan/Rom]",
+      "artists": "Oshiriko",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-12",
+      "thumbnail": "https://i.ytimg.com/vi/b2FcWIPykG4/hqdefault.jpg"
     }
   ],
-  "yesterday": [
+  "earlier": [
     {
       "video_id": "XB25oXRHk6A",
       "title": "【受傷報告】昏昏沉沉的早晨、AI科技的利用以及可怕大便作｜烤糖の心間電波",
@@ -155,98 +202,15 @@
       "type": "original",
       "published_at": "2026-12-11",
       "thumbnail": "https://i.ytimg.com/vi/ERUF-1T6dbY/hqdefault.jpg"
-    }
-  ],
-  "earlier": [
-    {
-      "video_id": "Cen9UCQyP5w",
-      "title": "[AGF 2026] 3D LIVE - 마루노우치 새디스틱 / 아모레또",
-      "artists": "Amoretto",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-10",
-      "thumbnail": "https://i.ytimg.com/vi/Cen9UCQyP5w/hqdefault.jpg"
     },
     {
-      "video_id": "hZD-gdxhR3c",
-      "title": "【COVER】 Soccer Practice - Lizzy McAlpine 【Yorki Chuu】",
-      "artists": "Yorki Chuu",
+      "video_id": "6P-dZyEPc0k",
+      "title": "白い雪のプリンセスは／柘榴シロ",
+      "artists": "Zakuro Shiro",
       "office": "",
       "type": "cover",
-      "published_at": "2026-12-10",
-      "thumbnail": "https://i.ytimg.com/vi/hZD-gdxhR3c/hqdefault.jpg"
-    },
-    {
-      "video_id": "3GOncdL3DiA",
-      "title": "Butter-Fly / 姫森ルーナ (cover)【姫森ルーナ/ホロライブ】",
-      "artists": "Himemori Luna",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-10",
-      "thumbnail": "https://i.ytimg.com/vi/3GOncdL3DiA/hqdefault.jpg"
-    },
-    {
-      "video_id": "hCJkkiGfHpk",
-      "title": "【〈物語〉シリーズコラボ】staple stable / 鷹嶺ルイ(cover)【歌ってみた】",
-      "artists": "Takane Lui",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-10",
-      "thumbnail": "https://i.ytimg.com/vi/hCJkkiGfHpk/hqdefault.jpg"
-    },
-    {
-      "video_id": "CLZ8f8RKZRU",
-      "title": "【歌ってみた】サムライハート(Some Like It Hot!!) // Noeluc",
-      "artists": "Noeluc",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-10",
-      "thumbnail": "https://i.ytimg.com/vi/CLZ8f8RKZRU/hqdefault.jpg"
-    },
-    {
-      "video_id": "HpUy3umcPKQ",
-      "title": "Russian Roulette (러시안 룰렛)【 Kanon Meloette cover 】",
-      "artists": "Kanon Meloette",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-10",
-      "thumbnail": "https://i.ytimg.com/vi/HpUy3umcPKQ/hqdefault.jpg"
-    },
-    {
-      "video_id": "jjI3d8U_hwE",
-      "title": "Surges - Orangestar「 FRENCH COVER by @Reirutaite  & @Hisashark  」",
-      "artists": "Reiru*/ASHA",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-10",
-      "thumbnail": "https://i.ytimg.com/vi/jjI3d8U_hwE/hqdefault.jpg"
-    },
-    {
-      "video_id": "8kuD_UZIfGY",
-      "title": "【JANE DOE】Millie Parfait x Vantacrow Bringer ver.",
-      "artists": "Millie Parfait",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-10",
-      "thumbnail": "https://i.ytimg.com/vi/8kuD_UZIfGY/hqdefault.jpg"
-    },
-    {
-      "video_id": "-ETsNmFtAfk",
-      "title": "【〈物語〉シリーズコラボ】帰り道 / ラプラス・ダークネス(cover)【歌ってみた】",
-      "artists": "Laplus Darkness",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-10",
-      "thumbnail": "https://i.ytimg.com/vi/-ETsNmFtAfk/hqdefault.jpg"
-    },
-    {
-      "video_id": "QBNN6JZ3Juw",
-      "title": "I Covered Wildcard Club's \"Click Flick\" SOLO! #vtuber #coversong #vtuber",
-      "artists": "Alpha Betta/Asora Hanabi",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-10",
-      "thumbnail": "https://i.ytimg.com/vi/QBNN6JZ3Juw/hqdefault.jpg"
+      "published_at": "2026-12-11",
+      "thumbnail": "https://i.ytimg.com/vi/6P-dZyEPc0k/hqdefault.jpg"
     }
   ]
 }
