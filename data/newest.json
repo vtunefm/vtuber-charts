@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-14T11:47:03+00:00",
+  "generated_at": "2026-12-15T11:31:04+00:00",
   "today": [
+    {
+      "video_id": "M0EpUoL4OvQ",
+      "title": "yama - 偽顔 COVER │ Leviyan",
+      "artists": "Leviyan",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-15",
+      "thumbnail": "https://i.ytimg.com/vi/M0EpUoL4OvQ/hqdefault.jpg"
+    },
+    {
+      "video_id": "y4-WC9mr5_A",
+      "title": "星が瞬くこんな夜に / 久遠たま (Cover)『魔法使いの夜』劇中歌",
+      "artists": "Quon Tama",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-15",
+      "thumbnail": "https://i.ytimg.com/vi/y4-WC9mr5_A/hqdefault.jpg"
+    }
+  ],
+  "yesterday": [
     {
       "video_id": "eWHG5bSnot8",
       "title": "【original】Bite The Mind/癒月ちょこ【ホロライブ/癒月ちょこ】",
@@ -18,9 +38,54 @@
       "type": "cover",
       "published_at": "2026-12-14",
       "thumbnail": "https://i.ytimg.com/vi/t_uZOQFPavM/hqdefault.jpg"
+    },
+    {
+      "video_id": "sAPlTt9BiNc",
+      "title": "winter wonderland chip",
+      "artists": "chip shio",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-14",
+      "thumbnail": "https://i.ytimg.com/vi/sAPlTt9BiNc/hqdefault.jpg"
+    },
+    {
+      "video_id": "NreoDTnBZvY",
+      "title": "IRIS OUT / 常闇トワ×ラプラス・ダークネス ｰ(cover)",
+      "artists": "Tokoyami Towa/Laplus Darkness",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-14",
+      "thumbnail": "https://i.ytimg.com/vi/NreoDTnBZvY/hqdefault.jpg"
+    },
+    {
+      "video_id": "Aod5sbDtwrM",
+      "title": "【 #鷹嶺ルイの反逆 】これが私の”REBELLION” - Documentary of Takane Lui",
+      "artists": "Takane Lui",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-14",
+      "thumbnail": "https://i.ytimg.com/vi/Aod5sbDtwrM/hqdefault.jpg"
+    },
+    {
+      "video_id": "ow6BRmue93w",
+      "title": "K/DA - \"FIRESTARTER\" | AmaLee, Ironmouse, Takanashi Kiara, monii",
+      "artists": "AmaLee/Ironmouse/monii/Takanashi Kiara",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-14",
+      "thumbnail": "https://i.ytimg.com/vi/ow6BRmue93w/hqdefault.jpg"
+    },
+    {
+      "video_id": "RKB0x2c7vwA",
+      "title": "【Cover】蜜月アン・ドゥ・トロワ / DATEKEN feat. 鏡音リン｜Cover by 瑪格麗特．諾爾絲 Margaret North",
+      "artists": "Margaret North",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-14",
+      "thumbnail": "https://i.ytimg.com/vi/RKB0x2c7vwA/hqdefault.jpg"
     }
   ],
-  "yesterday": [
+  "earlier": [
     {
       "video_id": "cV_q2rPm6qk",
       "title": "僕らの手には何もないけど / RAM WIRE  | Covered by 秋月祁【歌ってみた】",
@@ -56,9 +121,7 @@
       "type": "cover",
       "published_at": "2026-12-13",
       "thumbnail": "https://i.ytimg.com/vi/5jghe0NZUK8/hqdefault.jpg"
-    }
-  ],
-  "earlier": [
+    },
     {
       "video_id": "nUZnaaIyZHI",
       "title": "【Original】かつおぱーてぃ/轟はじめ",
@@ -112,42 +175,6 @@
       "type": "cover",
       "published_at": "2026-12-12",
       "thumbnail": "https://i.ytimg.com/vi/v12nZlRG0ig/hqdefault.jpg"
-    },
-    {
-      "video_id": "v5jU8sqxyJo",
-      "title": "Won't Hold My Breath (Prod. Cereal Experiments) Feat. ANRI Requiem (Synthesizer V 2)",
-      "artists": "AUDIOLOGIE/Requiem",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-12",
-      "thumbnail": "https://i.ytimg.com/vi/v5jU8sqxyJo/hqdefault.jpg"
-    },
-    {
-      "video_id": "ejTsH5Ofwco",
-      "title": "アイネクライネ - 米津玄師 / dongdang【歌ってみた】",
-      "artists": "Dongdang",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-12",
-      "thumbnail": "https://i.ytimg.com/vi/ejTsH5Ofwco/hqdefault.jpg"
-    },
-    {
-      "video_id": "mMUTlI9pijU",
-      "title": "FOCUS / Kira Cover by 音羽奏來",
-      "artists": "Otoha Sora",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-12",
-      "thumbnail": "https://i.ytimg.com/vi/mMUTlI9pijU/hqdefault.jpg"
-    },
-    {
-      "video_id": "b2FcWIPykG4",
-      "title": "Frontline Girl  - Oshiriko | Karaoke Video  [Kan/Rom]",
-      "artists": "Oshiriko",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-12",
-      "thumbnail": "https://i.ytimg.com/vi/b2FcWIPykG4/hqdefault.jpg"
     }
   ]
 }
