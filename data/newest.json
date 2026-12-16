@@ -1,6 +1,35 @@
 {
-  "generated_at": "2026-12-15T11:31:04+00:00",
+  "generated_at": "2026-12-16T10:41:47+00:00",
   "today": [
+    {
+      "video_id": "SFaXUUh7A5E",
+      "title": "[COVER] Hamtaro Tottoko Uta・ハム太郎とっとこうた / Hamtaro  - a:VEnue",
+      "artists": "a:VEnue",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-16",
+      "thumbnail": "https://i.ytimg.com/vi/SFaXUUh7A5E/hqdefault.jpg"
+    },
+    {
+      "video_id": "SHqQFMjfVz4",
+      "title": "【Cover】 In Neverland - GODDESS OF VICTORY: NIKKE (Dreamy Etude ver.)",
+      "artists": "Dreamy Etude",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-16",
+      "thumbnail": "https://i.ytimg.com/vi/SHqQFMjfVz4/hqdefault.jpg"
+    },
+    {
+      "video_id": "3RJ1jy9D5zo",
+      "title": "MW:MEU (뮤) 'Smile Smile' Cheering Guide",
+      "artists": "MW:MEU",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-16",
+      "thumbnail": "https://i.ytimg.com/vi/3RJ1jy9D5zo/hqdefault.jpg"
+    }
+  ],
+  "yesterday": [
     {
       "video_id": "M0EpUoL4OvQ",
       "title": "yama - 偽顔 COVER │ Leviyan",
@@ -18,9 +47,54 @@
       "type": "cover",
       "published_at": "2026-12-15",
       "thumbnail": "https://i.ytimg.com/vi/y4-WC9mr5_A/hqdefault.jpg"
+    },
+    {
+      "video_id": "MrNlGFWm5e4",
+      "title": "【Original】Observer／水宮枢【officialMV】",
+      "artists": "Mizumiya Su",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-15",
+      "thumbnail": "https://i.ytimg.com/vi/MrNlGFWm5e4/hqdefault.jpg"
+    },
+    {
+      "video_id": "ZF6YG4k02vo",
+      "title": "【Clip】A Vtuber who gets made to cry and turns into Pingu",
+      "artists": "Hani Hima/Asora Hanabi",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-15",
+      "thumbnail": "https://i.ytimg.com/vi/ZF6YG4k02vo/hqdefault.jpg"
+    },
+    {
+      "video_id": "sm-lGdxkodE",
+      "title": "[ Gabriel Abyssia  ] Poor Poor - Tokyo Manaka - Versi Indonesia (cover)",
+      "artists": "Gabriel Abyssia",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-15",
+      "thumbnail": "https://i.ytimg.com/vi/sm-lGdxkodE/hqdefault.jpg"
+    },
+    {
+      "video_id": "nn0yHFGbZlw",
+      "title": "デカダンスOP『Theater of life - 鈴木このみ』歌ってみた【Covered by 白玖ウタノ】",
+      "artists": "Shiratama Utano",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-15",
+      "thumbnail": "https://i.ytimg.com/vi/nn0yHFGbZlw/hqdefault.jpg"
+    },
+    {
+      "video_id": "lpAXuX_CM_c",
+      "title": "「CC」 'Envy Baby' エンヴィーベイビー (cover) | Kanaria",
+      "artists": "universebunny",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-15",
+      "thumbnail": "https://i.ytimg.com/vi/lpAXuX_CM_c/hqdefault.jpg"
     }
   ],
-  "yesterday": [
+  "earlier": [
     {
       "video_id": "eWHG5bSnot8",
       "title": "【original】Bite The Mind/癒月ちょこ【ホロライブ/癒月ちょこ】",
@@ -83,9 +157,7 @@
       "type": "cover",
       "published_at": "2026-12-14",
       "thumbnail": "https://i.ytimg.com/vi/RKB0x2c7vwA/hqdefault.jpg"
-    }
-  ],
-  "earlier": [
+    },
     {
       "video_id": "cV_q2rPm6qk",
       "title": "僕らの手には何もないけど / RAM WIRE  | Covered by 秋月祁【歌ってみた】",
@@ -112,69 +184,6 @@
       "type": "",
       "published_at": "2026-12-13",
       "thumbnail": "https://i.ytimg.com/vi/9qEazzJGCrg/hqdefault.jpg"
-    },
-    {
-      "video_id": "5jghe0NZUK8",
-      "title": "閃光/Midnight Grand Orchestra - 水槽 (Cover)",
-      "artists": "Suisoh",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-13",
-      "thumbnail": "https://i.ytimg.com/vi/5jghe0NZUK8/hqdefault.jpg"
-    },
-    {
-      "video_id": "nUZnaaIyZHI",
-      "title": "【Original】かつおぱーてぃ/轟はじめ",
-      "artists": "Todoroki Hajime",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-12-12",
-      "thumbnail": "https://i.ytimg.com/vi/nUZnaaIyZHI/hqdefault.jpg"
-    },
-    {
-      "video_id": "0O-UdOqKApk",
-      "title": "【Embrace】Millie Parfait Original Song",
-      "artists": "Millie Parfait",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-12-12",
-      "thumbnail": "https://i.ytimg.com/vi/0O-UdOqKApk/hqdefault.jpg"
-    },
-    {
-      "video_id": "genKZKeOQ_4",
-      "title": "Angel With A Shotgun 【AzuRyuna Cover】",
-      "artists": "AzuRyuna",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-12",
-      "thumbnail": "https://i.ytimg.com/vi/genKZKeOQ_4/hqdefault.jpg"
-    },
-    {
-      "video_id": "y8mt7fp2CAI",
-      "title": "[RÉ:CORD] League Of Legends - Legends Never Die | KIIRI",
-      "artists": "IRISÉ",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-12",
-      "thumbnail": "https://i.ytimg.com/vi/y8mt7fp2CAI/hqdefault.jpg"
-    },
-    {
-      "video_id": "dq87yquKeRk",
-      "title": "Oops, I’m dead! / 死んでしまったっ！ ENGLISH",
-      "artists": "Tomoe Carmine",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-12",
-      "thumbnail": "https://i.ytimg.com/vi/dq87yquKeRk/hqdefault.jpg"
-    },
-    {
-      "video_id": "v12nZlRG0ig",
-      "title": "【〈物語〉シリーズコラボ】白金ディスコ / 博衣こより(cover)【歌ってみた】",
-      "artists": "Hakui Koyori",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-12",
-      "thumbnail": "https://i.ytimg.com/vi/v12nZlRG0ig/hqdefault.jpg"
     }
   ]
 }
