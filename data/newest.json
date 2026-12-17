@@ -1,6 +1,62 @@
 {
-  "generated_at": "2026-12-16T10:41:47+00:00",
+  "generated_at": "2026-12-17T16:17:44+00:00",
   "today": [
+    {
+      "video_id": "fhB2sD3vhGo",
+      "title": "【COVER】 \"Time In A Bottle\" by Jim Croce | Astrea Colornatura",
+      "artists": "Astrea Colornatura",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-17",
+      "thumbnail": "https://i.ytimg.com/vi/fhB2sD3vhGo/hqdefault.jpg"
+    },
+    {
+      "video_id": "ze6h8FxyNQE",
+      "title": "santa baby cover chip",
+      "artists": "chip shio",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-17",
+      "thumbnail": "https://i.ytimg.com/vi/ze6h8FxyNQE/hqdefault.jpg"
+    },
+    {
+      "video_id": "MsTnFaGt5ko",
+      "title": "[Ato & Wan Shelter]  Popurrí de navidad【Cover Español】",
+      "artists": "Ato Astralis",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-17",
+      "thumbnail": "https://i.ytimg.com/vi/MsTnFaGt5ko/hqdefault.jpg"
+    },
+    {
+      "video_id": "j6OmouPzB7I",
+      "title": "未来になれなかったあの夜に - amazarashi   (Cover) / NUROJUNK　SAKUYA",
+      "artists": "Nurojunk/SAK",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-17",
+      "thumbnail": "https://i.ytimg.com/vi/j6OmouPzB7I/hqdefault.jpg"
+    },
+    {
+      "video_id": "HQ9UwpTg2Xk",
+      "title": "From Noon Till Dawn / ストレイテナー covered by 宙月ティラ",
+      "artists": "Tyra Soraduki",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-17",
+      "thumbnail": "https://i.ytimg.com/vi/HQ9UwpTg2Xk/hqdefault.jpg"
+    },
+    {
+      "video_id": "1LmunKXZHmU",
+      "title": "【12/23発売】HIMEHINA CoverAL『ヒメヒナウタミタ参』【XFD】",
+      "artists": "Himehina/Era",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-17",
+      "thumbnail": "https://i.ytimg.com/vi/1LmunKXZHmU/hqdefault.jpg"
+    }
+  ],
+  "yesterday": [
     {
       "video_id": "SFaXUUh7A5E",
       "title": "[COVER] Hamtaro Tottoko Uta・ハム太郎とっとこうた / Hamtaro  - a:VEnue",
@@ -27,9 +83,54 @@
       "type": "",
       "published_at": "2026-12-16",
       "thumbnail": "https://i.ytimg.com/vi/3RJ1jy9D5zo/hqdefault.jpg"
+    },
+    {
+      "video_id": "GI9CoV2liP0",
+      "title": "【かっこよく歌ってみた】crossing field【一条莉々華/hololive ReGLOSS】",
+      "artists": "Ichijou Ririka/Anya Melfissa/ReGLOSS",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-16",
+      "thumbnail": "https://i.ytimg.com/vi/GI9CoV2liP0/hqdefault.jpg"
+    },
+    {
+      "video_id": "Fp9EelZkIqA",
+      "title": "Presence Remix Cover【HONK THE HORN】",
+      "artists": "Honk The Horn",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-16",
+      "thumbnail": "https://i.ytimg.com/vi/Fp9EelZkIqA/hqdefault.jpg"
+    },
+    {
+      "video_id": "kxSdjrZvHW4",
+      "title": "【COVER】Cream Soda & Chandelier (クリームソーダとシャンデリア)【HALI】ft. @CalseUrokoCh",
+      "artists": "Chrysaora Hali",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-16",
+      "thumbnail": "https://i.ytimg.com/vi/kxSdjrZvHW4/hqdefault.jpg"
+    },
+    {
+      "video_id": "K9OwWZp-C6o",
+      "title": "月光花 - Janne Da Arc // covered by 妃那子",
+      "artists": "Hinako",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-16",
+      "thumbnail": "https://i.ytimg.com/vi/K9OwWZp-C6o/hqdefault.jpg"
+    },
+    {
+      "video_id": "AlVpzkBiKm0",
+      "title": "BANG BANG BANG / Chainsaw Man Song | Cover by Lucid ft. @Fitzroy21",
+      "artists": "Lucid",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-16",
+      "thumbnail": "https://i.ytimg.com/vi/AlVpzkBiKm0/hqdefault.jpg"
     }
   ],
-  "yesterday": [
+  "earlier": [
     {
       "video_id": "M0EpUoL4OvQ",
       "title": "yama - 偽顔 COVER │ Leviyan",
@@ -92,9 +193,16 @@
       "type": "cover",
       "published_at": "2026-12-15",
       "thumbnail": "https://i.ytimg.com/vi/lpAXuX_CM_c/hqdefault.jpg"
-    }
-  ],
-  "earlier": [
+    },
+    {
+      "video_id": "koebTsNjCNw",
+      "title": "Nerissa - Fear and Hope【original song】|   Shattered Legends Theme",
+      "artists": "Nerissa Ravencroft",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-15",
+      "thumbnail": "https://i.ytimg.com/vi/koebTsNjCNw/hqdefault.jpg"
+    },
     {
       "video_id": "eWHG5bSnot8",
       "title": "【original】Bite The Mind/癒月ちょこ【ホロライブ/癒月ちょこ】",
@@ -112,78 +220,6 @@
       "type": "cover",
       "published_at": "2026-12-14",
       "thumbnail": "https://i.ytimg.com/vi/t_uZOQFPavM/hqdefault.jpg"
-    },
-    {
-      "video_id": "sAPlTt9BiNc",
-      "title": "winter wonderland chip",
-      "artists": "chip shio",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-14",
-      "thumbnail": "https://i.ytimg.com/vi/sAPlTt9BiNc/hqdefault.jpg"
-    },
-    {
-      "video_id": "NreoDTnBZvY",
-      "title": "IRIS OUT / 常闇トワ×ラプラス・ダークネス ｰ(cover)",
-      "artists": "Tokoyami Towa/Laplus Darkness",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-14",
-      "thumbnail": "https://i.ytimg.com/vi/NreoDTnBZvY/hqdefault.jpg"
-    },
-    {
-      "video_id": "Aod5sbDtwrM",
-      "title": "【 #鷹嶺ルイの反逆 】これが私の”REBELLION” - Documentary of Takane Lui",
-      "artists": "Takane Lui",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-14",
-      "thumbnail": "https://i.ytimg.com/vi/Aod5sbDtwrM/hqdefault.jpg"
-    },
-    {
-      "video_id": "ow6BRmue93w",
-      "title": "K/DA - \"FIRESTARTER\" | AmaLee, Ironmouse, Takanashi Kiara, monii",
-      "artists": "AmaLee/Ironmouse/monii/Takanashi Kiara",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-14",
-      "thumbnail": "https://i.ytimg.com/vi/ow6BRmue93w/hqdefault.jpg"
-    },
-    {
-      "video_id": "RKB0x2c7vwA",
-      "title": "【Cover】蜜月アン・ドゥ・トロワ / DATEKEN feat. 鏡音リン｜Cover by 瑪格麗特．諾爾絲 Margaret North",
-      "artists": "Margaret North",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-14",
-      "thumbnail": "https://i.ytimg.com/vi/RKB0x2c7vwA/hqdefault.jpg"
-    },
-    {
-      "video_id": "cV_q2rPm6qk",
-      "title": "僕らの手には何もないけど / RAM WIRE  | Covered by 秋月祁【歌ってみた】",
-      "artists": "Akitsuki Inori (秋月祁)",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-13",
-      "thumbnail": "https://i.ytimg.com/vi/cV_q2rPm6qk/hqdefault.jpg"
-    },
-    {
-      "video_id": "xxqFEIkr98w",
-      "title": "TOKYO通信 ～Urbs Communication～ - SOUL'd OUT (Cover) / ファム・ファタル #FFFF",
-      "artists": "Femme Fatale",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-13",
-      "thumbnail": "https://i.ytimg.com/vi/xxqFEIkr98w/hqdefault.jpg"
-    },
-    {
-      "video_id": "9qEazzJGCrg",
-      "title": "Cuantos PROBLEMAS MÉDICOS puede tener una VTUBER MEXICANA ⁉️💀",
-      "artists": "Annie Princessu/Asora Hanabi",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-13",
-      "thumbnail": "https://i.ytimg.com/vi/9qEazzJGCrg/hqdefault.jpg"
     }
   ]
 }
