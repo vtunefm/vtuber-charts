@@ -1,6 +1,98 @@
 {
-  "generated_at": "2026-12-17T16:17:44+00:00",
+  "generated_at": "2026-12-18T16:04:13+00:00",
   "today": [
+    {
+      "video_id": "uRFyPJGdjVc",
+      "title": "『Shin Derra, @njejessie , @LOUDraa , @Bodokun 』Stranger Than Heaven (cover)",
+      "artists": "Shin Derra",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-18",
+      "thumbnail": "https://i.ytimg.com/vi/uRFyPJGdjVc/hqdefault.jpg"
+    },
+    {
+      "video_id": "cQuKxnDJ2sg",
+      "title": "Clockwork  - Laufey / Amoretto",
+      "artists": "Amoretto",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-18",
+      "thumbnail": "https://i.ytimg.com/vi/cQuKxnDJ2sg/hqdefault.jpg"
+    },
+    {
+      "video_id": "RmxTQoz3Uww",
+      "title": "全ての人の魂の詩 / ベルベットルーム - 七天八十院アエギス【Cover】\"ペルソナ\"シリーズより",
+      "artists": "Shichitembattoin Aegis",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-18",
+      "thumbnail": "https://i.ytimg.com/vi/RmxTQoz3Uww/hqdefault.jpg"
+    },
+    {
+      "video_id": "smQ7YgwZCIw",
+      "title": "SeeU Re:Voice | 50mang쏘망 - 장산범(Copycat) (feat. 시유) | New Voice",
+      "artists": "SeeU",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-18",
+      "thumbnail": "https://i.ytimg.com/vi/smQ7YgwZCIw/hqdefault.jpg"
+    },
+    {
+      "video_id": "xhDrhUtMnmM",
+      "title": "MW:MEU (뮤) 'Smile Smile' Dance Practice",
+      "artists": "MW:MEU",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-18",
+      "thumbnail": "https://i.ytimg.com/vi/xhDrhUtMnmM/hqdefault.jpg"
+    },
+    {
+      "video_id": "T3GnYtBU42M",
+      "title": "【COVER】MIDNIGHT FLIGHT - ひとりぼっちのクリスマス・イブ / Airi Cordelia",
+      "artists": "Airi Cordelia/Rinkou Ashelia",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-18",
+      "thumbnail": "https://i.ytimg.com/vi/T3GnYtBU42M/hqdefault.jpg"
+    },
+    {
+      "video_id": "6DVN39qmQoM",
+      "title": "【ENGLISH COVER】Perisai Jitu / Moona Hoshinova - Airi Cordelia",
+      "artists": "Airi Cordelia/Moona Hoshinova/Rinkou Ashelia",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-18",
+      "thumbnail": "https://i.ytimg.com/vi/6DVN39qmQoM/hqdefault.jpg"
+    },
+    {
+      "video_id": "R3a9rc6OVWE",
+      "title": "【歌ってみた】 心做し - papiyon covered by 琶舞【神椿】",
+      "artists": "Bema",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-18",
+      "thumbnail": "https://i.ytimg.com/vi/R3a9rc6OVWE/hqdefault.jpg"
+    },
+    {
+      "video_id": "JK7ZwuznGK0",
+      "title": "【歌ってみた】クリスマスイブ - 優里 covered by 明透【神椿】",
+      "artists": "ASU",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-18",
+      "thumbnail": "https://i.ytimg.com/vi/JK7ZwuznGK0/hqdefault.jpg"
+    },
+    {
+      "video_id": "NU9h-FaLkkI",
+      "title": "ワソダーラソド／Cover - KOMAINU.",
+      "artists": "KOMAINU.",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-18",
+      "thumbnail": "https://i.ytimg.com/vi/NU9h-FaLkkI/hqdefault.jpg"
+    }
+  ],
+  "yesterday": [
     {
       "video_id": "fhB2sD3vhGo",
       "title": "【COVER】 \"Time In A Bottle\" by Jim Croce | Astrea Colornatura",
@@ -54,9 +146,18 @@
       "type": "cover",
       "published_at": "2026-12-17",
       "thumbnail": "https://i.ytimg.com/vi/1LmunKXZHmU/hqdefault.jpg"
+    },
+    {
+      "video_id": "BjFMLiH70FE",
+      "title": "\"Spoken For\" by Flavor Foley Cover | Gyeonwoo Lim",
+      "artists": "Gyeonwoo Lim",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-17",
+      "thumbnail": "https://i.ytimg.com/vi/BjFMLiH70FE/hqdefault.jpg"
     }
   ],
-  "yesterday": [
+  "earlier": [
     {
       "video_id": "SFaXUUh7A5E",
       "title": "[COVER] Hamtaro Tottoko Uta・ハム太郎とっとこうた / Hamtaro  - a:VEnue",
@@ -128,9 +229,7 @@
       "type": "cover",
       "published_at": "2026-12-16",
       "thumbnail": "https://i.ytimg.com/vi/AlVpzkBiKm0/hqdefault.jpg"
-    }
-  ],
-  "earlier": [
+    },
     {
       "video_id": "M0EpUoL4OvQ",
       "title": "yama - 偽顔 COVER │ Leviyan",
@@ -148,78 +247,6 @@
       "type": "cover",
       "published_at": "2026-12-15",
       "thumbnail": "https://i.ytimg.com/vi/y4-WC9mr5_A/hqdefault.jpg"
-    },
-    {
-      "video_id": "MrNlGFWm5e4",
-      "title": "【Original】Observer／水宮枢【officialMV】",
-      "artists": "Mizumiya Su",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-12-15",
-      "thumbnail": "https://i.ytimg.com/vi/MrNlGFWm5e4/hqdefault.jpg"
-    },
-    {
-      "video_id": "ZF6YG4k02vo",
-      "title": "【Clip】A Vtuber who gets made to cry and turns into Pingu",
-      "artists": "Hani Hima/Asora Hanabi",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-15",
-      "thumbnail": "https://i.ytimg.com/vi/ZF6YG4k02vo/hqdefault.jpg"
-    },
-    {
-      "video_id": "sm-lGdxkodE",
-      "title": "[ Gabriel Abyssia  ] Poor Poor - Tokyo Manaka - Versi Indonesia (cover)",
-      "artists": "Gabriel Abyssia",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-15",
-      "thumbnail": "https://i.ytimg.com/vi/sm-lGdxkodE/hqdefault.jpg"
-    },
-    {
-      "video_id": "nn0yHFGbZlw",
-      "title": "デカダンスOP『Theater of life - 鈴木このみ』歌ってみた【Covered by 白玖ウタノ】",
-      "artists": "Shiratama Utano",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-15",
-      "thumbnail": "https://i.ytimg.com/vi/nn0yHFGbZlw/hqdefault.jpg"
-    },
-    {
-      "video_id": "lpAXuX_CM_c",
-      "title": "「CC」 'Envy Baby' エンヴィーベイビー (cover) | Kanaria",
-      "artists": "universebunny",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-15",
-      "thumbnail": "https://i.ytimg.com/vi/lpAXuX_CM_c/hqdefault.jpg"
-    },
-    {
-      "video_id": "koebTsNjCNw",
-      "title": "Nerissa - Fear and Hope【original song】|   Shattered Legends Theme",
-      "artists": "Nerissa Ravencroft",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-12-15",
-      "thumbnail": "https://i.ytimg.com/vi/koebTsNjCNw/hqdefault.jpg"
-    },
-    {
-      "video_id": "eWHG5bSnot8",
-      "title": "【original】Bite The Mind/癒月ちょこ【ホロライブ/癒月ちょこ】",
-      "artists": "Yuzuki Choco",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-12-14",
-      "thumbnail": "https://i.ytimg.com/vi/eWHG5bSnot8/hqdefault.jpg"
-    },
-    {
-      "video_id": "t_uZOQFPavM",
-      "title": "INNOCENCE / 棗いつき(cover)",
-      "artists": "Itsuki Natsume",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-14",
-      "thumbnail": "https://i.ytimg.com/vi/t_uZOQFPavM/hqdefault.jpg"
     }
   ]
 }
