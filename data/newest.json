@@ -1,6 +1,71 @@
 {
-  "generated_at": "2026-12-18T16:04:13+00:00",
+  "generated_at": "2026-12-19T15:22:33+00:00",
   "today": [
+    {
+      "video_id": "6W-Ul0UroXw",
+      "title": "[Cover] Emerald Lakeside(Action) - Echo Decibel [RABBIT & STEEL]",
+      "artists": "Echo dB/Era",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-19",
+      "thumbnail": "https://i.ytimg.com/vi/6W-Ul0UroXw/hqdefault.jpg"
+    },
+    {
+      "video_id": "zrIc7ik2xRk",
+      "title": "mosi mosi? (楽音) ♡ raki",
+      "artists": "Raki Kazuki",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-19",
+      "thumbnail": "https://i.ytimg.com/vi/zrIc7ik2xRk/hqdefault.jpg"
+    },
+    {
+      "video_id": "gIY35p2Y-kc",
+      "title": "StarlightDaryl - Space & Time (Performance ver.)",
+      "artists": "Starlight Daryl",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-19",
+      "thumbnail": "https://i.ytimg.com/vi/gIY35p2Y-kc/hqdefault.jpg"
+    },
+    {
+      "video_id": "Er1Pg9w3ZXg",
+      "title": "ハッピーエンド / 陽月るるふ 【 Official MV 】",
+      "artists": "Rurufu Hizuki",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-19",
+      "thumbnail": "https://i.ytimg.com/vi/Er1Pg9w3ZXg/hqdefault.jpg"
+    },
+    {
+      "video_id": "bxK_ZW6g9-0",
+      "title": "You're a Mean One Mr. Grinch - Lindsey Stirling | Punk Cover by Riina Hoshino",
+      "artists": "Riina Hoshino",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-19",
+      "thumbnail": "https://i.ytimg.com/vi/bxK_ZW6g9-0/hqdefault.jpg"
+    },
+    {
+      "video_id": "RuDApPw2ab8",
+      "title": "'사인은 B  - Ｂ小町 (B-KOMACHI)' | Cover by MW:MEU",
+      "artists": "MW:MEU",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-19",
+      "thumbnail": "https://i.ytimg.com/vi/RuDApPw2ab8/hqdefault.jpg"
+    },
+    {
+      "video_id": "jGk_2E2UCf0",
+      "title": "FFXIV: DAWNTRAIL - Unleashed ～至天の座アルカディア：クルーザー級～ (Howling Blade) 【raelaveire】",
+      "artists": "Rae Laveire",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-19",
+      "thumbnail": "https://i.ytimg.com/vi/jGk_2E2UCf0/hqdefault.jpg"
+    }
+  ],
+  "yesterday": [
     {
       "video_id": "uRFyPJGdjVc",
       "title": "『Shin Derra, @njejessie , @LOUDraa , @Bodokun 』Stranger Than Heaven (cover)",
@@ -92,7 +157,7 @@
       "thumbnail": "https://i.ytimg.com/vi/NU9h-FaLkkI/hqdefault.jpg"
     }
   ],
-  "yesterday": [
+  "earlier": [
     {
       "video_id": "fhB2sD3vhGo",
       "title": "【COVER】 \"Time In A Bottle\" by Jim Croce | Astrea Colornatura",
@@ -155,9 +220,16 @@
       "type": "cover",
       "published_at": "2026-12-17",
       "thumbnail": "https://i.ytimg.com/vi/BjFMLiH70FE/hqdefault.jpg"
-    }
-  ],
-  "earlier": [
+    },
+    {
+      "video_id": "99BRY7D0618",
+      "title": "Enna Alouette – FIREBIRD GIRLS (Official Music Video)",
+      "artists": "Enna Alouette",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-17",
+      "thumbnail": "https://i.ytimg.com/vi/99BRY7D0618/hqdefault.jpg"
+    },
     {
       "video_id": "SFaXUUh7A5E",
       "title": "[COVER] Hamtaro Tottoko Uta・ハム太郎とっとこうた / Hamtaro  - a:VEnue",
@@ -175,78 +247,6 @@
       "type": "cover",
       "published_at": "2026-12-16",
       "thumbnail": "https://i.ytimg.com/vi/SHqQFMjfVz4/hqdefault.jpg"
-    },
-    {
-      "video_id": "3RJ1jy9D5zo",
-      "title": "MW:MEU (뮤) 'Smile Smile' Cheering Guide",
-      "artists": "MW:MEU",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-16",
-      "thumbnail": "https://i.ytimg.com/vi/3RJ1jy9D5zo/hqdefault.jpg"
-    },
-    {
-      "video_id": "GI9CoV2liP0",
-      "title": "【かっこよく歌ってみた】crossing field【一条莉々華/hololive ReGLOSS】",
-      "artists": "Ichijou Ririka/Anya Melfissa/ReGLOSS",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-16",
-      "thumbnail": "https://i.ytimg.com/vi/GI9CoV2liP0/hqdefault.jpg"
-    },
-    {
-      "video_id": "Fp9EelZkIqA",
-      "title": "Presence Remix Cover【HONK THE HORN】",
-      "artists": "Honk The Horn",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-16",
-      "thumbnail": "https://i.ytimg.com/vi/Fp9EelZkIqA/hqdefault.jpg"
-    },
-    {
-      "video_id": "kxSdjrZvHW4",
-      "title": "【COVER】Cream Soda & Chandelier (クリームソーダとシャンデリア)【HALI】ft. @CalseUrokoCh",
-      "artists": "Chrysaora Hali",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-16",
-      "thumbnail": "https://i.ytimg.com/vi/kxSdjrZvHW4/hqdefault.jpg"
-    },
-    {
-      "video_id": "K9OwWZp-C6o",
-      "title": "月光花 - Janne Da Arc // covered by 妃那子",
-      "artists": "Hinako",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-16",
-      "thumbnail": "https://i.ytimg.com/vi/K9OwWZp-C6o/hqdefault.jpg"
-    },
-    {
-      "video_id": "AlVpzkBiKm0",
-      "title": "BANG BANG BANG / Chainsaw Man Song | Cover by Lucid ft. @Fitzroy21",
-      "artists": "Lucid",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-16",
-      "thumbnail": "https://i.ytimg.com/vi/AlVpzkBiKm0/hqdefault.jpg"
-    },
-    {
-      "video_id": "M0EpUoL4OvQ",
-      "title": "yama - 偽顔 COVER │ Leviyan",
-      "artists": "Leviyan",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-15",
-      "thumbnail": "https://i.ytimg.com/vi/M0EpUoL4OvQ/hqdefault.jpg"
-    },
-    {
-      "video_id": "y4-WC9mr5_A",
-      "title": "星が瞬くこんな夜に / 久遠たま (Cover)『魔法使いの夜』劇中歌",
-      "artists": "Quon Tama",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-15",
-      "thumbnail": "https://i.ytimg.com/vi/y4-WC9mr5_A/hqdefault.jpg"
     }
   ]
 }
