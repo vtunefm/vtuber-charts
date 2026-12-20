@@ -1,6 +1,80 @@
 {
-  "generated_at": "2026-12-19T15:22:33+00:00",
+  "generated_at": "2026-12-20T15:33:48+00:00",
   "today": [
+    {
+      "video_id": "0WWzI9zMlJU",
+      "title": "WHITE BREATH - T.M.Revolution // covered by 宮島ルシェル",
+      "artists": "Leciel Miyajima",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-20",
+      "thumbnail": "https://i.ytimg.com/vi/0WWzI9zMlJU/hqdefault.jpg"
+    },
+    {
+      "video_id": "4liyTubHOd4",
+      "title": "【歌ってみた】Night Springs - Alan Wake II  / covered by Yumemi Caelestis",
+      "artists": "Yumemi Caelestis",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-20",
+      "thumbnail": "https://i.ytimg.com/vi/4liyTubHOd4/hqdefault.jpg"
+    },
+    {
+      "video_id": "bBEhD6_GnW8",
+      "title": "Systematic Love【COVER VOCALOID】Aitzu Arashi",
+      "artists": "Aitzu Arashi",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-20",
+      "thumbnail": "https://i.ytimg.com/vi/bBEhD6_GnW8/hqdefault.jpg"
+    },
+    {
+      "video_id": "JUMQMng22Fc",
+      "title": "TRIPLE BAKA【COVER VOCALOID】Aitzu • Rin • Len",
+      "artists": "Aitzu Arashi",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-20",
+      "thumbnail": "https://i.ytimg.com/vi/JUMQMng22Fc/hqdefault.jpg"
+    },
+    {
+      "video_id": "ag5bFN3cmy4",
+      "title": "\"Last Christmas\" - Wham! (Piano Ver.)【Cover by Aizu】",
+      "artists": "Aizu Chii",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-20",
+      "thumbnail": "https://i.ytimg.com/vi/ag5bFN3cmy4/hqdefault.jpg"
+    },
+    {
+      "video_id": "Nj6lZjcAyy4",
+      "title": "reiru* 1st. EP「Chromacy」XFD",
+      "artists": "Reiru*",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-20",
+      "thumbnail": "https://i.ytimg.com/vi/Nj6lZjcAyy4/hqdefault.jpg"
+    },
+    {
+      "video_id": "6FZUlzl7Mfo",
+      "title": "Once Upon a December ~Full Moon Arrange~ Ft. OLIVER Altair【Synthesizer V 2】",
+      "artists": "AUDIOLOGIE",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-20",
+      "thumbnail": "https://i.ytimg.com/vi/6FZUlzl7Mfo/hqdefault.jpg"
+    },
+    {
+      "video_id": "R3ivYDQS5Po",
+      "title": "【オリジナル曲】プレシオスの鎖 / 明石繆【Official Music Video】",
+      "artists": "Akashi Myu",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-20",
+      "thumbnail": "https://i.ytimg.com/vi/R3ivYDQS5Po/hqdefault.jpg"
+    }
+  ],
+  "yesterday": [
     {
       "video_id": "6W-Ul0UroXw",
       "title": "[Cover] Emerald Lakeside(Action) - Echo Decibel [RABBIT & STEEL]",
@@ -63,9 +137,36 @@
       "type": "cover",
       "published_at": "2026-12-19",
       "thumbnail": "https://i.ytimg.com/vi/jGk_2E2UCf0/hqdefault.jpg"
+    },
+    {
+      "video_id": "k11C_atDoDs",
+      "title": "ゲレンデがとけるほど恋したい / Gelände ga Tokeru Hodo Koi Shitai Cover／Otoharu Riyo VER.【歌ってみた】",
+      "artists": "Otoharu Riyo",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-19",
+      "thumbnail": "https://i.ytimg.com/vi/k11C_atDoDs/hqdefault.jpg"
+    },
+    {
+      "video_id": "vAtbiRAOLTQ",
+      "title": "【VTuber Cover】All I Want for Christmas Is You | Grupal Navideño",
+      "artists": "Blaze Leiton/Asora Hanabi",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-19",
+      "thumbnail": "https://i.ytimg.com/vi/vAtbiRAOLTQ/hqdefault.jpg"
+    },
+    {
+      "video_id": "5xwAgRp4RAQ",
+      "title": "【MV】GO ON DOLL / 9Lana",
+      "artists": "9Lana",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-19",
+      "thumbnail": "https://i.ytimg.com/vi/5xwAgRp4RAQ/hqdefault.jpg"
     }
   ],
-  "yesterday": [
+  "earlier": [
     {
       "video_id": "uRFyPJGdjVc",
       "title": "『Shin Derra, @njejessie , @LOUDraa , @Bodokun 』Stranger Than Heaven (cover)",
@@ -155,98 +256,6 @@
       "type": "cover",
       "published_at": "2026-12-18",
       "thumbnail": "https://i.ytimg.com/vi/NU9h-FaLkkI/hqdefault.jpg"
-    }
-  ],
-  "earlier": [
-    {
-      "video_id": "fhB2sD3vhGo",
-      "title": "【COVER】 \"Time In A Bottle\" by Jim Croce | Astrea Colornatura",
-      "artists": "Astrea Colornatura",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-17",
-      "thumbnail": "https://i.ytimg.com/vi/fhB2sD3vhGo/hqdefault.jpg"
-    },
-    {
-      "video_id": "ze6h8FxyNQE",
-      "title": "santa baby cover chip",
-      "artists": "chip shio",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-17",
-      "thumbnail": "https://i.ytimg.com/vi/ze6h8FxyNQE/hqdefault.jpg"
-    },
-    {
-      "video_id": "MsTnFaGt5ko",
-      "title": "[Ato & Wan Shelter]  Popurrí de navidad【Cover Español】",
-      "artists": "Ato Astralis",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-17",
-      "thumbnail": "https://i.ytimg.com/vi/MsTnFaGt5ko/hqdefault.jpg"
-    },
-    {
-      "video_id": "j6OmouPzB7I",
-      "title": "未来になれなかったあの夜に - amazarashi   (Cover) / NUROJUNK　SAKUYA",
-      "artists": "Nurojunk/SAK",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-17",
-      "thumbnail": "https://i.ytimg.com/vi/j6OmouPzB7I/hqdefault.jpg"
-    },
-    {
-      "video_id": "HQ9UwpTg2Xk",
-      "title": "From Noon Till Dawn / ストレイテナー covered by 宙月ティラ",
-      "artists": "Tyra Soraduki",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-17",
-      "thumbnail": "https://i.ytimg.com/vi/HQ9UwpTg2Xk/hqdefault.jpg"
-    },
-    {
-      "video_id": "1LmunKXZHmU",
-      "title": "【12/23発売】HIMEHINA CoverAL『ヒメヒナウタミタ参』【XFD】",
-      "artists": "Himehina/Era",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-17",
-      "thumbnail": "https://i.ytimg.com/vi/1LmunKXZHmU/hqdefault.jpg"
-    },
-    {
-      "video_id": "BjFMLiH70FE",
-      "title": "\"Spoken For\" by Flavor Foley Cover | Gyeonwoo Lim",
-      "artists": "Gyeonwoo Lim",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-17",
-      "thumbnail": "https://i.ytimg.com/vi/BjFMLiH70FE/hqdefault.jpg"
-    },
-    {
-      "video_id": "99BRY7D0618",
-      "title": "Enna Alouette – FIREBIRD GIRLS (Official Music Video)",
-      "artists": "Enna Alouette",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-12-17",
-      "thumbnail": "https://i.ytimg.com/vi/99BRY7D0618/hqdefault.jpg"
-    },
-    {
-      "video_id": "SFaXUUh7A5E",
-      "title": "[COVER] Hamtaro Tottoko Uta・ハム太郎とっとこうた / Hamtaro  - a:VEnue",
-      "artists": "a:VEnue",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-16",
-      "thumbnail": "https://i.ytimg.com/vi/SFaXUUh7A5E/hqdefault.jpg"
-    },
-    {
-      "video_id": "SHqQFMjfVz4",
-      "title": "【Cover】 In Neverland - GODDESS OF VICTORY: NIKKE (Dreamy Etude ver.)",
-      "artists": "Dreamy Etude",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-16",
-      "thumbnail": "https://i.ytimg.com/vi/SHqQFMjfVz4/hqdefault.jpg"
     }
   ]
 }
