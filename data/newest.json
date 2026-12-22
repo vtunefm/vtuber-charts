@@ -1,6 +1,53 @@
 {
-  "generated_at": "2026-12-21T19:40:41+00:00",
+  "generated_at": "2026-12-22T17:24:33+00:00",
   "today": [
+    {
+      "video_id": "VLOW0HFQaDk",
+      "title": "【Original MV】 Distance (Prod. @umuyaaneta1178) - Phoebe 🐝🌸",
+      "artists": "Phoebe Chan",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-22",
+      "thumbnail": "https://i.ytimg.com/vi/VLOW0HFQaDk/hqdefault.jpg"
+    },
+    {
+      "video_id": "t9qTsY2wxeE",
+      "title": "儚くも永久のカナシ - UVERworld // covered by ミナミイズミ",
+      "artists": "IZUMI MINAMI",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-22",
+      "thumbnail": "https://i.ytimg.com/vi/t9qTsY2wxeE/hqdefault.jpg"
+    },
+    {
+      "video_id": "eTYmJF43ci0",
+      "title": "K/DA  - Firestarter | Evelynn Red ft. Märpo Elder, Kiseki Miya, Scylla & Kiyone Kikai",
+      "artists": "Evelynn Red/Scylla/Märpo Elder/Miya",
+      "office": "",
+      "type": "",
+      "published_at": "2026-12-22",
+      "thumbnail": "https://i.ytimg.com/vi/eTYmJF43ci0/hqdefault.jpg"
+    },
+    {
+      "video_id": "JdkaSTSN0-g",
+      "title": "TRIPLE BAKA【COVER VOCALOID】Aitzu • Rin • Len",
+      "artists": "Aitzu Arashi",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-22",
+      "thumbnail": "https://i.ytimg.com/vi/JdkaSTSN0-g/hqdefault.jpg"
+    },
+    {
+      "video_id": "cDxnwcwdrZ8",
+      "title": "【ORIGINAL SONG】\"Silence of the Nightmare\" (Demo ver.) at @ShiawaseFleya's Winter Starlight Stage",
+      "artists": "Noriboshi Arielle",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-22",
+      "thumbnail": "https://i.ytimg.com/vi/cDxnwcwdrZ8/hqdefault.jpg"
+    }
+  ],
+  "yesterday": [
     {
       "video_id": "wzuHFLBAvoo",
       "title": "ツキヨミ Cover - BAMBI【HONK THE HORN】",
@@ -63,9 +110,36 @@
       "type": "cover",
       "published_at": "2026-12-21",
       "thumbnail": "https://i.ytimg.com/vi/t5lm_a7KK4I/hqdefault.jpg"
+    },
+    {
+      "video_id": "IlvdoMfM_aE",
+      "title": "Hikaru Utada - Merry Christmas Mr. Lawrence - FYI | Cover By YourAimi",
+      "artists": "YourAimi/IMI",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-21",
+      "thumbnail": "https://i.ytimg.com/vi/IlvdoMfM_aE/hqdefault.jpg"
+    },
+    {
+      "video_id": "tB0HrJ3VkWk",
+      "title": "DECO*27 - モニタリング (Best Friend Remix) /【NIJISANJI Doppio Dropscythe Cover】",
+      "artists": "Doppio Dropscythe/Derem Kado",
+      "office": "",
+      "type": "cover",
+      "published_at": "2026-12-21",
+      "thumbnail": "https://i.ytimg.com/vi/tB0HrJ3VkWk/hqdefault.jpg"
+    },
+    {
+      "video_id": "SioBX3EgF1g",
+      "title": "たいくつ♡ロマンティカ feat.ニア・リストン／角巻わため【original】",
+      "artists": "Tsunomaki Watame",
+      "office": "",
+      "type": "original",
+      "published_at": "2026-12-21",
+      "thumbnail": "https://i.ytimg.com/vi/SioBX3EgF1g/hqdefault.jpg"
     }
   ],
-  "yesterday": [
+  "earlier": [
     {
       "video_id": "0WWzI9zMlJU",
       "title": "WHITE BREATH - T.M.Revolution // covered by 宮島ルシェル",
@@ -92,15 +166,6 @@
       "type": "cover",
       "published_at": "2026-12-20",
       "thumbnail": "https://i.ytimg.com/vi/bBEhD6_GnW8/hqdefault.jpg"
-    },
-    {
-      "video_id": "JUMQMng22Fc",
-      "title": "TRIPLE BAKA【COVER VOCALOID】Aitzu • Rin • Len",
-      "artists": "Aitzu Arashi",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-20",
-      "thumbnail": "https://i.ytimg.com/vi/JUMQMng22Fc/hqdefault.jpg"
     },
     {
       "video_id": "ag5bFN3cmy4",
@@ -146,9 +211,7 @@
       "type": "cover",
       "published_at": "2026-12-20",
       "thumbnail": "https://i.ytimg.com/vi/Bm02dJR6_lk/hqdefault.jpg"
-    }
-  ],
-  "earlier": [
+    },
     {
       "video_id": "6W-Ul0UroXw",
       "title": "[Cover] Emerald Lakeside(Action) - Echo Decibel [RABBIT & STEEL]",
@@ -166,78 +229,6 @@
       "type": "cover",
       "published_at": "2026-12-19",
       "thumbnail": "https://i.ytimg.com/vi/zrIc7ik2xRk/hqdefault.jpg"
-    },
-    {
-      "video_id": "gIY35p2Y-kc",
-      "title": "StarlightDaryl - Space & Time (Performance ver.)",
-      "artists": "Starlight Daryl",
-      "office": "",
-      "type": "",
-      "published_at": "2026-12-19",
-      "thumbnail": "https://i.ytimg.com/vi/gIY35p2Y-kc/hqdefault.jpg"
-    },
-    {
-      "video_id": "Er1Pg9w3ZXg",
-      "title": "ハッピーエンド / 陽月るるふ 【 Official MV 】",
-      "artists": "Rurufu Hizuki",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-12-19",
-      "thumbnail": "https://i.ytimg.com/vi/Er1Pg9w3ZXg/hqdefault.jpg"
-    },
-    {
-      "video_id": "bxK_ZW6g9-0",
-      "title": "You're a Mean One Mr. Grinch - Lindsey Stirling | Punk Cover by Riina Hoshino",
-      "artists": "Riina Hoshino",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-19",
-      "thumbnail": "https://i.ytimg.com/vi/bxK_ZW6g9-0/hqdefault.jpg"
-    },
-    {
-      "video_id": "RuDApPw2ab8",
-      "title": "'사인은 B  - Ｂ小町 (B-KOMACHI)' | Cover by MW:MEU",
-      "artists": "MW:MEU",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-19",
-      "thumbnail": "https://i.ytimg.com/vi/RuDApPw2ab8/hqdefault.jpg"
-    },
-    {
-      "video_id": "jGk_2E2UCf0",
-      "title": "FFXIV: DAWNTRAIL - Unleashed ～至天の座アルカディア：クルーザー級～ (Howling Blade) 【raelaveire】",
-      "artists": "Rae Laveire",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-19",
-      "thumbnail": "https://i.ytimg.com/vi/jGk_2E2UCf0/hqdefault.jpg"
-    },
-    {
-      "video_id": "k11C_atDoDs",
-      "title": "ゲレンデがとけるほど恋したい / Gelände ga Tokeru Hodo Koi Shitai Cover／Otoharu Riyo VER.【歌ってみた】",
-      "artists": "Otoharu Riyo",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-19",
-      "thumbnail": "https://i.ytimg.com/vi/k11C_atDoDs/hqdefault.jpg"
-    },
-    {
-      "video_id": "vAtbiRAOLTQ",
-      "title": "【VTuber Cover】All I Want for Christmas Is You | Grupal Navideño",
-      "artists": "Blaze Leiton/Asora Hanabi",
-      "office": "",
-      "type": "cover",
-      "published_at": "2026-12-19",
-      "thumbnail": "https://i.ytimg.com/vi/vAtbiRAOLTQ/hqdefault.jpg"
-    },
-    {
-      "video_id": "5xwAgRp4RAQ",
-      "title": "【MV】GO ON DOLL / 9Lana",
-      "artists": "9Lana",
-      "office": "",
-      "type": "original",
-      "published_at": "2026-12-19",
-      "thumbnail": "https://i.ytimg.com/vi/5xwAgRp4RAQ/hqdefault.jpg"
     }
   ]
 }
